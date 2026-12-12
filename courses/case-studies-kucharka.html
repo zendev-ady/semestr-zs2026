@@ -202,7 +202,7 @@ mdata &lt;- data2 %&gt;%
                 <!-- ================================================================ -->
                 <section class="topic-section" id="r-crash">
                     <h3>R2. Event study: výnos po velkém propadu, pondělní efekt</h3>
-                    <p class="recipe-meta">Skript: <code>L02_S03</code> ř. 86–282 · otázka typu „Je výnos den po propadu o víc než 5 % statisticky odlišný od nuly?“</p>
+                    <p class="recipe-meta">Teorie: <a href="case-studies.html#topic-2">téma 2</a> · skript: <code>L02_S03</code> ř. 86–282 · otázka typu „Je výnos den po propadu o víc než 5 % statisticky odlišný od nuly?“</p>
                     <pre class="r-box"><code>data &lt;- data %&gt;%
   mutate(target     = lead(return, default = 0),   # výnos v t+1 (to, co zkoumám)
          lagreturn  = lag(return, default = 0),    # výnos v t-1
@@ -461,7 +461,7 @@ factors2 &lt;- factors %&gt;% mutate_at(vars(-date), function(x) x/100)   # z % 
                 <!-- ================================================================ -->
                 <section class="topic-section" id="r-ffmodel">
                     <h3>R11. Faktorový model akcií a optimalizace</h3>
-                    <p class="recipe-meta">Skript: <code>L04_S02</code> ř. 116–402 · data: měsíční výnosy akcií DJIA + faktory spojené přes <code>year, month</code></p>
+                    <p class="recipe-meta">Teorie: <a href="case-studies.html#topic-4">téma 4</a> · skript: <code>L04_S02</code> ř. 116–402 · data: měsíční výnosy akcií DJIA + faktory spojené přes <code>year, month</code></p>
                     <pre class="r-box"><code>sYear &lt;- 2018                                   # <span class="chg">konec in-sample</span>
 prices4 &lt;- prices3 %&gt;% left_join(select(factors2, -date), by = c("year","month")) %&gt;%
   fill(.direction = "down")                     # poslední měsíc může ve FF chybět
@@ -510,7 +510,7 @@ check2 &lt;- lm(MHOut ~ phi[,-1]); summary(check2)               # slide má omy
                 <!-- ================================================================ -->
                 <section class="topic-section" id="r-var">
                     <h3>R13. Value at Risk a cVaR (expected shortfall)</h3>
-                    <p class="recipe-meta">Skript: <code>L04_S02</code> ř. 433–480 (měsíční data) · slidy <code>05</code> s. 3–10 (denní data, equal-weight DJIA)</p>
+                    <p class="recipe-meta">Skript: <code>L04_S02</code> ř. 433–480 (měsíční data) · slidy <code>05</code> s. 3–10 (denní data, equal-weight DJIA) · teorie: <a href="case-studies.html#topic-5">téma 5</a></p>
                     <pre class="r-box"><code>w  &lt;- w_tc                                     # <span class="chg">váhy portfolia</span> (slidy: rep(1/n, n))
 mw &lt;- as.vector(t(w) %*% mju)
 sw &lt;- as.vector((t(w) %*% covmat %*% w)^(1/2)) # volatilita portfolia

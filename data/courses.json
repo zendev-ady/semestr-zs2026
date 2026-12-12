@@ -320,32 +320,18 @@
     ],
     "grading": "Semestrální projekty (50 %) · Závěrečný test (50 %)",
     "topics": [
-      "Úvod do R",
-      "Tidyverse a tidyquant",
+      "R pro čtení skriptů",
+      "Data, výnosy a S&P 500",
       "Optimalizace portfolia a CAPM",
       "Faktorové modely",
-      "Efektivita trhu a strategie",
-      "Dluhopisové trhy",
-      "Devizové trhy",
-      "Futures",
-      "Oceňování opcí",
-      "Řecká písmena a hedging",
-      "Implikovaná volatilita a VRP",
-      "Stochastické modely a exotické opce"
+      "Řízení rizika"
     ],
     "topicWeeks": [
       1,
       4,
       5,
       6,
-      8,
-      10,
-      10,
-      11,
-      11,
-      12,
-      12,
-      13
+      12
     ]
   },
   {

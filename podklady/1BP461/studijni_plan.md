@@ -1,10 +1,10 @@
 # 1BP461 Case Studies in Capital Markets and Banking
 
-> Zdroje: materiály vyučujícího nahrané do InSIS (`1BP453_00…04_*.pdf`, `Lecture_*.R`, `1BP461_Homework_01_2026.pdf`) a `sylabus.txt`. Poznámky jsou **česky** s anglickými pojmy v závorce, otázky do quizu **anglicky** (výuka i test jsou anglicky).
+> Zdroje: materiály vyučujícího nahrané do InSIS (`1BP453_00…05_*.pdf`, `Lecture_*.R`, `1BP461_Homework_01_2026.pdf`) a `sylabus.txt`. Poznámky jsou **česky** s anglickými pojmy v závorce, otázky do quizu **anglicky** (výuka i test jsou anglicky).
 
 ## ⚠️ Sylabus ≠ skutečná výuka
 
-Sylabus v InSIS slibuje teorii derivátů a řízení rizika podle Witzanyho (swapy, CDS, exotické opce, VaR/ES). **Skutečný předmět je kvantitativní správa portfolia v R.** Slidy mají v záhlaví „Quantitative Portfolio Management“ a soubory se jmenují `1BP453_*`, takže je vyučující převzal z jiného kurzu. Řídíme se osnovou z úvodní prezentace (`1BP453_00`, s. 4), ne sylabem. Dřívější verze poznámek (psaná ze sylabu a literatury) zůstává v gitu (commit `d44e18b` a starší) a použije se jako zdroj, až budou slidy k derivátům.
+Sylabus v InSIS slibuje teorii derivátů a řízení rizika podle Witzanyho (swapy, CDS, exotické opce, VaR/ES). **Skutečný předmět je kvantitativní správa portfolia v R.** Slidy mají v záhlaví „Quantitative Portfolio Management“ a soubory se jmenují `1BP453_*`, takže je vyučující převzal z jiného kurzu. Řídíme se tím, co se skutečně učilo (slidy 00–05 a skripty L01–L04), ne sylabem. Z osnovy v úvodní prezentaci (`1BP453_00`, s. 4) se probraly jen bloky R a akciové trhy, doplněné o řízení rizika (slidy 05). Dluhopisy, FX, futures a opce se neučily. Podklady jsou podle studenta kompletní (12. 12. 2026). Dřívější verze poznámek ze sylabu je v gitu (commit `d44e18b` a starší).
 
 ## Přehled
 
@@ -27,45 +27,35 @@ Známky: 1 = 90–100 % · 2 = 75–89 % · 3 = 60–74 % · 4+ = 50–59 % (mo�
 
 ## Osnova z úvodní prezentace (`1BP453_00`, s. 4)
 
-1. **Introduction to R** (2 přednášky): datové typy, vektory, podmínky a cykly, funkce, matice, listy, grafy, balíčky
-2. **Stock markets** (4): MPT, CAPM, faktorové modely, tržní riziková prémie, equity premium puzzle, aktivní × pasivní investování, EMH, fundamentální a technická analýza, testy efektivity, anomálie, statistická arbitráž, global macro
-3. **Bond markets** (1): rizika, durace a konvexita, časová struktura, modely výnosové křivky, likviditní prémie, forwardové sazby, riding the yield curve
-4. **Foreign exchange markets** (1): měnové riziko, absolutní a relativní PPP, reálný kurz, CIP a UIP, faktorové modely kurzů
-5. **Futures markets** (1): forward × futures, zajištění akcií a dluhopisů, rovnováha spekulantů a arbitražérů, contango × normal backwardation
-6. **Option markets** (4): put-call parita, Black–Scholes, binomické stromy, Monte Carlo, metoda konečných diferencí, greeks, hedging, opční strategie, implikovaná volatilita, volatility surface, model-free volatilita, volatility risk premium, CEV, IVF, Heston, SABR, exotické opce
+Osnova slibovala bloky Introduction to R, Stock markets, Bond markets, FX markets, Futures markets a Option markets. Probraly se jen první dva (a řízení rizika navíc), viz tabulka níže.
 
-## Co už je odpřednášené (stav k 10. 11. 2026)
+## Odpřednášené podklady
 
 | Datum v InSIS | Podklad | Téma v poznámkách |
 |---|---|---|
 | 24. 9. | `1BP453_00_Course_Introduction`, `1BP453_01_Introduction_to_R` | 1 |
 | 6. 10. | `Lecture_01_Script_01–06` (Basics, Vectors, Cycles, Functions, Matrices, Lists) | 1 |
 | 13. 10. | `1BP453_02_R_Packages` | 2 |
-| 14. 10. | `Lecture_02_Script_01–03` (Tidyverse, Tidyquant, Case Study SP500 Crashes) | 2 |
+| 14. 10. | `Lecture_02_Script_01–03` (Tidyverse, Tidyquant, Case Study SP500 Crashes) | 1, 2 |
 | 20. 10. | `1BP453_03_Portfolio_Optimization` | 3 |
-| 27. 10. | `1BP453_04_Factor_Models` (skripty k přednášce zatím chybí) | 4 |
+| 27. 10. | `1BP453_04_Factor_Models` | 4 |
 | 10. 11. | `Lecture_03_Script_01–02` (Portfolio Optimization ETF, + Constrained) a **zadání Homework 1** | 3 |
+| 12. 12. | `Lecture_03_Script_04_CAPM`, `Lecture_04_Script_01–02` (Fama-French factors, model) | 3, 4 |
+| 12. 12. | `1BP453_05_Portfolio_Risk_Management` (VaR, ES, GARCH; kód jen ve slidech) | 5 |
 
-Data jsou data nahrání podkladů v InSIS, ne nutně dny přednášek.
+Data jsou data nahrání podkladů do repozitáře, ne nutně dny přednášek. Týden tématu 5 (12) je odhad.
 
-## Harmonogram a témata
+## Témata
 
-Výuka v úterý. Odpadá 7. týden (3. 11., inovační týden) a 9. týden (17. 11., státní svátek). Týdny témat 5–12 jsou **odhad** (zbývají týdny 8, 10, 11, 12, 13), až bude oficiální rozvrh, upravit `topicWeeks` v `data/courses.json`.
-
-| # | Zkratka | Podklady | Klíčové pojmy |
+| # | Téma | Podklady | Klíčové pojmy |
 |---|---|---|---|
-| 1 | Úvod do R | slidy 01, skripty L1 | proměnné, vektory a sekvence, statistické funkce, `if`/`for`, vlastní funkce, matice a maticové operace, simulace náhodné procházky, lineární regrese přes matice, listy |
-| 2 | Tidyverse a tidyquant | slidy 02, skripty L2 | tibble, dplyr (`filter`, `arrange`, `select`, `mutate`, `group_by`, `summarize`), tidyr (`gather`, `spread`), `tq_get`, OHLCV, dividendy a splity, upravené ceny, kumulativní výnosy, drawdown, log × prosté výnosy, case study S&P 500 po propadech |
-| 3 | Optimalizace portfolia a CAPM | slidy 03, skripty L3 | averze k riziku, equity premium puzzle, diverzifikace, MPT, CML, CAPM, SCL, SML, equal-weight, minimum-variance, tangency, Kelly, omezení vah, numerická optimalizace |
-| 4 | Faktorové modely | slidy 04 | faktorové prémie, factor-mimicking portfolia, rebalancing, Fama–MacBeth |
-| 5 | Efektivita trhu a strategie | *(zatím bez podkladů)* | aktivní × pasivní investování, EMH, fundamentální a technická analýza, anomálie, statistická arbitráž, global macro |
-| 6 | Dluhopisové trhy | *(zatím bez podkladů)* | durace, konvexita, časová struktura, modely výnosové křivky, likviditní prémie, forwardové sazby, riding the yield curve |
-| 7 | Devizové trhy | *(zatím bez podkladů)* | PPP, reálný kurz, CIP, UIP, faktorové modely kurzů |
-| 8 | Futures | *(zatím bez podkladů)* | forward × futures, hedging, contango, normal backwardation |
-| 9 | Oceňování opcí | *(zatím bez podkladů)* | put-call parita, Black–Scholes, binomické stromy, Monte Carlo, konečné diference |
-| 10 | Řecká písmena a hedging | *(zatím bez podkladů)* | greeks, hedging opčního portfolia, opční strategie |
-| 11 | Implikovaná volatilita a VRP | *(zatím bez podkladů)* | implikovaná volatilita, volatility surface, model-free volatilita, volatility risk premium |
-| 12 | Stochastické modely a exotické opce | *(zatím bez podkladů)* | CEV, IVF, Heston, SABR, exotické opce |
+| 1 | R pro čtení skriptů | slidy 01, L01, L02_S01 | pipe, `group_by`/`summarize`, `lag`, dlouhý × široký formát, matice a `%*%`, `lm` |
+| 2 | Data, výnosy a S&P 500 | slidy 02, L02_S02–03 | `tq_get`, upravené ceny, log × prosté výnosy, kumulativní výnos, drawdown, t-test, robustnost, Monday effect |
+| 3 | Optimalizace portfolia a CAPM | slidy 03, L03_S01–02, L03_S04 | diverzifikace, MPT, efficient frontier, CML, minimum variance, tangency, Sharpe, omezení vah (`fmincon`), in/out-of-sample, CAPM, SML, beta, low-beta anomálie, BaB |
+| 4 | Faktorové modely | slidy 04, L04_S01–02 | SMB, HML, RMW, CMA, Mom, reversal, rebalancing, faktorový model $\mu$ a $\Sigma$, alfa × prémie, Fama-MacBeth |
+| 5 | Řízení rizika | slidy 05, L04_S02 ř. 433–480 | VaR, CVaR (expected shortfall), škálování $\sqrt h$, tlusté chvosty, volatility clustering, GARCH(1,1), DCC-GARCH, dynamický VaR |
+
+Postup v R ke každému tématu: `courses/case-studies-kucharka.html`.
 
 ## Úkol 1 (Homework 1)
 
@@ -88,14 +78,12 @@ Návod krok za krokem je v poznámkách (`courses/case-studies.html#ukol-1`).
 
 ## Na co se zaměřit
 
-- **Test:** nejspíš R kód (co vypíše, doplnit funkci) a teorie z přednášek (MPT, CAPM, faktory). Forma zatím není známá.
-- **Početní příklady:** váhy minimum-variance a tangency portfolia, Sharpe ratio (anualizace $\sqrt{12}$), beta a očekávaný výnos z CAPM, převody log × prosté výnosy
-- **Projekt:** úkol 1 je hlavní hmatatelná práce v následujících týdnech
+- **Zkouška (18. 12. 2026, 16:15, SB 107):** podle vyučujícího na počítači v RStudiu, 3 case studies, ke každé kód a odpověď na otázku, učitelovy skripty k dispozici. V harmonogramu InSIS je zapsaná jako „písemná“, ověřit.
+- **Co trénovat:** upravit skript (tickery, období, `sYear`, $r_f$, meze vah), spustit ho a výsledek interpretovat (Sharpe p.a., váhy, beta, p-hodnota, VaR)
+- **Početní minimum:** Sharpe a jeho anualizace $\sqrt{12}$, CAPM očekávaný výnos, VaR $= \sigma_w q_\alpha$ a škálování $\sqrt h$
 
 ## Otevřené otázky
 
-- Datum a forma závěrečného testu (teorie? R kód? obojí?)
+- Formát zkoušky: „písemná“ v InSIS × „na počítači v RStudiu“ podle vyučujícího
+- Bude na zkouškovém počítači internet (Yahoo, French library) a nainstalované balíčky `frenchdata`, `rugarch`, `rmgarch`?
 - Kolik bude „course projects“ a jak se dělí 50 %?
-- Zadání úkolu 1 má dvě nesrovnalosti: úvod Části 1 mluví o „6 factor ETFs (Value a Size)“, ale vyjmenovává 8 multi-asset ETF; dále „data do 2024/10“ × kroky „2007/05–2026/10“ a out-sample do 2026/10. Doporučení: držet se seznamu 8 ETF a období do 2026/10, v reportu to uvést, případně se zeptat vyučujícího.
-- Co se přednášelo 10. 11. (skripty k portfoliím jsou z tohoto data) a kdy přijdou skripty k faktorovým modelům?
-- Zůstanou v kurzu bloky o dluhopisech, FX, futures a opcích tak, jak je uvádí osnova? Čekáme na slidy.
