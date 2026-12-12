@@ -60,21 +60,51 @@
     "title": "Odevzdání projektu papírově na přednášce (20 %)"
   },
   {
-    "courseCode": "1BP404",
-    "date": "2026-12-21",
-    "type": "zkouska",
-    "title": "Předtermín ústní zkoušky 8:30–11:00"
-  },
-  {
-    "courseCode": "1BP404",
-    "date": "2027-01-04",
-    "type": "zkouska",
-    "title": "Ústní zkouška 8:30–11:00 (další termíny 5., 7., 12., 14., 18., 21., 28. 1.)"
-  },
-  {
     "courseCode": "1BP461",
     "date": "2026-12-15",
     "type": "deadline",
     "title": "Homework 1: ETF optimalizace + dual momentum (report + R kód, odevzdávárna InSIS)"
+  },
+  {
+    "courseCode": "1BP443",
+    "date": "2026-12-16",
+    "type": "zkouska",
+    "title": "Zkouška 7:30, SB 236 (D. Slánský)"
+  },
+  {
+    "courseCode": "1BP461",
+    "date": "2026-12-18",
+    "type": "zkouska",
+    "title": "Zkouška písemná 16:15, SB 107 (M. Fičura)"
+  },
+  {
+    "courseCode": "1BP440",
+    "date": "2027-01-05",
+    "type": "zkouska",
+    "title": "Zkouška e-test 10:00, NB B (P. Teplý)"
+  },
+  {
+    "courseCode": "1MT461",
+    "date": "2027-01-06",
+    "type": "zkouska",
+    "title": "Zkouška písemná 16:15, NB A (K. Brůna)"
+  },
+  {
+    "courseCode": "1BP441",
+    "date": "2027-01-07",
+    "type": "zkouska",
+    "title": "Zkouška e-test 9:30, RB 209 (E. Ducháčková)"
+  },
+  {
+    "courseCode": "1BP404",
+    "date": "2027-01-12",
+    "type": "zkouska",
+    "title": "Zkouška ústní 8:30, NB 177A (P. Musílek)"
+  },
+  {
+    "courseCode": "1BP403",
+    "date": "2027-01-19",
+    "type": "zkouska",
+    "title": "Zkouška písemná 12:45, NB A (P. Dvořák)"
   }
 ]

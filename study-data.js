@@ -45,7 +45,13 @@ window.COURSES = [
       11,
       12
     ],
-    "events": []
+    "events": [
+      {
+        "date": "2027-01-19",
+        "type": "zkouska",
+        "title": "Zkouška písemná 12:45, NB A (P. Dvořák)"
+      }
+    ]
   },
   {
     "code": "1BP404",
@@ -107,14 +113,9 @@ window.COURSES = [
         "title": "Odevzdání projektu papírově na přednášce (20 %)"
       },
       {
-        "date": "2026-12-21",
+        "date": "2027-01-12",
         "type": "zkouska",
-        "title": "Předtermín ústní zkoušky 8:30–11:00"
-      },
-      {
-        "date": "2027-01-04",
-        "type": "zkouska",
-        "title": "Ústní zkouška 8:30–11:00 (další termíny 5., 7., 12., 14., 18., 21., 28. 1.)"
+        "title": "Zkouška ústní 8:30, NB 177A (P. Musílek)"
       }
     ]
   },
@@ -159,6 +160,11 @@ window.COURSES = [
         "date": "2026-11-30",
         "type": "jine",
         "title": "Termíny závěrečného testu vypsány v InSIS (3+1)"
+      },
+      {
+        "date": "2027-01-05",
+        "type": "zkouska",
+        "title": "Zkouška e-test 10:00, NB B (P. Teplý)"
       }
     ]
   },
@@ -207,6 +213,11 @@ window.COURSES = [
         "date": "2026-10-26",
         "type": "test",
         "title": "Průběžný test (40 %)"
+      },
+      {
+        "date": "2027-01-06",
+        "type": "zkouska",
+        "title": "Zkouška písemná 16:15, NB A (K. Brůna)"
       }
     ]
   },
@@ -363,6 +374,11 @@ window.COURSES = [
         "date": "2026-10-29",
         "type": "test",
         "title": "1. průběžný test (max 40 b.): UPR, chain ladder, IBNR, škodní procento, produkty, CF model"
+      },
+      {
+        "date": "2027-01-07",
+        "type": "zkouska",
+        "title": "Zkouška e-test 9:30, RB 209 (E. Ducháčková)"
       }
     ]
   },
@@ -412,6 +428,11 @@ window.COURSES = [
         "date": "2026-12-15",
         "type": "deadline",
         "title": "Homework 1: ETF optimalizace + dual momentum (report + R kód, odevzdávárna InSIS)"
+      },
+      {
+        "date": "2026-12-18",
+        "type": "zkouska",
+        "title": "Zkouška písemná 16:15, SB 107 (M. Fičura)"
       }
     ]
   },
@@ -462,6 +483,11 @@ window.COURSES = [
         "date": "2026-12-16",
         "type": "deadline",
         "title": "Prezentace řešení II (předpoklad podle sylabu)"
+      },
+      {
+        "date": "2026-12-16",
+        "type": "zkouska",
+        "title": "Zkouška 7:30, SB 236 (D. Slánský)"
       }
     ]
   }

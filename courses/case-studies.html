@@ -26,6 +26,7 @@
             <a class="navbar-brand" href="../index.html"><i class="fas fa-arrow-left me-2"></i>Dashboard</a>
             <span class="navbar-text mx-auto"><strong>Případové studie z kapitálových trhů a bankovnictví</strong></span>
             <a class="btn btn-link text-white" href="../plan.html?course=1BP461" title="Studijní plán"><i class="fas fa-book-open"></i></a>
+            <a class="btn btn-link text-white" href="case-studies-kucharka.html" title="Kuchařka R na zkoušku"><i class="fas fa-utensils"></i></a>
             <a class="btn btn-link text-white" href="../quiz.html?course=1BP461" title="Procvičit v quizu"><i class="fas fa-question-circle"></i></a>
             <button class="btn btn-link text-white" onclick="var d=document.body.classList.contains('dark-mode');document.body.classList.remove('dark-mode');window.print();if(d)document.body.classList.add('dark-mode')" title="Exportovat do PDF (Tisk → Uložit jako PDF)">
                 <i class="fas fa-file-pdf"></i>
@@ -42,6 +43,8 @@
                 <nav class="topic-nav">
                     <strong class="d-block mb-2 text-muted" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:.05em">Obsah</strong>
                     <ul class="nav flex-column">
+                        <li><a class="nav-link py-1" href="case-studies-kucharka.html"><i class="fas fa-utensils me-1"></i>Kuchařka R na zkoušku</a></li>
+                        <li><a class="nav-link py-1" href="#uvod">O čem předmět je</a></li>
                         <li><a class="nav-link py-1" href="#harmonogram">Harmonogram</a></li>
                         <li><a class="nav-link py-1" href="#ukol-1">Úkol 1</a></li>
                         <li><a class="nav-link py-1" href="#topic-1">1. Úvod do R</a></li>
@@ -64,6 +67,36 @@
             <div class="col-lg-9">
                 <h1 class="mb-1">Případové studie z kapitálových trhů a bankovnictví</h1>
                 <p class="text-muted mb-4">1BP461 &middot; 4 kredity &middot; Semestrální projekty (50 %) &middot; Závěrečný test (50 %)</p>
+
+                <section class="topic-section" id="uvod">
+                    <h3>O čem předmět je</h3>
+                    <p class="text-muted small">Shrnutí podle slidů <code>1BP453_00–05</code> a skriptů <code>Lecture_01–04</code> (M. Fičura) · podrobnosti v tématech 1–4 a v <a href="case-studies-kucharka.html">kuchařce R na zkoušku</a></p>
+
+                    <p>Předmět řeší jednu otázku: <strong>jak z historických dat rozumně poskládat portfolio a jak poznat, jestli strategie opravdu funguje</strong>. Všechno se dělá v R na skutečných datech z Yahoo Finance a z datové knihovny Kennetha Frenche. Teorie je jen tolik, kolik je potřeba k pochopení kódu. Proto se předmět jmenuje „případové studie“ (<em>case studies</em>): každá přednáška je jeden příklad z praxe, který se od stažení dat dotáhne až k závěru.</p>
+
+                    <p><strong>Začíná se nástroji.</strong> První dvě přednášky učí základy R (vektory, matice, cykly, funkce) a balíčky <code>tidyverse</code> a <code>tidyquant</code>. Ty stáhnou ceny akcií a ETF, spočítají výnosy (<em>returns</em>), kumulativní výnos a propad od maxima (<em>drawdown</em>) a nakreslí grafy. První case study se ptá, co dělá index S&amp;P 500 den po velkém propadu. Na ní se ukazuje princip, který se pak opakuje celý semestr: z dat vyjde nějaký efekt a hned se testuje, jestli je statisticky významný (<em>t-test</em>) a jestli vydrží i na novějších datech (<em>robustness</em>). Většina „objevů“ tímhle testem neprojde.</p>
+
+                    <p><strong>Jádrem předmětu je optimalizace portfolia</strong> podle moderní teorie portfolia (<em>Modern Portfolio Theory</em>, Markowitz). Každé aktivum popíšeme očekávaným výnosem $\mu$ a kovarianční maticí $\Sigma$, která říká, jak moc kolísá a jak se pohybuje s ostatními. Z nich se spočítají typická portfolia: rovnoměrně vážené (<em>equal-weight</em>), s minimálním rozptylem (<em>minimum variance</em>) a s nejvyšším Sharpeho poměrem (<em>tangency portfolio</em>). Spočítají se i hranice efektivních portfolií (<em>efficient frontier</em>) a přímka kapitálového trhu (<em>capital market line</em>). Na papíře vyjde tangency portfolio vždy nejlíp. V praxi ale dává extrémní páky a shorty, protože $\mu$ odhadujeme z historie velmi nepřesně a optimalizace tyhle chyby zesílí. Proto se přidávají omezení vah (<em>constraints</em>, numericky přes <code>fmincon</code>) a hlavně se odhad dělá jen na části dat (<em>in-sample</em>) a výkon se měří na datech, která model neviděl (<em>out-of-sample</em>). Teprve to ukáže, jestli strategie funguje, nebo se jen přizpůsobila minulosti.</p>
+
+                    <p><strong>Druhá polovina hledá lepší odhady $\mu$ a $\Sigma$.</strong> Místo prostých historických průměrů je dodá model. <strong>CAPM</strong> říká, že očekávaný výnos akcie závisí jen na její citlivosti na trh (beta), a z bet se dá sestavit i kovarianční matice. Test na akciích Dow Jones ale ukazuje, že vyšší beta se vyšším výnosem neodměňuje. Na tom stojí strategie <em>betting-against-beta</em>. <strong>Faktorové modely</strong> (Fama-French: trh, velikost, hodnota, ziskovost, investice, momentum) vysvětlují výnosy víc faktory najednou. Kovarianční matice z nich je méně zašuměná, a tedy stabilnější pro optimalizaci. Regrese Fama-MacBeth pak ověřuje, jestli jsou citlivosti na faktory opravdu odměňované vyšším výnosem.</p>
+
+                    <p><strong>Poslední část je řízení rizika</strong> (<em>portfolio risk management</em>). Z $\Sigma$ a vah portfolia se spočítá <em>Value at Risk</em> (jakou ztrátu s danou pravděpodobností nepřekročíme) a <em>expected shortfall</em> (jaká je průměrná ztráta, když ji překročíme), převedené na různé horizonty. Protože volatilita v čase kolísá a v krizích prudce roste, odhaduje se nakonec kovarianční matice dynamicky modelem DCC-GARCH. VaR se pak mění podle situace na trhu, místo aby byl celou dobu stejný.</p>
+
+                    <div class="insight-box"><strong>Jedna věta na celý předmět:</strong> stáhni data → spočítej výnosy → odhadni $\mu$ a $\Sigma$ (historicky, z CAPM nebo z faktorů) → najdi váhy → otestuj je na datech, která model neviděl → změř riziko. Každá case study je obměna tohoto postupu. Proto se u zkoušky dá pracovat s učitelovými skripty: stačí poznat, kterou část postupu zadání mění.</div>
+
+                    <table class="table table-bordered summary-table">
+                        <thead><tr><th>Blok</th><th>Hlavní otázka</th><th>Podklady</th><th>Poznámky</th></tr></thead>
+                        <tbody>
+                            <tr><td>R a data</td><td>jak získat a upravit tržní data</td><td>slidy 01–02, <code>Lecture_01–02</code></td><td><a href="#topic-1">téma 1</a>, <a href="#topic-2">2</a></td></tr>
+                            <tr><td>optimalizace portfolia</td><td>jak rozdělit peníze mezi aktiva</td><td>slidy 03, <code>Lecture_03_Script_01–02</code></td><td><a href="#topic-3">téma 3</a></td></tr>
+                            <tr><td>CAPM</td><td>odměňuje trh riziko (betu)?</td><td>slidy 03, <code>Lecture_03_Script_04</code></td><td><a href="#topic-3">téma 3</a></td></tr>
+                            <tr><td>faktorové modely</td><td>které faktory vysvětlují výnosy?</td><td>slidy 04, <code>Lecture_04_Script_01–02</code></td><td><a href="#topic-4">téma 4</a></td></tr>
+                            <tr><td>řízení rizika</td><td>kolik můžeme ztratit?</td><td>slidy 05 (kód jen ve slidech)</td><td><a href="case-studies-kucharka.html#r-var">kuchařka R13–R14</a></td></tr>
+                        </tbody>
+                    </table>
+
+                    <p class="mb-0"><strong>Zkouška:</strong> na počítači v RStudiu, 3 case studies. Ke každé napíšeš kód a odpovíš na otázku. Učitelovy skripty ze semestru máš k dispozici, takže se nehodnotí paměť, ale to, jestli skript umíš upravit a výsledek vysvětlit (podle informace od vyučujícího, prosinec 2026).</p>
+                </section>
 
                 <section class="topic-section" id="harmonogram">
                     <h3>Harmonogram</h3>
