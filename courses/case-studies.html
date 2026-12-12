@@ -45,6 +45,7 @@
                     <ul class="nav flex-column">
                         <li><a class="nav-link py-1" href="case-studies-kucharka.html"><i class="fas fa-utensils me-1"></i>Kuchařka R na zkoušku</a></li>
                         <li><a class="nav-link py-1" href="#uvod">O čem předmět je</a></li>
+                        <li><a class="nav-link py-1" href="#pojmy">Základní pojmy</a></li>
                         <li><a class="nav-link py-1" href="#harmonogram">Harmonogram</a></li>
                         <li><a class="nav-link py-1" href="#ukol-1">Úkol 1</a></li>
                         <li><a class="nav-link py-1" href="#topic-1">1. R pro čtení skriptů</a></li>
@@ -88,6 +89,158 @@
                     </table>
 
                     <p class="mb-0"><strong>Zkouška:</strong> na počítači v RStudiu, 3 case studies. Ke každé napíšeš kód a odpovíš na otázku. Učitelovy skripty ze semestru máš k dispozici, takže se nehodnotí paměť, ale to, jestli skript umíš upravit a výsledek vysvětlit (podle informace od vyučujícího, prosinec 2026).</p>
+                </section>
+
+                <section class="topic-section" id="pojmy">
+                    <h3>Základní pojmy: co bys měl znát předem</h3>
+                    <p class="text-muted small">Předpoklady, se kterými slidy počítají a nevysvětlují je. Vzorce odpovídají tomu, jak se počítají ve skriptech (měsíční data, $r_f$ = 3 % p.a. / 12). Příklady jsou vlastní, čísla zaokrouhlená.</p>
+
+                    <h4>0. Proměnné ve vzorcích</h4>
+                    <p>Tahle tabulka je klíč ke všem vzorcům v poznámkách i ve slidech. Tučná písmena jsou vektory nebo matice (jedno číslo pro každé aktivum), obyčejná jsou jednotlivá čísla. Index $i$ = konkrétní aktivum, $t$ = období (den, měsíc), $M$ = trh, $p$ = portfolio.</p>
+                    <table class="table table-bordered summary-table">
+                        <thead><tr><th>Symbol</th><th>Význam</th><th>Typická hodnota / jednotka</th><th>V R skriptech</th></tr></thead>
+                        <tbody>
+                            <tr><td>$P_t$</td><td>cena (upravená) v čase $t$</td><td>USD</td><td><code>adjusted</code></td></tr>
+                            <tr><td>$R_t$, $R_{i,t}$</td><td>prostý výnos (aktiva $i$) v období $t$</td><td>0,01 = 1 % za měsíc</td><td><code>returnS</code>, <code>ret</code></td></tr>
+                            <tr><td>$r_t$</td><td>logaritmický výnos</td><td>skoro stejný jako $R_t$ u malých změn</td><td><code>return</code>, <code>logreturn</code></td></tr>
+                            <tr><td>$n$, $T$</td><td>počet aktiv, počet období</td><td>8 ETF, 200 měsíců</td><td><code>ncol(ret)</code>, <code>nrow(ret)</code></td></tr>
+                            <tr><td>$\mathbf w$, $w_i$</td><td>váhy portfolia: jaký podíl peněz jde do aktiva $i$; součet = 1</td><td>0,25 = 25 %; záporná = short, &gt;1 = páka</td><td><code>w</code>, sloupce <code>W</code></td></tr>
+                            <tr><td>$\mathbf 1$</td><td>vektor samých jedniček; $\mathbf w'\mathbf 1 = 1$ je zápis „váhy dají dohromady 100 %“</td><td>–</td><td><code>rep(1, n)</code></td></tr>
+                            <tr><td>$\boldsymbol\mu$, $\mu_i$</td><td>očekávaný (průměrný) výnos aktiv</td><td>0,6 % měsíčně ≈ 7 % ročně</td><td><code>mju = colMeans(ret)</code></td></tr>
+                            <tr><td>$\sigma$, $\sigma^2$</td><td>volatilita (směrodatná odchylka), rozptyl</td><td>akcie ~4–5 % měsíčně, ~15–20 % ročně</td><td><code>sd()</code>, <code>var()</code></td></tr>
+                            <tr><td>$
+ho_{ij}$</td><td>korelace dvou aktiv</td><td>−1 až +1; SPY a EFA ~0,9</td><td><code>cor()</code></td></tr>
+                            <tr><td>$\Sigma$</td><td>kovarianční matice ($n\times n$): rozptyly na diagonále, kovariance mimo ni</td><td>čísla řádu 0,001</td><td><code>covmat = cov(ret)</code></td></tr>
+                            <tr><td>$\Sigma^{-1}$</td><td>inverze kovarianční matice; v optimalizaci „trestá“ riziková a navzájem korelovaná aktiva</td><td>–</td><td><code>solve(covmat)</code>, <code>ginv(covmat)</code></td></tr>
+                            <tr><td>$\mathbf w'$</td><td>transpozice (řádek místo sloupce); $\mathbf w'\boldsymbol\mu$ = vážený součet</td><td>–</td><td><code>t(w)</code>, <code>%*%</code></td></tr>
+                            <tr><td>$\mu_p$, $\sigma_p$</td><td>výnos a volatilita portfolia: $\mathbf w'\boldsymbol\mu$ a $\sqrt{\mathbf w'\Sigma\mathbf w}$</td><td>–</td><td><code>sum(w*mju)</code>, <code>sqrt(t(w)%*%covmat%*%w)</code></td></tr>
+                            <tr><td>$r_f$</td><td>bezriziková sazba ve stejné frekvenci jako výnosy</td><td>3 % p.a. = 0,0025 měsíčně</td><td><code>rf = 0.03/12</code></td></tr>
+                            <tr><td>$R_M$</td><td>výnos trhu (S&amp;P 500, Dow Jones nebo faktor Mkt)</td><td>–</td><td><code>SPY</code>, <code>Mkt-RF</code> (už mínus $r_f$)</td></tr>
+                            <tr><td>$R - r_f$</td><td>nadvýnos (<em>excess return</em>)</td><td>–</td><td><code>ret - rf</code></td></tr>
+                            <tr><td>$SR$</td><td>Sharpeho poměr</td><td>měsíčně 0,1–0,3; ročně 0,3–1</td><td><code>(mean - rf)/sd</code></td></tr>
+                            <tr><td>$\beta_i$</td><td>beta: citlivost aktiva na trh (nebo na faktor)</td><td>trh = 1; 0,5 defenzivní, 1,5 agresivní</td><td>sklon z <code>lm()</code></td></tr>
+                            <tr><td>$\alpha_i$</td><td>alfa: výnos, který beta nevysvětlí</td><td>teorie: 0; v datech ±0,1–0,5 % měsíčně</td><td><em>intercept</em> z <code>lm()</code></td></tr>
+                            <tr><td>$\varepsilon_{i,t}$</td><td>reziduum: specifická (firemní) část výnosu</td><td>průměr 0</td><td><code>residuals()</code></td></tr>
+                            <tr><td>$\sigma_\varepsilon^2$, $D$</td><td>rozptyl rezidua; $D$ = diagonální matice těchto rozptylů</td><td>–</td><td><code>diag()</code></td></tr>
+                            <tr><td>$F_t$, $\bar F$</td><td>výnosy faktorů (Mkt, SMB, HML …) a jejich průměr = faktorová prémie</td><td>–</td><td>sloupce z <code>frenchdata</code></td></tr>
+                            <tr><td>$B$, $\Omega$</td><td>matice bet aktiv na faktory ($n\times k$), kovarianční matice faktorů</td><td>–</td><td>koeficienty z <code>lm()</code>, <code>cov(F)</code></td></tr>
+                            <tr><td>$p$, $q_p$</td><td>hladina spolehlivosti VaR a kvantil normálního rozdělení</td><td>99 % → $q$ = 2,326; 95 % → 1,645</td><td><code>qnorm(0.99)</code></td></tr>
+                            <tr><td>$h$</td><td>horizont VaR ve dnech nebo měsících</td><td>VaR roste s $\sqrt h$</td><td>–</td></tr>
+                            <tr><td>$\omega$, $\alpha$, $\beta$ (GARCH)</td><td>parametry GARCH: konstanta, reakce na poslední šok, setrvačnost volatility. Pozor, nemají nic společného s alfou a betou z CAPM.</td><td>$\alpha$ ≈ 0,1, $\beta$ ≈ 0,9</td><td><code>rugarch</code></td></tr>
+                        </tbody>
+                    </table>
+
+                    <h4>1. Ceny a výnosy</h4>
+                    <p><strong>Upravená cena</strong> (<em>adjusted price</em>) je cena očištěná o splity a dividendy. Když firma vyplatí dividendu, cena akcie spadne zhruba o její výši, ale akcionář nic neztratil, peníze dostal. Upravená cena tenhle skok vyrovná, takže výnos z ní spočítaný odpovídá tomu, co investor opravdu vydělal. Proto skripty vždy pracují se sloupcem <code>adjusted</code>, ne <code>close</code>.</p>
+
+                    <p><strong>Prostý výnos</strong> (<em>simple return</em>) je procentní změna ceny: $R_t = \dfrac{P_t}{P_{t-1}} - 1$. <strong>Logaritmický výnos</strong> (<em>log return</em>) je $r_t = \ln\dfrac{P_t}{P_{t-1}} = \ln(1+R_t)$. Pro malé změny jsou skoro stejné (1 % ≈ 0,995 %), u velkých pohybů se liší. Převod zpět: $R = e^{r} - 1$.</p>
+
+                    <div class="thm-box"><strong>Proč dva druhy výnosů:</strong> každý se dá sčítat jiným směrem.
+                        <ul class="mb-0">
+                            <li><strong>Log výnosy se sčítají v čase.</strong> Výnos za měsíc = součet denních log výnosů. Proto skripty počítají denní log výnosy, sečtou je za měsíc a pak převedou na prostý výnos přes $e^r - 1$.</li>
+                            <li><strong>Prosté výnosy se váží napříč aktivy.</strong> Výnos portfolia = vážený průměr prostých výnosů aktiv: $R_p = \sum_i w_i R_i = \mathbf w'\mathbf R$. S log výnosy to neplatí. Proto se optimalizace portfolia dělá na prostých měsíčních výnosech.</li>
+                        </ul>
+                    </div>
+
+                    <div class="ex-box"><strong>Příklad:</strong> cena jde 100 → 110 → 99.
+                        <ul class="mb-0">
+                            <li>Prosté výnosy: +10 % a −10 %. Jejich součet je 0 %, ale skutečně jsi ztratil 1 % (99/100 − 1). Prosté výnosy se v čase sčítat nedají.</li>
+                            <li>Log výnosy: $\ln(1{,}1) = 0{,}0953$ a $\ln(0{,}9) = -0{,}1054$. Součet je −0,0101 a $e^{-0{,}0101} - 1 = -1\,\%$. Sedí.</li>
+                        </ul>
+                    </div>
+
+                    <p><strong>Kumulativní výnos</strong> (<em>cumulative return</em>) ukazuje, kolik by dnes měla 1 koruna investovaná na začátku: $\prod_t (1+R_t)$, v R <code>cumprod(1 + R)</code>. Z toho jsou grafy „Cumulative value of 1 invested“. <strong>Propad od maxima</strong> (<em>drawdown</em>) je, o kolik je hodnota pod svým dosavadním maximem: $\dfrac{V_t}{\max_{s\le t} V_s} - 1$. Maximální drawdown je nejhorší takový propad v historii, typicky 2008 nebo 2020.</p>
+
+                    <p><strong>Převod na roční hodnoty</strong> (<em>annualization</em>) z měsíčních dat: průměrný výnos × 12, volatilita × $\sqrt{12}$, Sharpe × $\sqrt{12}$. Volatilita roste s odmocninou času, protože se sčítají rozptyly nezávislých měsíců, ne směrodatné odchylky. Z denních dat je to × 252 a × $\sqrt{252}$.</p>
+
+                    <h4>2. Riziko a vztahy mezi aktivy</h4>
+                    <table class="table table-bordered summary-table">
+                        <thead><tr><th>Pojem</th><th>Co to je</th><th>Vzorec / v R</th></tr></thead>
+                        <tbody>
+                            <tr><td>očekávaný výnos $\mu$ (<em>expected return</em>)</td><td>průměrný výnos, který čekáme do budoucna. Odhadujeme ho historickým průměrem, který je velmi nepřesný.</td><td>$\hat\mu = \frac1T\sum R_t$ · <code>colMeans(ret)</code></td></tr>
+                            <tr><td>volatilita $\sigma$ (<em>volatility</em>)</td><td>směrodatná odchylka výnosů. Říká, jak moc výnos kolísá kolem průměru. Základní míra rizika.</td><td><code>sd(R)</code>; rozptyl $\sigma^2$ = <code>var(R)</code></td></tr>
+                            <tr><td>kovariance (<em>covariance</em>)</td><td>jestli se dvě aktiva pohybují spolu (+) nebo proti sobě (−). Hodnota závisí na jejich volatilitách.</td><td>$\text{Cov}(R_i,R_j) = \rho_{ij}\sigma_i\sigma_j$</td></tr>
+                            <tr><td>korelace $\rho$ (<em>correlation</em>)</td><td>kovariance přepočtená na škálu −1 až +1. Čím nižší, tím víc diverzifikace pomáhá.</td><td><code>cor(ret)</code></td></tr>
+                            <tr><td>kovarianční matice $\Sigma$</td><td>tabulka všech rozptylů (na diagonále) a kovariancí (mimo ni). Spolu s $\mu$ hlavní vstup optimalizace.</td><td><code>cov(ret)</code></td></tr>
+                        </tbody>
+                    </table>
+
+                    <p><strong>Výnos a riziko portfolia</strong> s vahami $\mathbf w$ (součet vah = 1): $\mu_p = \mathbf w'\boldsymbol\mu$ a $\sigma_p^2 = \mathbf w'\Sigma\mathbf w$. Výnos portfolia je vážený průměr výnosů, ale <strong>riziko je menší než vážený průměr rizik</strong>, pokud korelace není 1. To je diverzifikace (<em>diversification</em>). Záporná váha znamená short (prodej vypůjčeného aktiva), váha nad 1 znamená páku (<em>leverage</em>), tedy investici z vypůjčených peněz.</p>
+
+                    <div class="ex-box"><strong>Příklad diverzifikace:</strong> 60 % v akciích ($\sigma$ = 20 %), 40 % v dluhopisech ($\sigma$ = 10 %), korelace 0,2.
+                        $$\sigma_p^2 = 0{,}6^2\cdot0{,}2^2 + 0{,}4^2\cdot0{,}1^2 + 2\cdot0{,}6\cdot0{,}4\cdot0{,}2\cdot0{,}2\cdot0{,}1 = 0{,}0179$$
+                        $\sigma_p = 13{,}4\,\%$, zatímco vážený průměr volatilit je 16 %. Rozdíl 2,6 p. b. je přínos diverzifikace.</div>
+
+                    <p><strong>Systematické a specifické riziko.</strong> Část kolísání akcie je společná celému trhu (recese, sazby): to je <strong>systematické riziko</strong> (<em>systematic, market risk</em>), které diverzifikací neodstraníš. Zbytek je <strong>specifické riziko</strong> (<em>idiosyncratic risk</em>) dané firmou (vedení, produkt, soud), které se v portfoliu s mnoha akciemi vzájemně vyruší. Podle teorie trh platí vyšším očekávaným výnosem jen za systematické riziko, protože specifického se každý zbaví zadarmo.</p>
+
+                    <h4>3. Výkonnost: bezriziková sazba a Sharpe</h4>
+                    <p><strong>Bezriziková sazba</strong> $r_f$ (<em>risk-free rate</em>) je výnos, který dostaneš bez rizika, typicky z krátkodobých státních pokladničních poukázek (T-bills, ETF BIL). <strong>Nadvýnos</strong> (<em>excess return</em>) je $R - r_f$: kolik aktivum vydělalo navíc za to, že neseš riziko. <strong>Riziková prémie</strong> (<em>risk premium</em>) je očekávaný nadvýnos.</p>
+                    <div class="thm-box"><strong>Sharpeho poměr</strong> (<em>Sharpe ratio</em>) = nadvýnos na jednotku rizika:
+                        $$SR = \frac{\mu - r_f}{\sigma}$$
+                        Je to hlavní měřítko, podle kterého se v předmětu porovnávají portfolia. Vyšší výnos sám nic neznamená, pokud byl vykoupen ještě vyšším rizikem.</div>
+                    <div class="ex-box"><strong>Příklad:</strong> průměrný měsíční výnos 0,8 %, měsíční volatilita 4 %, $r_f$ = 3 % / 12 = 0,25 %. Měsíční $SR = (0{,}8 - 0{,}25)/4 = 0{,}1375$, roční $SR = 0{,}1375\cdot\sqrt{12} = 0{,}48$. Pozor na jednotky: $r_f$ musí být měsíční, když jsou výnosy měsíční.</div>
+
+                    <h4>4. Beta a alfa</h4>
+                    <p><strong>Beta</strong> $\beta$ měří, jak citlivě akcie reaguje na pohyb trhu. $\beta = 1{,}5$ znamená, že když trh vyroste o 1 %, akcie v průměru vyroste o 1,5 % (a stejně tak víc padá). $\beta = 1$ má samotný trh, $\beta < 1$ defenzivní akcie (utility, spotřební zboží), $\beta > 1$ cyklické a technologické. Beta měří <strong>systematické</strong> riziko, ne celkové: akcie může být hodně volatilní a mít nízkou betu, pokud její kolísání s trhem nesouvisí.</p>
+                    <div class="formula-block">$$\beta_i = \frac{\text{Cov}(R_i, R_M)}{\text{Var}(R_M)} = \rho_{iM}\frac{\sigma_i}{\sigma_M}$$</div>
+                    <p>V praxi se beta odhaduje regresí nadvýnosu akcie na nadvýnos trhu, tzv. <strong>charakteristická přímka</strong> (<em>security characteristic line</em>, SCL):</p>
+                    <div class="formula-block">$$R_{i,t} - r_f = \alpha_i + \beta_i\,(R_{M,t} - r_f) + \varepsilon_{i,t}$$</div>
+                    <p>V R je to <code>lm(I(Ri - rf) ~ I(RM - rf))</code>: sklon je beta, úsek je alfa, reziduum $\varepsilon$ je specifická složka výnosu.</p>
+                    <p><strong>Alfa</strong> $\alpha$ je výnos navíc, který beta (tedy trh) nevysvětlí. Pokud CAPM platí, má být alfa nulová: veškerý očekávaný nadvýnos je odměna za betu. Kladná alfa znamená, že aktivum vydělalo víc, než odpovídá jeho riziku. Pozor, z historie odhadnutá alfa je většinou statisticky nevýznamná a do budoucna nevydrží, proto ji skripty při odhadu $\mu$ nahrazují nulou.</p>
+                    <div class="ex-box"><strong>Příklad:</strong> kovariance akcie s trhem 0,0012, volatilita trhu 4 % měsíčně (rozptyl 0,0016). $\beta = 0{,}0012/0{,}0016 = 0{,}75$. Trh má průměrný nadvýnos 0,6 % měsíčně, akcie 0,7 %. CAPM by čekal $0{,}75\cdot0{,}6 = 0{,}45\,\%$, takže $\alpha = 0{,}7 - 0{,}45 = 0{,}25\,\%$ měsíčně.</div>
+                    <div class="thm-box"><strong>CAPM</strong> (<em>Capital Asset Pricing Model</em>) z bety dopočítá očekávaný výnos:
+                        $$E[R_i] = r_f + \beta_i\,(E[R_M] - r_f)$$
+                        Graf této přímky (osa x beta, osa y očekávaný výnos) je <strong>přímka trhu cenných papírů</strong> (<em>security market line</em>, SML). Rozdíl proti SCL: SCL je regrese jedné akcie v čase, SML je vztah mezi betou a výnosem napříč všemi akciemi.</div>
+                    <p><strong>Faktorové modely</strong> rozšiřují CAPM na víc „bet“ najednou: kromě trhu i citlivost na velikost firmy (SMB), hodnotu (HML), ziskovost, investice a momentum. Faktor je v praxi <strong>long-short portfolio</strong>: nakoupí jednu skupinu akcií (třeba levné) a prodá druhou (drahé), takže jeho výnos je čistý rozdíl mezi nimi. Alfa je pak výnos, který nevysvětlí žádný z faktorů.</p>
+
+                    <h4>5. Statistika a testování</h4>
+                    <table class="table table-bordered summary-table">
+                        <thead><tr><th>Pojem</th><th>Co to znamená v předmětu</th></tr></thead>
+                        <tbody>
+                            <tr><td>t-statistika, p-hodnota</td><td>Jestli je průměr nebo koeficient regrese odlišný od nuly víc, než by vyšlo náhodou. Orientačně $|t| > 2$ (p &lt; 0,05) = statisticky významné. Průměrné výnosy mají velký šum, takže k významnosti je potřeba hodně dat.</td></tr>
+                            <tr><td>regrese (<em>OLS</em>, <code>lm</code>)</td><td>Odhad bet a alf. Koeficient = sklon, <em>intercept</em> = alfa, $R^2$ = jaký podíl kolísání model vysvětlí.</td></tr>
+                            <tr><td><em>in-sample</em> / <em>out-of-sample</em></td><td>Na in-sample datech model odhadneš, na out-of-sample ho otestuješ. In-sample výsledek optimalizovaného portfolia je vždy přehnaně dobrý, protože váhy jsou přizpůsobené náhodě v těch samých datech.</td></tr>
+                            <tr><td><em>look-ahead bias</em></td><td>Použití informace, kterou bys v daném okamžiku ještě neměl. Například obchodovat podle signálu z konce měsíce t už během měsíce t. Proto se signál posouvá o jedno období (<code>lag</code>).</td></tr>
+                            <tr><td><em>survivorship bias</em></td><td>Studuješ jen firmy, které „přežily“ do dneška (například dnešní složení indexu). Ty, které zkrachovaly nebo z indexu vypadly, chybí, a minulé výnosy pak vypadají lépe, než byly.</td></tr>
+                            <tr><td><em>data mining</em></td><td>Když vyzkoušíš hodně pravidel, některá vyjdou významná čistě náhodou. Ochranou je test na jiném období.</td></tr>
+                            <tr><td>kvantil (<em>quantile</em>)</td><td>Hodnota, pod kterou leží dané procento pozorování. 1% kvantil výnosů = výnos, který je horší jen v 1 % případů. Na tom stojí VaR (<a href="#topic-5">téma 5</a>).</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h4>6. Strategie a portfolia, která v předmětu padají</h4>
+                    <table class="table table-bordered summary-table">
+                        <thead><tr><th>Název</th><th>Co dělá</th><th>Kde</th></tr></thead>
+                        <tbody>
+                            <tr><td><em>buy-and-hold</em></td><td>koupíš a držíš, nic neměníš. Základní srovnání pro každou aktivní strategii.</td><td>všude</td></tr>
+                            <tr><td><em>rebalancing</em></td><td>pravidelné vracení vah na cílové hodnoty (měsíčně, denně). Ve skriptech se fixní váhy drží každý měsíc znovu.</td><td>témata 3, 4</td></tr>
+                            <tr><td><em>equal-weight</em> (1/N)</td><td>stejná váha do každého aktiva. Nic neodhaduje, a proto často překvapivě dobře obstojí out-of-sample.</td><td><a href="#topic-3">téma 3</a></td></tr>
+                            <tr><td><em>minimum variance</em> (MV)</td><td>portfolio s nejmenší volatilitou: $\mathbf w \propto \Sigma^{-1}\mathbf 1$. Nepotřebuje $\mu$, proto je stabilnější.</td><td><a href="#topic-3">téma 3</a></td></tr>
+                            <tr><td><em>tangency</em> (max Sharpe)</td><td>portfolio s nejvyšším Sharpeho poměrem: $\mathbf w \propto \Sigma^{-1}(\boldsymbol\mu - r_f\mathbf 1)$. Teoreticky nejlepší, prakticky extrémní váhy.</td><td><a href="#topic-3">téma 3</a></td></tr>
+                            <tr><td><em>constrained tangency</em></td><td>max Sharpe s omezením vah (např. 0 ≤ w ≤ 0,5, bez shortů a páky), řešené numericky přes <code>fmincon</code>.</td><td><a href="#topic-3">téma 3</a></td></tr>
+                            <tr><td><em>risk parity</em></td><td>váhy podle rizika, ne podle peněz: naivně $w_i \propto 1/\sigma_i$, takže méně volatilní aktiva dostanou víc.</td><td><a href="#topic-3">téma 3</a></td></tr>
+                            <tr><td><em>long-only</em> / <em>long-short</em></td><td>long-only = jen nákupy (váhy ≥ 0); long-short = nakupuješ jedny a shortuješ druhé.</td><td>témata 3, 4</td></tr>
+                            <tr><td><em>market-neutral</em></td><td>long-short portfolio s celkovou betou 0, takže nezávisí na směru trhu.</td><td><a href="#topic-3">téma 3</a></td></tr>
+                            <tr><td><em>momentum</em></td><td>kupuje to, co v posledních ~12 měsících rostlo nejvíc. Relativní momentum = srovnání aktiv mezi sebou, absolutní (<em>time-series</em>) = srovnání s hotovostí.</td><td>úkol 1, <a href="#topic-4">téma 4</a> (faktor Mom)</td></tr>
+                            <tr><td><em>dual momentum</em> (Antonacci)</td><td>kombinace obou: každý měsíc vyber z X, Y a T-bills (BIL) to, co mělo nejvyšší 12měsíční výnos. Když vyhrají T-bills, jsi v hotovosti a vyhneš se části propadů.</td><td><a href="#ukol-1">úkol 1</a></td></tr>
+                            <tr><td><em>reversal</em> (ST_Rev, LT_Rev)</td><td>opak momenta: kupuje loňské (nebo minulý měsíc) poražené a prodává vítěze. Krátkodobý reversal funguje hlavně s denním rebalancingem, což v praxi zabijí transakční náklady.</td><td><a href="#topic-4">téma 4</a></td></tr>
+                            <tr><td><em>value</em> (HML)</td><td>kupuje levné akcie (vysoký poměr účetní a tržní hodnoty), prodává drahé (růstové).</td><td><a href="#topic-4">téma 4</a></td></tr>
+                            <tr><td><em>size</em> (SMB)</td><td>kupuje malé firmy, prodává velké.</td><td><a href="#topic-4">téma 4</a></td></tr>
+                            <tr><td><em>profitability</em> (RMW), <em>investment</em> (CMA)</td><td>kupuje ziskové firmy / firmy, které investují konzervativně; prodává opak.</td><td><a href="#topic-4">téma 4</a></td></tr>
+                            <tr><td><em>betting-against-beta</em> (BaB)</td><td>kupuje akcie s nízkou betou (s pákou), shortuje akcie s vysokou betou, celková beta 0. Vydělává, protože trh vysokou betu odměňuje méně, než říká CAPM (<em>low-beta anomaly</em>).</td><td><a href="#topic-3">téma 3</a></td></tr>
+                            <tr><td>nákup po propadu (<em>buy the dip</em>)</td><td>case study S&amp;P 500: koupit den po velkém poklesu indexu. Ukázka testování efektu t-testem a jeho robustnosti.</td><td><a href="#topic-2">téma 2</a></td></tr>
+                            <tr><td>pondělní efekt (<em>Monday effect</em>)</td><td>kalendářní anomálie: jiné výnosy v pondělí než v ostatní dny. Na starých datech významná, na novějších mizí.</td><td><a href="#topic-2">téma 2</a></td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="summary-box"><strong>Shrnutí:</strong>
+                        <ul class="mb-0">
+                            <li>Log výnosy sčítáš v čase, prosté výnosy vážíš v portfoliu. Vždy z upravených cen.</li>
+                            <li>Riziko = volatilita; riziko portfolia je $\mathbf w'\Sigma\mathbf w$ a díky nízkým korelacím je menší než průměr rizik.</li>
+                            <li>Sharpe = (výnos − $r_f$) / volatilita; z měsíčního na roční × $\sqrt{12}$.</li>
+                            <li>Beta = citlivost na trh (systematické riziko), alfa = výnos, který beta nevysvětlí. CAPM: $E[R] = r_f + \beta(E[R_M] - r_f)$.</li>
+                            <li>Výsledek, který platí jen in-sample, nebo stojí na look-ahead či survivorship bias, neplatí.</li>
+                        </ul>
+                    </div>
                 </section>
 
                 <section class="topic-section" id="harmonogram">
@@ -373,17 +526,19 @@
                     <h4>Co je faktor</h4>
                     <p>Faktor je <strong>výnos long-short portfolia</strong>: koupí se akcie s nějakou vlastností a stejným objemem se prodají akcie s opačnou vlastností. Takové portfolio nic nestojí (<em>self-financing</em>), takže kdyby trh danou vlastnost neodměňoval, mělo by dlouhodobě nulový výnos. Když vydělává, je za tou vlastností prémie. Fama a French a jejich následovníci používají tyto faktory:</p>
                     <table class="table table-bordered summary-table">
-                        <thead><tr><th>Faktor</th><th>Koupit − prodat</th><th>Prémie za…</th></tr></thead>
+                        <thead><tr><th>Zkratka</th><th>Z čeho vznikla</th><th>Co faktor dělá (koupí − prodá)</th><th>Proč by za tím měla být prémie</th></tr></thead>
                         <tbody>
-                            <tr><td>Mkt-RF</td><td>trh − bezriziková sazba</td><td>tržní riziko (jako v CAPM)</td></tr>
-                            <tr><td>SMB</td><td>malé − velké firmy</td><td>velikost (<em>size</em>)</td></tr>
-                            <tr><td>HML</td><td>levné − drahé firmy podle účetní hodnoty k ceně</td><td>hodnotu (<em>value</em>)</td></tr>
-                            <tr><td>RMW</td><td>ziskové − málo ziskové firmy</td><td>ziskovost (<em>profitability</em>)</td></tr>
-                            <tr><td>CMA</td><td>konzervativně − agresivně investující firmy</td><td>investiční politiku</td></tr>
-                            <tr><td>Mom</td><td>loňští vítězové − poražení</td><td>momentum</td></tr>
-                            <tr><td>ST_Rev / LT_Rev</td><td>poražení − vítězové za poslední měsíc / 5 let</td><td>návrat k průměru (<em>reversal</em>)</td></tr>
+                            <tr><td><strong>Mkt-RF</strong></td><td><em>Market minus Risk-Free</em>: trh minus bezriziková sazba</td><td>Koupí celý americký akciový trh (všechny akcie vážené tržní kapitalizací) a odečte výnos T-bills. Je to tržní nadvýnos $R_M - r_f$ z CAPM.</td><td>Za držení akcií místo bezrizikových T-bills nese investor riziko poklesu trhu. Beta na tento faktor je stejná beta jako v CAPM.</td></tr>
+                            <tr><td><strong>SMB</strong></td><td><em>Small Minus Big</em>: malé minus velké</td><td>Koupí akcie firem s malou tržní kapitalizací (cena × počet akcií) a prodá akcie velkých firem.</td><td>Malé firmy jsou rizikovější: snáz zkrachují, hůř se k nim dostává financování a jejich akcie jsou méně likvidní.</td></tr>
+                            <tr><td><strong>HML</strong></td><td><em>High Minus Low</em>: vysoký minus nízký poměr účetní a tržní hodnoty (<em>book-to-market</em>, B/M)</td><td>Koupí „levné“ hodnotové akcie (<em>value</em>, vysoké B/M: trh je oceňuje málo vzhledem k majetku firmy) a prodá „drahé“ růstové akcie (<em>growth</em>, nízké B/M, typicky technologie).</td><td>Levné firmy bývají v potížích a v krizi trpí víc. Alternativní vysvětlení: investoři přeceňují růstové příběhy a hodnotové akcie podceňují.</td></tr>
+                            <tr><td><strong>RMW</strong></td><td><em>Robust Minus Weak</em>: silná minus slabá ziskovost</td><td>Koupí firmy s vysokou provozní ziskovostí (zisk vzhledem k vlastnímu kapitálu) a prodá firmy s nízkou.</td><td>Ziskové firmy mají při stejné ceně vyšší očekávané budoucí cash flow, takže při stejné ceně musí mít vyšší očekávaný výnos.</td></tr>
+                            <tr><td><strong>CMA</strong></td><td><em>Conservative Minus Aggressive</em>: konzervativní minus agresivní investování</td><td>Koupí firmy, jejichž aktiva rostou pomalu (málo investují), a prodá firmy, jejichž aktiva rychle rostou (hodně investují, expandují, kupují jiné firmy).</td><td>Firmy, které agresivně investují, často utrácejí za projekty s nízkou návratností. Konzervativní firmy historicky vydělávaly víc.</td></tr>
+                            <tr><td><strong>Mom</strong> (také UMD, WML)</td><td><em>Momentum</em>; UMD = <em>Up Minus Down</em>, WML = <em>Winners Minus Losers</em></td><td>Koupí akcie, které za posledních 12 měsíců rostly nejvíc (bez posledního měsíce), a prodá ty, které nejvíc padaly. Přidal ho Carhart do čtyřfaktorového modelu.</td><td>Těžko vysvětlit rizikem. Spíš chování investorů: na zprávy reagují pomalu, takže trend pokračuje. Občas prudce havaruje (<em>momentum crash</em>, např. 2009).</td></tr>
+                            <tr><td><strong>ST_Rev</strong></td><td><em>Short-Term Reversal</em>: krátkodobý návrat</td><td>Koupí akcie, které minulý měsíc nejvíc padly, a prodá ty, které nejvíc rostly. Opak momenta na krátkém horizontu.</td><td>Krátkodobé výkyvy jsou často přehnané (nucené prodeje, nedostatek likvidity) a cena se vrátí. Zisk ale vyžaduje časté obchodování, takže ho z velké části sní transakční náklady.</td></tr>
+                            <tr><td><strong>LT_Rev</strong></td><td><em>Long-Term Reversal</em>: dlouhodobý návrat</td><td>Koupí akcie, které za posledních 5 let (bez posledního roku) nejvíc padly, a prodá dlouhodobé vítěze.</td><td>Investoři dlouhodobé vítěze přeceňují a poražené podceňují; po letech se ceny vracejí k průměru (<em>mean reversal</em>).</td></tr>
                         </tbody>
                     </table>
+                    <div class="insight-box"><strong>Jak číst modely podle počtu faktorů:</strong> CAPM = 1 faktor (Mkt-RF). <strong>Fama-French 3</strong> (FF3) = Mkt-RF, SMB, HML. <strong>Carhart 4</strong> = FF3 + Mom. <strong>Fama-French 5</strong> (FF5) = FF3 + RMW + CMA. Ve skriptu se stáhnou všechny a do regrese se vybere, které se použijí. Beta akcie na faktor říká, jak moc se akcie chová jako ten faktor: kladná beta na HML = akcie se chová jako hodnotová firma, záporná beta na SMB = chová se jako velká firma.</div>
                     <p>Není jasné, jestli jde opravdu o odměnu za riziko. U HML a hlavně u momenta to může být i znak, že trh není dokonale efektivní a investoři systematicky chybují. Data k faktorům jsou volně v knihovně Kennetha Frenche a v R se stahují balíčkem <code>frenchdata</code>.</p>
                     <figure class="slide-fig">
                         <img src="img/1BP461/r4-05.jpg" loading="lazy" alt="Výnos portfolií podle bety">
