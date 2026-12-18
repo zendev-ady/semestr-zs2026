@@ -19,7 +19,13 @@
     <style>
         .recipe-meta { font-size: .85rem; color: #64748b; margin-bottom: .5rem; }
         .chg { background: #fde68a; color: #0f172a; border-radius: 3px; padding: 0 .2rem; }
+        .keep { background: #fecaca; color: #0f172a; border-radius: 3px; padding: 0 .2rem; }
+        .pozor { background: #fed7aa; color: #0f172a; border-radius: 3px; padding: 0 .2rem; }
         body.dark-mode .recipe-meta { color: #94a3b8; }
+        .gloss-box { background: #f1f5f9; border-left: 4px solid #64748b; border-radius: 6px; padding: .75rem 1rem; margin: 1rem 0; }
+        .gloss-box h4 { font-size: 1rem; margin: .4rem 0 .3rem; }
+        .gloss-box td code { white-space: normal; }
+        body.dark-mode .gloss-box { background: #1e293b; border-left-color: #94a3b8; }
         .summary-table td code { white-space: nowrap; }
     </style>
 </head>
@@ -46,6 +52,8 @@
                 <nav class="topic-nav">
                     <strong class="d-block mb-2 text-muted" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:.05em">Obsah</strong>
                     <ul class="nav flex-column">
+                        <li><a class="nav-link py-1" href="#test">T. Závěrečný test: data a šablony</a></li>
+                        <li><a class="nav-link py-1" href="case-studies-zadani.html"><i class="fas fa-list-check me-1"></i>Typická zadání testu</a></li>
                         <li><a class="nav-link py-1" href="#u-zkousky">0. Postup u zkoušky</a></li>
                         <li><a class="nav-link py-1" href="#postup">1. Jeden postup pro všechno</a></li>
                         <li><a class="nav-link py-1" href="#rozcestnik">2. Rozcestník: úkol → skript</a></li>
@@ -62,7 +70,9 @@
                         <li><a class="nav-link py-1" href="#r-ffmodel">R11. Faktorový model a optimalizace</a></li>
                         <li><a class="nav-link py-1" href="#r-fmb">R12. Fama-MacBeth</a></li>
                         <li><a class="nav-link py-1" href="#r-var">R13. VaR a cVaR</a></li>
-                        <li><a class="nav-link py-1" href="#r-garch">R14. DCC-GARCH a dynamický VaR</a></li>
+                        <li><a class="nav-link py-1" href="#r-garch">R14. GARCH(1,1) a dynamický VaR</a></li>
+                        <li><a class="nav-link py-1" href="#r-dcc">R15. DCC-GARCH portfolia</a></li>
+                        <li><a class="nav-link py-1" href="#upravy">2b. Malé úpravy (hotové řádky)</a></li>
                         <li><a class="nav-link py-1" href="#chyby">3. Chyby a jejich příčiny</a></li>
                         <li><a class="nav-link py-1" href="#interpretace">4. Šablony odpovědí (EN)</a></li>
                         <li><a class="nav-link py-1" href="#funkce">5. Slovníček funkcí</a></li>
@@ -72,15 +82,50 @@
 
             <div class="col-lg-9">
                 <h1 class="mb-1">Kuchařka R na zkoušku</h1>
-                <p class="text-muted">1BP461 · zkouška na počítači v RStudiu: 3 case studies, kód a odpověď na otázku, k dispozici učitelovy skripty · zdroj: skripty <code>Lecture_*.R</code> a slidy <code>1BP453_03–05</code> v <code>podklady/1BP461/</code>. Čísla řádků platí pro tyto soubory.</p>
+                <p class="text-muted">1BP461 · závěrečný test (50 %): 3 hodiny v RStudiu na školním PC <strong>bez internetu</strong>, 4 případové studie, data v xlsx, k dispozici učitelovy skripty a slidy · zdroj: skripty <code>Lecture_01–05_*.R</code>, slidy <code>1BP453_00–05</code> a pokyny <code>1BP461_-_Final_test_instructions_for_students.docx</code> (17. 12. 2026) v <code>podklady/1BP461/</code>. Čísla řádků platí pro tyto soubory.</p>
 
                 <div class="insight-box"><strong>Hlavní myšlenka:</strong> skripty nemusíš umět nazpaměť, u zkoušky je máš. Potřebuješ (1) poznat, který skript úkol řeší, (2) změnit jen blok <em>Settings</em> a pár řádků a (3) výsledek interpretovat jednou dvěma větami. Celý předmět je pořád stejný postup (sekce 1), skripty se liší jen tím, co se počítá v kroku 5.</div>
+
+                <!-- ================================================================ -->
+                <section class="topic-section" id="test">
+                    <h3>T. Závěrečný test: data a šablony</h3>
+                    <p class="recipe-meta">Zdroj: pokyny vyučujícího (docx) a soubory ze složky <code>1BP461_Final_Test_Data_Codes</code>, staženo 17. 12. 2026 · šablony v <code>podklady/1BP461/test/</code>, ověřené přes <code>Rscript</code> na těchto datech</p>
+                    <p>Zadání se rozdá až po vypnutí internetu. <code>tq_get()</code> ani <code>download_french_data()</code> proto nepoběží a data se načítají ze souborů. Jaké datasety test používá, je známo předem: k části testu patří vždy jeden soubor. Šablona ke každé části načte data, zkontroluje je a projde typické úlohy dané látky. Části v ní jsou na sobě nezávislé, takže spouštíš jen tu, kterou zadání chce.</p>
+                    <table class="table table-bordered summary-table">
+                        <thead><tr><th>Část</th><th>Soubor (skutečný obsah)</th><th>Šablona</th><th>Co umí</th><th>Recepty</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td><code>Final_Test_Part1_Dataset.xlsx</code>: 30 akcií DJIA, denně 2019-01-02 – 2026-11-30, 1 989 dní na akcii, bez NA. Je to výstup <code>tq_index("DOW") %&gt;% tq_get()</code>, proto má navíc sloupce <code>company, identifier, sedol, weight, sector, shares_held</code>. <code>sector</code> je všude „-“, <code>weight</code> = váha v ETF DIA.</td><td><code>Sablona_Part1_DJIA.R</code></td><td>měsíční výnosy, portfolia EW / risk parity / MV / tangency / omezená tangency / long-only MV / váhy indexu, in × out-sample; CAPM bety vůči SPY, test CAPM, BaB; VaR a cVaR (normální i historický)</td><td>R1, R3–R4, R6, R7, R9, R13</td></tr>
+                            <tr><td>2</td><td><code>Final_Test_Part2_Dataset.xlsx</code>: 7 ETF (SPY, IWM, EEM, VNQ, TLT, LQD, GLD), denně 2005-01-03 – 2026-11-30, 5 512 dní na ETF</td><td><code>Sablona_Part2_ETF.R</code></td><td>kumulativní výnosy, drawdown, korelace; optimalizace A–E in × out-sample; efficient frontier a CML; CAPM bety vůči SPY a SML; optimalizace s CAPM $\mu$ a $\Sigma$</td><td>R1, R3–R8</td></tr>
+                            <tr><td>3</td><td><code>…Part3_DatasetA.xlsx</code>: Portfolios Formed on Residual Variance (kvintily <code>Lo 20…Hi 20</code>, decily <code>Lo 10, Dec 2…Dec 9, Hi 10</code>) · <code>…Part3_DatasetB.xlsx</code>: <code>Mkt_RF, SMB, HML, RMW, CMA, RF, Mom</code>. Obojí měsíčně 1963-07 – 2026-10 (760 měsíců), <strong>už v desetinných číslech</strong>.</td><td><code>Sablona_Part3_FF.R</code></td><td>faktor <code>Lo_10 − Hi_10</code>, kumulace, statistika před/po roce 2000, výnosy po dekádách; regrese CAPM a FF5+Mom pro každý decil (alfy, bety, t, R²); faktorový model $\mu$, $\Sigma$, optimalizace; Fama-MacBeth</td><td>R10–R12</td></tr>
+                            <tr><td>4</td><td><code>Final_Test_Part4_Dataset.xlsx</code>: SPY denně 1995-01-03 – 2026-11-30, 8 031 dní</td><td><code>Sablona_Part4_SPY.R</code></td><td>VaR a cVaR (normální × historický, horizonty), šikmost a špičatost; vlastní GARCH přes <code>optim</code> (L05_S02) a <code>rugarch</code>; dynamický VaR a backtest; prognóza VaR na rok; DCC-GARCH na ETF z Part 2</td><td>R13–R15</td></tr>
+                        </tbody>
+                    </table>
+                    <pre class="r-box"><code>library(tidyverse); library(readxl)
+prices &lt;- read_xlsx("Final_Test_Part1_Dataset.xlsx")
+prices &lt;- prices %&gt;% mutate(date = as.Date(date))     # <span class="chg">povinné</span>: read_xlsx vrací &lt;dttm&gt;
+prices                                                  # stejné sloupce jako z tq_get()
+# v učitelově skriptu nahraď blok s tq_get() těmito dvěma řádky, zbytek beze změny</code></pre>
+                    <div class="warn-box"><strong>⚠️ Data FF v testu už jsou v desetinných číslech</strong> a sloupec se jmenuje <code>Mkt_RF</code>. Řádky ze skriptu <code>mutate_at(vars(-date), as_percent)</code> (dělení 100) a převod data z <code>202410</code> proto <strong>vynech</strong>, jinak vyjdou výnosy 100× menší. Datum je 1. den měsíce, kdežto u akcií je měsíc označený posledním obchodním dnem. Spojuj proto přes <code>year, month</code>, ne přes <code>date</code>.</div>
+                    <div class="warn-box"><strong>⚠️ Portfolia v Dataset A jsou celkové výnosy</strong>, ne nadvýnosy. Pro regresi na faktory odečti <code>RF</code> z Dataset B. Long-short faktor <code>Lo_10 − Hi_10</code> už je rozdíl dvou výnosů, <code>RF</code> se u něj neodečítá. Názvy s mezerou buď přejmenuj (<code>names(A) &lt;- gsub(" ", "_", names(A))</code>), nebo piš v backtickách <code>`Lo 10`</code>.</div>
+                    <p><a href="case-studies-zadani.html"><i class="fas fa-list-check me-1"></i>Typická zadání testu po částech (rozklikávací, s postupem a vzorem odpovědi)</a></p>
+                    <h4>Den testu: 15 minut s internetem</h4>
+                    <ol>
+                        <li>Otevři RStudio. Když chybí R nebo RStudio, nainstaluj je s výchozím nastavením.</li>
+                        <li>Vytvoř složku <code>C:/Users/&lt;uživatel&gt;/Documents/1BP461_Test</code>, nastav ji jako pracovní (<code>Session → Set Working Directory → Choose Directory…</code>) a ověř přes <code>getwd()</code>.</li>
+                        <li>Z Google Drive stáhni <code>1BP461_Course_Materials_2026</code> (slidy a skripty) a <code>1BP461_Final_Test_Data_Codes</code>. Zip rozbal (pravým tlačítkem → Extract All) a všechny xlsx a <code>Install_R_packages.R</code> přesuň <strong>přímo do pracovní složky</strong>, ne do podsložky.</li>
+                        <li>Otevři <code>Install_R_packages.R</code> a spusť celý (<code>Ctrl+Shift+Enter</code>). Na dotaz na osobní knihovnu nebo restart R odpověz Yes. Na konci musí být u všech 15 balíčků „OK“.</li>
+                        <li>Vyzkoušej načtení dat (kód výše). Hláška „path does not exist“ znamená, že soubor není v pracovní složce: zkontroluj <code>getwd()</code> a <code>list.files()</code>.</li>
+                        <li>Zkopíruj do složky i svoje šablony <code>Sablona_Part1–4_*.R</code> a tuhle kuchařku (z flashky, pokud je to povolené).</li>
+                        <li>Nahlas dozoru, že jsi připravený. Počítač nerestartuj a neodhlašuj se.</li>
+                    </ol>
+                    <div class="insight-box"><strong>Odevzdání:</strong> R kód a docx s odpověďmi průběžně ukládej do pracovní složky. Na konci zavolej dozor a oba soubory zkopíruj na jeho flashku do složky <code>PRIJMENI_JMENO</code> (např. <code>NOVAK_JAN</code>). Časový plán: 3 h na 4 části je zhruba 40 minut na část a 20 minut rezerva na docx a kontrolu.</div>
+                </section>
 
                 <!-- ================================================================ -->
                 <section class="topic-section" id="u-zkousky">
                     <h3>0. Postup u zkoušky</h3>
                     <ol>
-                        <li><strong>Přečti zadání a najdi recept</strong> v rozcestníku (sekce 2). Zadání u Fičury vypadá jako „Task:“ ze slidů: stáhni data X, období Y, spočítej Z, porovnej in-sample a out-sample.</li>
+                        <li><strong>Přečti zadání a najdi recept</strong> v rozcestníku (sekce 2), nebo rovnou otevři šablonu dané části (sekce T). Zadání u Fičury vypadá jako „Task:“ ze slidů: vezmi data X, období Y, spočítej Z, porovnej in-sample a out-sample.</li>
                         <li><strong>Otevři skript a ulož kopii</strong> (<code>File → Save As</code>). V originálu nic neměň.</li>
                         <li><strong>Zakomentuj <code>setwd(...)</code></strong> (cesta <code>E:/Users/Ficura/...</code> u tebe neexistuje) a řádky <code>View(...)</code>.</li>
                         <li><strong>Uprav blok Settings</strong>: <code>symbols</code>, <code>tStart</code>, <code>tEnd</code>, <code>sYear</code>, <code>rf</code>, <code>mjuM</code>, meze vah.</li>
@@ -99,8 +144,9 @@
                             <tr><td><code>?fmincon</code></td><td>nápověda k funkci</td></tr>
                         </tbody>
                     </table>
-                    <div class="warn-box"><strong>⚠️ Před zkouškou ověř:</strong> (1) jestli na zkouškovém počítači funguje internet (<code>tq_get</code> stahuje z Yahoo, <code>frenchdata</code> z webu K. Frenche), nebo dostanete data v souboru; (2) jestli jsou nainstalované balíčky <code>tidyquant</code>, <code>pracma</code>, <code>MASS</code>, <code>broom</code>, <code>frenchdata</code>, <code>rugarch</code>, <code>rmgarch</code>. U tebe doma chybí <code>frenchdata</code>, <code>rugarch</code> a <code>rmgarch</code>: <code>install.packages(c("frenchdata","rugarch","rmgarch"))</code>.</div>
-                    <div class="warn-box"><strong>⚠️ CAPM skript:</strong> <code>Lecture_03_Script_04</code> má <code>iAsset &lt;- 2</code> a čte soubor <code>DJIA_Info_2023.xlsx</code>, který v podkladech není. Přepni na <code>iAsset &lt;- 1</code> (aktuální složení DJIA přes <code>tq_index("DOW")</code>, 12. 12. 2026 ověřeno, že funguje) nebo <code>iAsset &lt;- 3</code> (sektorová ETF).</div>
+                    <div class="warn-box"><strong>⚠️ Při testu není internet:</strong> každé volání <code>tq_get()</code>, <code>tq_index()</code> a <code>download_french_data()</code> nahraď načtením xlsx (sekce T). Balíčky nainstaluje <code>Install_R_packages.R</code> ještě s internetem. Na školních Windows se instalují hotové binárky, takže to trvá 5–10 minut. Doma na Linuxu se <code>rugarch</code> a <code>rmgarch</code> kompilují a potřebují systémové knihovny <code>libgmp-dev</code>, <code>libmpfr-dev</code>, <code>libnlopt-dev</code>. S R 4.1 navíc neprojde nejnovější <code>Rsolnp</code>, proto je potřeba verze 1.16 z archivu CRAN.</div>
+                    <div class="warn-box"><strong>⚠️ CAPM skript:</strong> <code>Lecture_03_Script_04</code> má <code>iAsset &lt;- 2</code> a čte soubor <code>DJIA_Info_2023.xlsx</code>, který v podkladech není. V testu funguje jen <code>iAsset &lt;- 1</code>: akcie z Part1 a SPY z Part4 jako trh (viz R7).</div>
+                    <div class="def-box"><strong>Úryvky R1–R15 jsou nastavené na data z testu</strong> (xlsx v pracovní složce, ověřeno přes <code>Rscript</code> 17. 12. 2026) a čísla v textu jsou z těchto běhů. Barvy v komentářích: <span class="chg"># MĚNIT</span> = místo pro úpravu podle zadání, <span class="keep"># NEMĚNIT</span> = změna rozbije výsledek, <span class="pozor"># POZOR</span> = past. Celé učitelovy skripty upravené stejně (s vysvětlivkami <code>#&gt;</code>) jsou v <code>podklady/1BP461/skripty_test/</code>. Čísla řádků v rozcestníku platí pro <strong>učitelovy originály</strong>, ve <code>skripty_test/</code> hledej přes <code>Ctrl+F</code> název bloku.</div>
                 </section>
 
                 <!-- ================================================================ -->
@@ -110,7 +156,7 @@
                     <table class="table table-bordered summary-table">
                         <thead><tr><th>#</th><th>Krok</th><th>Typický kód</th><th>Výsledek</th></tr></thead>
                         <tbody>
-                            <tr><td>1</td><td>stažení cen</td><td><code>tq_get(symbols, get = "stock.prices", from, to)</code></td><td>dlouhá tabulka: <code>symbol, date, open … adjusted</code></td></tr>
+                            <tr><td>1</td><td>načtení cen</td><td><code>read_xlsx("Final_Test_PartN_Dataset.xlsx") %&gt;% mutate(date = as.Date(date))</code> (doma <code>tq_get</code>)</td><td>dlouhá tabulka: <code>symbol, date, open … adjusted</code></td></tr>
                             <tr><td>2</td><td>společný start</td><td><code>group_by(symbol)</code>, <code>min(date)</code>, <code>filter</code></td><td>jen data, kdy existují všechna aktiva</td></tr>
                             <tr><td>3</td><td>denní log výnosy</td><td><code>log(adjusted) - lag(log(adjusted))</code></td><td>sloupec <code>return</code></td></tr>
                             <tr><td>4</td><td>měsíční výnosy</td><td><code>group_by(symbol, year, month)</code>, <code>sum(return)</code>, <code>exp()-1</code></td><td>jeden řádek za aktivum a měsíc, prosté výnosy</td></tr>
@@ -123,6 +169,15 @@
                     <div class="thm-box"><strong>Log × prosté výnosy (proč se převádí sem a tam):</strong> log výnosy se v čase <strong>sčítají</strong>, proto se z denních na měsíční agregují přes <code>sum</code>. Prosté výnosy se dají <strong>vážit napříč aktivy</strong>, proto se portfolio počítá z prostých výnosů (<code>ret %*% w</code>).
                         $$r^{log} = \ln\frac{P_t}{P_{t-1}}, \qquad R = e^{r^{log}} - 1, \qquad R_p = \sum_i w_i R_i \;\text{(jen pro prosté)}$$</div>
                     <p><strong>Šablona, která tenhle postup provede celý</strong> (optimalizace A–D s rozdělením in/out-sample, poskládaná z učitelova kódu a ověřená 12. 12. 2026): <code>podklady/1BP461/Sablona_01_Portfolio_InOut.R</code>. Měníš jen blok NASTAVENÍ nahoře.</p>
+                                    <div class="def-box"><strong>Jak číst názvy proměnných (platí v celé kuchařce):</strong>
+                        <ul>
+                            <li><code>mju</code> = μ, průměrný výnos; <code>sigma</code> = σ, volatilita; <code>covmat</code> = Σ, kovarianční matice.</li>
+                            <li>Předpona <code>w_</code> = váhy portfolia: <code>ew</code> equal-weight, <code>rp</code> risk parity, <code>mv</code> minimum variance, <code>ta</code> tangency, <code>ke</code> Kelly, <code>tc</code> / <code>mvc</code> tangency / min-variance s omezením (constrained).</li>
+                            <li><code>return</code> bez přípony je většinou log výnos, <code>returnS</code> (S = simple) prostý. Výjimka je R2 a R7, kde <code>return</code> už je prostý.</li>
+                            <li>Přípona <code>In</code> / <code>Out</code> = in-sample / out-sample (<code>retIn</code>, <code>XOut</code>), <code>mjuH</code> = historický průměr, <code>_pa</code> = per annum (ročně).</li>
+                            <li><code>X</code> je matice výnosů (řádek = období, sloupec = aktivum), <code>ret</code> totéž nebo tabulka výnosů, <code>W</code> tabulka vah.</li>
+                            <li>Každý recept má dole „Slovník proměnných“ s popisem všeho, co v úryvku vzniká.</li>
+                        </ul></div>
                 </section>
 
                 <!-- ================================================================ -->
@@ -131,8 +186,8 @@
                     <table class="table table-bordered summary-table">
                         <thead><tr><th>Když zadání chce…</th><th>Skript (řádky)</th><th>Co změnit</th><th>Recept</th></tr></thead>
                         <tbody>
-                            <tr><td>stáhnout ceny, graf kumulativních výnosů a drawdownu</td><td><code>L02_S03</code> ř. 27–71, <code>L03_S02</code> ř. 31–81</td><td><code>symbol(s)</code>, <code>tStart</code>, <code>tEnd</code></td><td><a href="#r-data">R1</a></td></tr>
-                            <tr><td>dividendy, splity, dividendový výnos</td><td><code>L02_S02</code> ř. 111–228</td><td><code>symbol</code></td><td><a href="#r-data">R1</a></td></tr>
+                            <tr><td>načíst ceny, graf kumulativních výnosů a drawdownu</td><td><code>L02_S03</code> ř. 27–71, <code>L03_S02</code> ř. 31–81</td><td><code>symbol(s)</code>, <code>tStart</code>, <code>tEnd</code></td><td><a href="#r-data">R1</a></td></tr>
+                            <tr><td>dividendy, splity, dividendový výnos</td><td><code>L02_S02</code> ř. 111–228 (v testu data nejsou)</td><td><code>symbol</code></td><td><a href="#r-data">R1</a></td></tr>
                             <tr><td>co se děje po velkém propadu, t-test, pondělní efekt</td><td><code>L02_S03</code> ř. 92–254</td><td><code>threshold</code>, <code>dThreshold</code>, <code>xwday</code></td><td><a href="#r-crash">R2</a></td></tr>
                             <tr><td>equal-weight, risk parity, min-variance, tangency, Kelly</td><td><code>L03_S02</code> ř. 159–168</td><td><code>symbols</code>, <code>rf</code></td><td><a href="#r-port">R3</a></td></tr>
                             <tr><td>long-only tangency, max. váha, min. váha</td><td><code>L03_S02</code> ř. 178–209, <code>L04_S02</code> ř. 302–332</td><td><code>wmin</code>, <code>wmax</code></td><td><a href="#r-fmincon">R4</a></td></tr>
@@ -141,155 +196,316 @@
                             <tr><td>CAPM bety akcií, CAPM očekávané výnosy, „funguje CAPM?“</td><td><code>L03_S04</code> ř. 124–251</td><td><code>iAsset</code>, <code>sYear</code>, <code>mjuM</code>, <code>rf</code></td><td><a href="#r-capm">R7</a></td></tr>
                             <tr><td>optimalizace s CAPM $\mu$ a $\Sigma$ (varianta B)</td><td>jen slidy <code>1BP453_03</code> s. 71–77</td><td>doplnit kód ze slidů</td><td><a href="#r-capmcov">R8</a></td></tr>
                             <tr><td>betting-against-beta, kvantily bety</td><td><code>L03_S04</code> ř. 257–345</td><td><code>nquant</code></td><td><a href="#r-bab">R9</a></td></tr>
-                            <tr><td>kumulativní výnosy faktorů FF (denní / měsíční), po dekádách</td><td><code>L04_S01</code> celý</td><td><code>iFreq</code>, <code>yStart</code></td><td><a href="#r-ffdata">R10</a></td></tr>
+                            <tr><td>kumulativní výnosy faktorů FF (denní / měsíční), po dekádách</td><td><code>L04_S01</code> celý</td><td><code>yStart</code> (v testu jen měsíční data)</td><td><a href="#r-ffdata">R10</a></td></tr>
                             <tr><td>faktorový model akcií, $\mu$ a $\Sigma$ z faktorů, optimalizace</td><td><code>L04_S02</code> ř. 120–402</td><td><code>sYear</code>, seznam faktorů <code>cFactors</code>, <code>rf</code></td><td><a href="#r-ffmodel">R11</a></td></tr>
                             <tr><td>jsou faktorové citlivosti oceněné? (Fama-MacBeth)</td><td><code>L04_S02</code> ř. 416–431, slidy <code>04</code> s. 48–49</td><td>vypnutý blok, opravit index sloupců</td><td><a href="#r-fmb">R12</a></td></tr>
-                            <tr><td>VaR a cVaR (expected shortfall), různé horizonty</td><td><code>L04_S02</code> ř. 438–480, slidy <code>05</code> s. 7–9</td><td><code>w</code>, <code>p</code>, škálování $\sqrt{h}$</td><td><a href="#r-var">R13</a></td></tr>
-                            <tr><td>GARCH, DCC-GARCH, časově proměnný VaR</td><td>jen slidy <code>05</code> s. 20–31</td><td><code>symbols</code>, <code>tOut</code>, <code>w</code></td><td><a href="#r-garch">R14</a></td></tr>
+                            <tr><td>VaR a cVaR (expected shortfall), různé horizonty</td><td><code>L05_S01</code> ř. 41–109 (denně), <code>L04_S02</code> ř. 438–480 (měsíčně)</td><td><code>w</code>, <code>p</code>, škálování $\sqrt{h}$</td><td><a href="#r-var">R13</a></td></tr>
+                            <tr><td>historický VaR, backtest (kolikrát ztráta překročila VaR)</td><td>ve skriptech není, <code>Sablona_Part4</code> část 2 a 5</td><td><code>p</code></td><td><a href="#r-var">R13</a></td></tr>
+                            <tr><td>odhad GARCH(1,1) „ručně“ (log-likelihood, <code>optim</code>)</td><td><code>L05_S02</code> celý</td><td><code>symbol</code>, startovní parametry</td><td><a href="#r-garch">R14</a></td></tr>
+                            <tr><td>GARCH přes <code>rugarch</code>, podmíněná volatilita, prognóza</td><td><code>L05_S03</code> ř. 74 (<code>ugarchspec</code>), <code>Sablona_Part4</code> část 4–6</td><td><code>tOut</code>, <code>nH</code></td><td><a href="#r-garch">R14</a></td></tr>
+                            <tr><td>DCC-GARCH, dynamické korelace, VaR portfolia na rok dopředu</td><td><code>L05_S03</code> ř. 70–311</td><td><code>symbols</code>, <code>tOut</code>, <code>w</code>, <code>nH</code></td><td><a href="#r-dcc">R15</a></td></tr>
                             <tr><td>optimalizace na 8 ETF, dual momentum</td><td>tvůj Homework 1 + šablona</td><td>—</td><td><a href="case-studies.html#ukol-1">Úkol 1</a></td></tr>
                         </tbody>
                     </table>
-                    <p class="small text-muted">Zkratky: <code>L02_S03</code> = <code>Lecture_02_Script_03_Case_Study_SP500_Crashes.R</code>, <code>L03_S01/02</code> = Portfolio_Optimization_ETF(_Const), <code>L03_S04</code> = CAPM, <code>L04_S01</code> = FamaFrench_Factors_New, <code>L04_S02</code> = FamaFrench_Model_New.</p>
+                    <p class="small text-muted">Zkratky: <code>L02_S03</code> = <code>Lecture_02_Script_03_Case_Study_SP500_Crashes.R</code>, <code>L03_S01/02</code> = Portfolio_Optimization_ETF(_Const), <code>L03_S04</code> = CAPM, <code>L04_S01</code> = FamaFrench_Factors_New, <code>L04_S02</code> = FamaFrench_Model_New, <code>L05_S01/02/03</code> = Value_at_Risk / GARCH_Model / DCC_GARCH.</p>
                 </section>
 
                 <!-- ================================================================ -->
                 <section class="topic-section" id="r-data">
                     <h3>R1. Data a výnosy</h3>
-                    <p class="recipe-meta">Skript: <code>L03_S02</code> ř. 31–104 (víc aktiv), <code>L02_S03</code> ř. 27–71 (jedno aktivum), <code>L02_S02</code> (dividendy, splity, objemy, svíčky)</p>
-                    <pre class="r-box"><code># Settings  ← <span class="chg">tady se mění</span>
-symbols = c("SPY","EFA","EEM","VNQ","TLT","IAU","HYG")
-tStart &lt;- "1990-01-01"
-tEnd   &lt;- today() - 1
+                    <p class="recipe-meta">Skript: <code>L03_S02</code> ř. 31–104 (víc aktiv), <code>L02_S03</code> ř. 27–71 (jedno aktivum), <code>L02_S02</code> (objemy, svíčky) · data: Part2 (7 ETF, 2005–2026)</p>
+                    <pre class="r-box"><code>library(MASS)       <span class="keep"># ginv      NEMĚNIT pořadí: MASS a pracma PŘED tidyverse,</span>
+library(pracma)     # fmincon   jinak MASS::select přebije dplyr::select
+library(tidyverse)
+library(readxl)
 
-data &lt;- tq_get(symbols, get = "stock.prices", from = tStart, to = tEnd)
+<span class="chg"># MĚNIT jen NÁZEV SOUBORU v uvozovkách podle zadání: Part1 = 30 akcií DJIA, Part2 = 7 ETF (SPY, IWM, EEM, VNQ, TLT, LQD, GLD)
+# Tyhle dva řádky NECH ODKOMENTOVANÉ (bez #), jinak R hlásí "do not know how to convert 'date'".</span>
+data &lt;- read_xlsx("Final_Test_Part2_Dataset.xlsx") %&gt;%   # xlsx musí ležet v getwd()
+  mutate(date = as.Date(date))            <span class="keep"># NEMĚNIT: read_xlsx vrací datum s časem</span>
 
-# Společný začátek: nejmladší aktivum určuje start
-startDate &lt;- data %&gt;% group_by(symbol) %&gt;% summarize(date = min(date))
-tStart &lt;- max(startDate$date)
-data2 &lt;- data %&gt;% filter(date &gt;= tStart)
+<span class="chg"># MĚNIT symbols: s KTERÝMI aktivy pracuješ. Odkomentuj (smaž "# " na začátku) PŘESNĚ JEDNU možnost, druhou nech zakomentovanou.
+#   Nevíš, jaké tickery v souboru jsou? Spusť:  unique(data$symbol)
+#   Zůstanou-li obě zakomentované, R hlásí "object 'symbols' not found" (to je v pořádku, jen jednu odkomentuj).
+#   POZOR: pořadí v symbols = pořadí sloupců a vah ve všech dalších blocích
 
-# Výnosy, kumulativní výnos, drawdown
+# --- A) VŠECHNA aktiva v souboru (Part1: všech 30 akcií, Part2: všech 7 ETF) -> odkomentuj tento řádek:
+# symbols &lt;- unique(data$symbol)
+
+# --- B) jen VYBRANÁ aktiva -> odkomentuj tento řádek a přepiš tickery (jen ty, které v souboru jsou!):
+# symbols &lt;- c("SPY","TLT")          # příklad ETF z Part2;  pro Part1 např. c("AAPL","MSFT","KO")</span>
+
+data &lt;- data %&gt;% filter(symbol %in% symbols)   # nech jen vybraná aktiva (u možnosti A nic nemění)
+
+# Společný začátek: nejmladší ETF určuje start (v Part2 mají všechna data od 2005-01-03)
+startDate &lt;- data %&gt;% group_by(symbol) %&gt;% summarize(date = min(date))   # nejstarší datum každého ETF
+tStart &lt;- max(startDate$date)          # nejpozdější z nich = společný start
+data2 &lt;- data %&gt;% filter(date &gt;= tStart)   # zahoď starší data
+
+# Denní log výnosy, kumulativní výnos, drawdown
 data2 &lt;- data2 %&gt;%
-  group_by(symbol) %&gt;%                         # ← bez toho lag míchá aktiva
-  mutate(logprice  = log(adjusted),
-         return    = logprice - lag(logprice, 1),
-         return    = ifelse(is.na(return), 0, return),
-         returnS   = exp(return) - 1,
-         cumreturn = cumprod(1 + returnS),
-         drawdown  = (cumreturn / cummax(cumreturn)) - 1)
+  group_by(symbol) %&gt;%                    <span class="keep"># NEMĚNIT: bez group_by lag() míchá ETF dohromady</span>
+  mutate(logprice  = log(adjusted),       # adjusted = cena upravená o dividendy a splity
+         return    = logprice - lag(logprice, 1),   # log výnos = dnešní logcena - včerejší
+         return    = ifelse(is.na(return), 0, return),   # 1. den nemá včerejšek -> 0
+         returnS   = exp(return) - 1,   # prostý výnos
+         cumreturn = cumprod(1 + returnS),   # kolikrát vyrostla 1 Kč
+         drawdown  = cumreturn / cummax(cumreturn) - 1) %&gt;%   # pokles od dosavadního maxima
+  ungroup()
 
-# Měsíční frekvence: log výnosy SČÍTÁM, pak převod na prosté
+# Celkový výnos a maximální drawdown každého ETF
+res &lt;- data2 %&gt;% group_by(symbol) %&gt;%
+  summarize(total = last(cumreturn) - 1, maxDD = min(drawdown))
+# R ukáže v konzoli jen 10 řádků a neřadí. Čtyři způsoby, jak vidět všech 30 (stačí JEDEN):
+#  1) View(res)   # otevře tabulku v okně; klik na záhlaví sloupce (total, maxDD) ji seřadí, druhý klik obráceně
+#  2) res %&gt;% arrange(desc(total)) %&gt;% print(n = Inf)   # všech 30 řádků v konzoli, nejvyšší výnos nahoře
+#  3) res %&gt;% slice_max(total, n = 1)                  # rovnou jen vítěz (nejvyšší celkový výnos)
+#  4) res$symbol[which.max(res$total)]                  # jen ticker vítěze
+# maxDD je záporné: NEJMENŠÍ drawdown = hodnota nejblíž nule = NEJVĚTŠÍ maxDD:
+#    View(res) a seřaď maxDD sestupně;  res %&gt;% arrange(desc(maxDD)) %&gt;% print(n = Inf);  res %&gt;% slice_max(maxDD, n = 1)
+View(res)                                                      # odkomentuj/spusť podle potřeby
+res %&gt;% arrange(desc(total)) %&gt;% print(n = Inf)               # nejvyšší celkový výnos nahoře
+res %&gt;% arrange(desc(maxDD)) %&gt;% print(n = Inf)               # nejmenší drawdown nahoře
+
+# Měsíční výnosy: log výnosy se v měsíci SČÍTAJÍ, pak převod na prosté
 mdata &lt;- data2 %&gt;%
   mutate(year = year(date), month = month(date)) %&gt;%
   group_by(symbol, year, month) %&gt;%
-  summarize(date = max(date), return = sum(return)) %&gt;%
-  ungroup() %&gt;%
+  summarize(date = max(date), return = sum(return), .groups = "drop") %&gt;%
   mutate(returnS = exp(return) - 1)</code></pre>
                     <div class="def-box"><strong>Drawdown:</strong> o kolik je hodnota investice pod svým dosavadním maximem: $DD_t = \frac{V_t}{\max_{s\le t} V_s} - 1$. Maximum drawdown je nejhorší hodnota, tedy <code>min(drawdown)</code>.</div>
                     <table class="table table-bordered summary-table">
                         <thead><tr><th>Varianta</th><th>Změna</th></tr></thead>
                         <tbody>
-                            <tr><td>index S&amp;P 500 bez dividend × ETF s dividendami</td><td><code>symbol = "^GSPC"</code> (od 1927) × <code>"SPY"</code> (od 1993, <code>adjusted</code> zahrnuje dividendy)</td></tr>
-                            <tr><td>dividendy a splity</td><td><code>tq_get(symbol, get = "dividends")</code>, <code>get = "splits"</code></td></tr>
-                            <tr><td>složení indexu</td><td><code>tq_index("DOW")</code>, pak <code>filter(info, company != "US DOLLAR")</code> a <code>info %&gt;% tq_get(...)</code></td></tr>
+                            <tr><td>jedno aktivum (S&amp;P 500)</td><td>SPY z Part4 (1995–2026), <code>arrange(date)</code> místo <code>group_by</code>; <code>^GSPC</code> v datech není</td></tr>
+                            <tr><td>akcie DJIA místo ETF</td><td><code>read_xlsx("Final_Test_Part1_Dataset.xlsx")</code>, tickery: <code>unique(data$symbol)</code></td></tr>
+                            <tr><td>složení indexu (váhy)</td><td><code>distinct(data, symbol, company, weight)</code> z Part1 (místo <code>tq_index("DOW")</code>); <code>sector</code> je všude „-“</td></tr>
+                            <tr><td>dividendy a splity</td><td>v datech z testu nejsou; <code>adjusted</code> je o ně už upravená</td></tr>
                             <tr><td>roční výnosy</td><td>stejně jako měsíční, jen <code>group_by(symbol, year)</code></td></tr>
                             <tr><td>log měřítko grafu</td><td><code>scale_y_continuous(labels = scales::percent, trans = 'log10')</code></td></tr>
-                            <tr><td>max drawdown a celkový výnos</td><td><code>data2 %&gt;% summarize(maxDD = min(drawdown), total = last(cumreturn) - 1)</code></td></tr>
+                            <tr><td>max drawdown a celkový výnos</td><td>v úryvku (<code>group_by(symbol)</code> + <code>summarize</code>). Na Part2: SPY celkem +805 %, max. drawdown −55 %; VNQ −73 %</td></tr>
                         </tbody>
                     </table>
+                                    <div class="gloss-box">
+                        <h4>Jednoduše: co se tu děje</h4>
+                        <p>Načteš velkou tabulku cen: jeden řádek = jedno ETF a jeden den. Necháš jen ETF z <code>symbols</code> a zahodíš data před společným startem (nejmladší ETF určuje, odkdy máme data všech). Pak se pro každé ETF zvlášť spočítají denní výnosy, kumulativní výnos a drawdown. Nakonec se denní log výnosy sečtou po měsících, takže vznikne měsíční tabulka (aktivum × měsíc), ze které vychází R3.</p>
+                        <h4>Slovník proměnných</h4>
+                        <table class="table table-bordered summary-table">
+                            <thead><tr><th>Proměnná</th><th>Co to je</th></tr></thead>
+                            <tbody>
+                            <tr><td><code>symbols</code></td><td>vektor tickerů, se kterými pracuješ (žlutý řádek)</td></tr>
+                            <tr><td><code>data</code></td><td>původní tabulka z xlsx, vyfiltrovaná na <code>symbols</code></td></tr>
+                            <tr><td><code>startDate</code></td><td>tabulka: nejstarší datum každého ETF</td></tr>
+                            <tr><td><code>tStart</code></td><td>nejpozdější z těch nejstarších dat = společný start všech ETF</td></tr>
+                            <tr><td><code>data2</code></td><td>data od <code>tStart</code> s dopočítanými sloupci</td></tr>
+                            <tr><td><code>adjusted</code></td><td>cena upravená o dividendy a splity (počítá se vždy z ní)</td></tr>
+                            <tr><td><code>logprice</code></td><td>logaritmus ceny</td></tr>
+                            <tr><td><code>return</code></td><td>denní <strong>log</strong> výnos = <code>logprice</code> dnes − <code>logprice</code> včera</td></tr>
+                            <tr><td><code>returnS</code></td><td>denní <strong>prostý</strong> výnos = <code>exp(return) - 1</code> (S = simple)</td></tr>
+                            <tr><td><code>cumreturn</code></td><td>kolik Kč se z 1 Kč stalo (násobek původní investice)</td></tr>
+                            <tr><td><code>drawdown</code></td><td>o kolik je cena pod svým dosavadním maximem (≤ 0)</td></tr>
+                            <tr><td><code>mdata</code></td><td>měsíční tabulka: řádek = ETF × měsíc</td></tr>
+                            <tr><td><code>mdata$return</code></td><td>měsíční log výnos = <strong>součet</strong> denních log výnosů</td></tr>
+                            <tr><td><code>mdata$returnS</code></td><td>měsíční prostý výnos = <code>exp(return) - 1</code>; ten jde do R3</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- ================================================================ -->
                 <section class="topic-section" id="r-crash">
                     <h3>R2. Event study: výnos po velkém propadu, pondělní efekt</h3>
-                    <p class="recipe-meta">Teorie: <a href="case-studies.html#topic-2">téma 2</a> · skript: <code>L02_S03</code> ř. 86–282 · otázka typu „Je výnos den po propadu o víc než 5 % statisticky odlišný od nuly?“</p>
-                    <pre class="r-box"><code>data &lt;- data %&gt;%
-  mutate(target     = lead(return, default = 0),   # výnos v t+1 (to, co zkoumám)
-         lagreturn  = lag(return, default = 0),    # výnos v t-1
+                    <p class="recipe-meta">Teorie: <a href="case-studies.html#topic-2">téma 2</a> · skript: <code>L02_S03</code> ř. 86–282 · data: SPY z Part4 · otázka typu „Je výnos den po propadu o víc než 5 % statisticky odlišný od nuly?“</p>
+                    <pre class="r-box"><code>library(tidyverse)
+library(readxl)
+
+data &lt;- read_xlsx("Final_Test_Part4_Dataset.xlsx") %&gt;%     # SPY 1995-2026 (^GSPC v datech není)
+  mutate(date = as.Date(date)) %&gt;%
+  arrange(date) %&gt;%                          # seřadit podle času (lag/lead to potřebují)
+  mutate(logreturn = log(adjusted) - lag(log(adjusted)),
+         logreturn = ifelse(is.na(logreturn), 0, logreturn),
+         return    = exp(logreturn) - 1,          <span class="pozor"># POZOR: v L02_S03 je return PROSTÝ výnos</span>
+         cumreturn = cumprod(1 + return),   # kumulativní výnos
+         drawdown  = cumreturn / cummax(cumreturn) - 1)
+
+data &lt;- data %&gt;%
+  mutate(target      = lead(return, default = 0),   # výnos v t+1 = to, co zkoumám
+         lagreturn   = lag(return, default = 0),    # výnos v t-1
          lagdrawdown = lag(drawdown, default = 0),
-         wday       = weekdays(date))              # ← jazyk podle systému!
+         wday        = weekdays(date))              <span class="pozor"># POZOR: jména podle jazyka systému</span>
 
-threshold &lt;- -0.05                                 # <span class="chg">práh propadu</span>
-temp &lt;- data %&gt;% filter(return &lt;= threshold)
+<span class="chg"># MĚNIT threshold: denní výnos, pod který se den počítá jako "propad". PROSTÝ výnos, ZÁPORNÉ číslo, desetinně (ne v %).
+#   "propad o víc než 5 %" -> -0.05;  "o víc než 3 %" -> -0.03;  "o 10 %" -> -0.10
+#   Filtr je return <= threshold. Přísnější práh = méně dní (nObs) a hůř signifikantní výsledek.</span>
+threshold &lt;- -0.05
+temp &lt;- data %&gt;% filter(return &lt;= threshold)   # jen dny s propadem
 
-csummary &lt;- function(temp) {
-  temp %&gt;% summarize(nObs   = n(),
-                     mju    = mean(target),
-                     sigma  = sd(target),
-                     tStat  = mju / (sigma / sqrt(nObs)),
-                     pValue = 2 * (1 - pt(abs(tStat), df = nObs - 1)))
+csummary &lt;- function(temp) {                        <span class="keep"># NEMĚNIT: t-test H0: E(target) = 0</span>
+  temp %&gt;% summarize(nObs   = n(),                     # počet dní
+                     mju    = mean(target),              # průměr výnosu následujícího dne
+                     sigma  = sd(target),                # směrodatná odchylka
+                     tStat  = mju / (sigma / sqrt(nObs)),   # t-statistika (H0: mju = 0)
+                     pValue = 2 * (1 - pt(abs(tStat), df = nObs - 1)))   # p &lt; 0,05 = významné
 }
-csummary(temp)                     # stejné jako t.test(temp$target)
-csummary(filter(temp, date &gt;= "1990-01-01"))       # robustnost na novějších datech
+csummary(temp)                                      # totéž jako t.test(temp$target)
+
+<span class="chg"># MĚNIT dThreshold: od kdy se test zopakuje (robustnost). Text "RRRR-MM-DD" v uvozovkách.
+#   "since 2010" -> "2010-01-01";  "od roku 2000" -> "2000-01-01";  "po finanční krizi" -> "2009-01-01"</span>
+dThreshold &lt;- "2010-01-01"
+csummary(filter(temp, date &gt;= dThreshold))   # totéž jen pro novější data
 
 # Pondělní efekt: průměrný výnos podle dne v týdnu
-data %&gt;% group_by(wday) %&gt;% summarize(nObs = n(), mju = mean(return), ...)
+data %&gt;% group_by(wday) %&gt;%
+  summarize(nObs = n(), mju = mean(return), sigma = sd(return),
+            tStat = mju / (sigma / sqrt(nObs)),
+            pValue = 2 * (1 - pt(abs(tStat), df = nObs - 1)))
 
-# Strategie: vstup jen po propadu v pondělí, držím 1 den
-data2 &lt;- data %&gt;% filter(date &gt;= dThreshold) %&gt;%
-  mutate(entry = (return &lt;= threshold) &amp; (wday == xwday),
-         profit = entry * target,
-         cumprofit = cumprod(1 + profit),
-         ddprofit = (cumprofit / cummax(cumprofit)) - 1)</code></pre>
+# Strategie: kup po propadu o víc než 2 % v pondělí, drž 1 den
+<span class="chg"># MĚNIT xwday: den v týdnu, kdy strategie nakupuje (jméno dne v JAZYCE SYSTÉMU, viz varování pod blokem).
+#   trik: 2024-01-01 = pondělí, 02 = úterý, 03 = středa, 04 = čtvrtek, 05 = pátek
+#   "v pátek" -> weekdays(as.Date("2024-01-05")).  Vyjde 0 obchodů = špatný jazyk dne.
+#   Práh nákupu (-0.02) je přímo v řádku entry níže: změň ho podle zadání ("propad o 3 %" -> -0.03)</span>
+xwday &lt;- weekdays(as.Date("2024-01-01"))
+data2 &lt;- data %&gt;% filter(date &gt;= dThreshold) %&gt;%   # jen novější data
+  mutate(entry     = (return &lt;= -0.02) &amp; (wday == xwday),   # <span class="chg">MĚNIT -0.02 = práh nákupu</span> a den
+         profit    = entry * target,                   # výnos jen v den nákupu, jinak 0
+         cumprofit = cumprod(1 + profit),              # kumulativní zisk strategie
+         ddprofit  = cumprofit / cummax(cumprofit) - 1)
+data2 %&gt;% summarize(trades = sum(entry), total = last(cumprofit) - 1, maxDD = min(ddprofit))   # počet obchodů, celkový výnos, max. drawdown</code></pre>
                     <div class="thm-box"><strong>t-test průměru:</strong> $H_0: E(r_{t+1}) = 0$. $\;t = \dfrac{\bar r}{s/\sqrt{n}}$, p-value $= 2\,(1 - F_t(|t|, n-1))$. Pokud p-value &lt; 0,05, zamítám $H_0$: průměrný výnos po propadu je statisticky významně odlišný od nuly.</div>
                     <div class="warn-box"><strong>⚠️ <code>weekdays()</code> vrací jména podle jazyka systému.</strong> Doma máš anglické locale (vrací „Monday“), ale na českém školním počítači dostaneš „pondělí“, a <code>filter(wday == "Monday")</code> vrátí 0 řádků. Řešení: <code>xwday &lt;- "pondělí"</code>, nebo jazykově nezávisle <code>wday = wday(date, week_start = 1)</code> (1 = pondělí) a <code>xwday &lt;- 1</code>.</div>
-                    <div class="insight-box"><strong>Intuice:</strong> po velkých propadech bývá v průměru odraz (mean reversion), ale pozorování je málo a rozptyl velký, takže výsledek často není signifikantní. Proto skript ověřuje robustnost na datech od 1990. Pokud efekt zmizí, šlo nejspíš o náhodu nebo o efekt, který trh mezitím „arbitrážoval“.</div>
+                    <div class="insight-box"><strong>Intuice:</strong> po velkých propadech bývá v průměru odraz (mean reversion), ale pozorování je málo a rozptyl velký, takže výsledek často není signifikantní. Proto skript ověřuje robustnost na novějších datech. Pokud efekt zmizí, šlo nejspíš o náhodu nebo o efekt, který trh mezitím „arbitrážoval“.<br><strong>Na datech z testu (SPY 1995–2026):</strong> 22 dní s propadem ≤ −5 %, průměrný výnos další den +2,1 %, t = 2,55, p = 0,019 (významné na 5 %). Od 2010 jen 7 propadů, +3,6 %, p = 0,027.</div>
+                    <div class="warn-box"><strong>⚠️ V <code>L02_S03</code> je <code>return</code> prostý výnos</strong> (log výnos je <code>logreturn</code>), na rozdíl od L03, kde je <code>return</code> logaritmický. Úryvek to drží stejně jako skript.</div>
+                                    <div class="gloss-box">
+                        <h4>Jednoduše: co se tu děje</h4>
+                        <p>Ptáš se, jestli po velkém propadu následuje výnos, který se statisticky liší od nuly. Ke každému dni si přiřadíš výnos <em>následujícího</em> dne (<code>target</code>). Vybereš dny, kdy výnos klesl pod práh, a z jejich <code>target</code> spočítáš průměr a t-test. Pondělní efekt je stejná myšlenka, jen se dny seskupí podle dne v týdnu. Na konci je jednoduchá strategie „kup po propadu v pondělí, drž jeden den“.</p>
+                        <h4>Slovník proměnných</h4>
+                        <table class="table table-bordered summary-table">
+                            <thead><tr><th>Proměnná</th><th>Co to je</th></tr></thead>
+                            <tbody>
+                            <tr><td><code>logreturn</code></td><td>denní log výnos</td></tr>
+                            <tr><td><code>return</code></td><td>denní <strong>prostý</strong> výnos (pozor, jiné než v R1, kde je <code>return</code> log)</td></tr>
+                            <tr><td><code>target</code></td><td>výnos <strong>následujícího</strong> dne (<code>lead</code>); to zkoumáš</td></tr>
+                            <tr><td><code>lagreturn, lagdrawdown</code></td><td>výnos a drawdown předchozího dne</td></tr>
+                            <tr><td><code>wday</code></td><td>den v týdnu jako text (podle jazyka systému)</td></tr>
+                            <tr><td><code>threshold</code></td><td>práh propadu, např. −0,05 (žlutý řádek)</td></tr>
+                            <tr><td><code>temp</code></td><td>jen dny, kdy <code>return &lt;= threshold</code></td></tr>
+                            <tr><td><code>csummary()</code></td><td>funkce, která z <code>target</code> spočítá následující čtyři veličiny</td></tr>
+                            <tr><td><code>nObs, mju, sigma</code></td><td>počet dní, průměr a směrodatná odchylka <code>target</code></td></tr>
+                            <tr><td><code>tStat</code></td><td>t-statistika = <code>mju / (sigma / sqrt(nObs))</code></td></tr>
+                            <tr><td><code>pValue</code></td><td>pod 0,05 se průměr významně liší od nuly</td></tr>
+                            <tr><td><code>dThreshold</code></td><td>datum, od kterého se výsledek ověřuje znovu (robustnost)</td></tr>
+                            <tr><td><code>xwday</code></td><td>den, ve kterém strategie nakupuje</td></tr>
+                            <tr><td><code>entry</code></td><td>TRUE v den, kdy strategie koupí (propad a správný den)</td></tr>
+                            <tr><td><code>profit</code></td><td><code>entry * target</code>: výnos dne, jinak 0</td></tr>
+                            <tr><td><code>cumprofit, ddprofit</code></td><td>kumulativní zisk strategie a její drawdown</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- ================================================================ -->
                 <section class="topic-section" id="r-port">
                     <h3>R3. Portfolia: equal-weight, risk parity, min-variance, tangency, Kelly</h3>
                     <p class="recipe-meta">Skript: <code>L03_S02</code> ř. 113–168 (vstup: měsíční prosté výnosy) · teorie: <a href="case-studies.html#topic-3">téma 3</a></p>
-                    <pre class="r-box"><code>mreturns &lt;- mdata %&gt;% select(symbol, date, returnS) %&gt;%
-  spread(symbol, returnS) %&gt;% select(date, symbols)
-ret &lt;- as.matrix(select(mreturns, symbols))       # řádky = měsíce, sloupce = aktiva
+                    <pre class="r-box"><code># Navazuje na R1 (mdata). Vstup: MĚSÍČNÍ PROSTÉ výnosy
+mreturns &lt;- mdata %&gt;%
+  select(symbol, date, returnS) %&gt;%             # jen ticker, datum, měsíční prostý výnos
+  spread(symbol, returnS) %&gt;%                    # řádky = měsíce, sloupce = ETF
+  select(date, all_of(symbols))                  <span class="keep"># NEMĚNIT: pořadí sloupců = pořadí vah</span>
+ret &lt;- as.matrix(select(mreturns, all_of(symbols)))        # čistá matice výnosů (bez data)
 
-mju    &lt;- colMeans(ret)          # vektor průměrných měsíčních výnosů
+mju    &lt;- colMeans(ret)          # průměrný MĚSÍČNÍ výnos každého ETF
 covmat &lt;- cov(ret)               # kovarianční matice
-sigma  &lt;- diag(covmat)^(1/2)     # volatility
+sigma  &lt;- diag(covmat)^(1/2)     # měsíční volatility
 
-rf   &lt;- 0.03/12                  # <span class="chg">roční sazba / 12</span>
-w_ew &lt;- rep(1/length(mju), length(mju))                       # equal-weight
-w_rp &lt;- (1/sigma) / sum(1/sigma)                              # naive risk parity
-w_mv &lt;- (ginv(covmat) %*% rep(1,length(mju))) /
-        sum(ginv(covmat) %*% rep(1,length(mju)))              # minimum variance
-w_ta &lt;- (ginv(covmat) %*% (as.vector(mju)-rf)) /
-        sum(ginv(covmat) %*% (as.vector(mju)-rf))             # tangency (max Sharpe)
-w_ke &lt;- (1+rf) * ginv(covmat) %*% (mju-rf)                    # Kelly (nesčítá se na 1)</code></pre>
+<span class="chg"># MĚNIT rf: bezriziková sazba za MĚSÍC = roční sazba / 12 (data jsou měsíční). Změň jen čitatel, "/12" nech.
+#   "risk-free 3 % p.a." -> 0.03/12;  "5 %" -> 0.05/12;  "2,5 %" -> 0.025/12;  "nulová" -> 0
+#   rf vstupuje do tangency, Kelly i Sharpe: pokud zadání dává jinou sazbu, přepiš ji.</span>
+rf &lt;- 0.03/12
+n  &lt;- length(mju)                   # počet aktiv
+w_ew &lt;- rep(1/n, n)                                                       # equal-weight
+w_rp &lt;- (1/sigma) / sum(1/sigma)                                          # naive risk parity
+w_mv &lt;- as.vector(ginv(covmat) %*% rep(1, n)) / sum(ginv(covmat) %*% rep(1, n))      # min-variance
+w_ta &lt;- as.vector(ginv(covmat) %*% (mju - rf)) / sum(ginv(covmat) %*% (mju - rf))    # tangency
+w_ke &lt;- as.vector((1 + rf) * ginv(covmat) %*% (mju - rf))                 # Kelly (součet != 1)
+
+# Charakteristiky portfolia: mju_w = w'mju, sigma_w = sqrt(w' Sigma w)
+port_char &lt;- function(w) {
+  m &lt;- sum(w * mju); s &lt;- sqrt(as.vector(t(w) %*% covmat %*% w))
+  c(mju_pa = m * 12, sigma_pa = s * sqrt(12), sharpe_pa = (m - rf) / s * sqrt(12))   # roční: výnos *12, volatilita *sqrt(12)
+}
+W &lt;- rbind(EW = w_ew, RP = w_rp, MV = w_mv, TA = w_ta); colnames(W) &lt;- symbols   # váhy do tabulky (řádek = strategie)
+round(W, 3)                                       # váhy
+round(t(apply(W, 1, port_char)), 3)               # do odpovědi: sharpe_pa</code></pre>
                     <div class="formula-block">$$w_{MV} = \frac{\Sigma^{-1}\mathbf 1}{\mathbf 1'\Sigma^{-1}\mathbf 1}, \qquad w_{TA} = \frac{\Sigma^{-1}(\mu - r_f)}{\mathbf 1'\Sigma^{-1}(\mu - r_f)}, \qquad w_{RP,i} = \frac{1/\sigma_i}{\sum_j 1/\sigma_j}$$</div>
-                    <p>Charakteristiky portfolia (<code>L03_S02</code> ř. 216–233):</p>
-                    <pre class="r-box"><code>m_ta &lt;- mju %*% w_ta                                            # μ_w = w'μ
-v_ta &lt;- sqrt(as.vector(w_ta) %*% covmat %*% as.vector(w_ta))    # σ_w = √(w'Σw)
-sharpe    &lt;- (m_ta - rf) / v_ta
-sharpe_pa &lt;- sharpe * sqrt(12)                                  # roční Sharpe</code></pre>
+                    <p>Charakteristiky portfolia (<code>L03_S02</code> ř. 216–233) počítá v úryvku funkce <code>port_char</code>: $\mu_w = w'\mu$, $\sigma_w = \sqrt{w'\Sigma w}$, Sharpe $= (\mu_w - r_f)/\sigma_w$. Na 7 ETF z Part2 (celé období 2005–2026, tedy in-sample) vychází Sharpe p.a.: EW 0,46, RP 0,44, MV 0,36, tangency 0,87.</p>
                     <div class="warn-box"><strong>⚠️ Roční převody:</strong> průměr $\times 12$, volatilita $\times\sqrt{12}$, Sharpe $\times\sqrt{12}$ (u denních dat 252 a $\sqrt{252}$). Měsíční $r_f$ je roční děleno 12, ne odmocninou.</div>
                     <div class="warn-box"><strong>⚠️ Pořadí knihoven:</strong> učitel načítá <code>MASS</code> <em>před</em> <code>tidyverse</code>. Když to otočíš, <code>MASS::select</code> přebije <code>dplyr::select</code> a <code>select(date, ...)</code> spadne s „unused arguments“. Záchrana: piš <code>dplyr::select(...)</code>.</div>
-                    <div class="insight-box"><strong>Proč je tangency tak extrémní:</strong> $\Sigma^{-1}$ zesiluje malé rozdíly v odhadnutých $\mu$. Výsledkem jsou velké páky a shorty (v úkolu SPY 2,1 a EFA −1,3). In-sample to vypadá skvěle, out-of-sample často zklame. Min-variance $\mu$ nepotřebuje (špatně se odhaduje), proto bývá stabilnější.</div>
+                    <div class="insight-box"><strong>Proč je tangency tak extrémní:</strong> $\Sigma^{-1}$ zesiluje malé rozdíly v odhadnutých $\mu$. Výsledkem jsou velké páky a shorty (na 7 ETF z Part2: SPY 2,05 a LQD −1,17). In-sample to vypadá skvěle, out-of-sample často zklame. Min-variance $\mu$ nepotřebuje (špatně se odhaduje), proto bývá stabilnější.</div>
+                                    <div class="gloss-box">
+                        <h4>Jednoduše: co se tu děje</h4>
+                        <p>Z měsíčních prostých výnosů uděláš matici, kde řádek je měsíc a sloupec aktivum. Z ní spočítáš průměr každého aktiva a kovarianční matici. Pak se podle vzorců vyrobí čtyři sady vah (kolik % peněz kam) a jedna Kellyho. Pro každou se funkcí <code>port_char</code> spočítá výnos, volatilita a Sharpe a převede se na roční hodnoty.</p>
+                        <h4>Slovník proměnných</h4>
+                        <table class="table table-bordered summary-table">
+                            <thead><tr><th>Proměnná</th><th>Co to je</th></tr></thead>
+                            <tbody>
+                            <tr><td><code>mreturns</code></td><td>široká tabulka: sloupec <code>date</code> + jeden sloupec na aktivum</td></tr>
+                            <tr><td><code>ret</code></td><td>totéž jako čistá matice bez data (do výpočtů)</td></tr>
+                            <tr><td><code>mju</code></td><td>μ: vektor průměrných měsíčních výnosů aktiv</td></tr>
+                            <tr><td><code>covmat</code></td><td>Σ: kovarianční matice měsíčních výnosů</td></tr>
+                            <tr><td><code>sigma</code></td><td>σ: vektor měsíčních volatilit (odmocnina z diagonály <code>covmat</code>)</td></tr>
+                            <tr><td><code>rf</code></td><td>měsíční bezriziková sazba = roční / 12</td></tr>
+                            <tr><td><code>n</code></td><td>počet aktiv</td></tr>
+                            <tr><td><code>w_ew</code></td><td>equal-weight: každé aktivum 1/n</td></tr>
+                            <tr><td><code>w_rp</code></td><td>risk parity: váha nepřímo úměrná volatilitě (klidnější aktivum má větší váhu)</td></tr>
+                            <tr><td><code>w_mv</code></td><td>minimum variance: váhy s nejmenší možnou variancí portfolia</td></tr>
+                            <tr><td><code>w_ta</code></td><td>tangency: váhy s nejvyšším Sharpe</td></tr>
+                            <tr><td><code>w_ke</code></td><td>Kelly: součet vah nemusí být 1 (zbytek je půjčka / hotovost)</td></tr>
+                            <tr><td><code>port_char()</code></td><td>funkce: pro dané váhy vrátí roční výnos, roční volatilitu a roční Sharpe</td></tr>
+                            <tr><td><code>W</code></td><td>tabulka vah všech portfolií pod sebou (řádek = strategie)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- ================================================================ -->
                 <section class="topic-section" id="r-fmincon">
                     <h3>R4. Omezené váhy: numerická optimalizace <code>fmincon</code></h3>
-                    <p class="recipe-meta">Skript: <code>L03_S02</code> ř. 174–209 nebo <code>L04_S02</code> ř. 299–344 · balíček <code>pracma</code></p>
-                    <pre class="r-box"><code>library(pracma)
-
+                    <p class="recipe-meta">Skript: <code>L03_S02</code> ř. 174–209 nebo <code>L04_S02</code> ř. 299–344 · balíček <code>pracma</code> · navazuje na R1 a R3. Na Part2: long-only tangency = SPY 60 %, GLD 39 %, TLT 1 %; long-only min-variance = LQD 85 %, GLD 9 %, SPY 6 %</p>
+                    <pre class="r-box"><code># Navazuje na R3 (mju, covmat, rf, w_ew, w_ta)
+# Sharpe portfolia s vahami w = (výnos - rf) / volatilita
 mysharpe = function(w, mju, covmat, rf) {
-  mw &lt;- as.vector(t(w) %*% mju)
-  sw &lt;- as.vector((t(w) %*% covmat %*% w)^(1/2))
+  mw &lt;- as.vector(t(w) %*% mju)                      # výnos portfolia
+  sw &lt;- as.vector((t(w) %*% covmat %*% w)^(1/2))     # volatilita portfolia
   (mw - rf) / sw
 }
-objective = function(w) -mysharpe(w, mju, covmat, rf)   # fmincon MINIMALIZUJE → mínus
+objective = function(w) -mysharpe(w, mju, covmat, rf)   <span class="keep"># NEMĚNIT mínus: fmincon MINIMALIZUJE</span>
 
-wmin &lt;- numeric(length(mju))         # <span class="chg">dolní meze</span> (0 = bez shortů)
-wmax &lt;- numeric(length(mju)) + 1     # <span class="chg">horní meze</span> (1 = cokoliv do 100 %)
-Aeq  &lt;- t(rep(1, length(mju)))       # součet vah ...
+<span class="chg"># MĚNIT wmin = dolní mez váhy, wmax = horní mez váhy (jedna hodnota pro všechna aktiva). numeric(k) = k nul, takže "+ číslo" nastaví mez.
+#   "bez shortů (long-only)" -> wmin: numeric(length(mju))  (samé nuly)
+#   "short povolen do -50 %" -> wmin <- numeric(length(mju)) - 0.5
+#   "max. 30 % v jednom aktivu" -> wmax <- numeric(length(mju)) + 0.3;   "bez omezení nahoře" -> + 1
+#   každé aktivum jinak: wmin <- c(0, 0, 0.1, 0, 0, 0, 0)  (délka = počet aktiv, pořadí = pořadí symbols)
+#   Kontrola: součet wmax musí být >= 1, jinak se váhy nedají složit na 1 (fmincon vrátí nesmysl).
+#   Tohle platí pro omezenou optimalizaci na CELÉM vzorku (R4). U in-sample / out-sample (R6) se limit zadává
+#   znovu přímo v řádku w_tc jako ub = rep(limit, n) a wmax odsud se tam NEPOUŽIJE. Zadání s in/out-sample = měň ub v R6.</span>
+wmin &lt;- numeric(length(mju))
+wmax &lt;- numeric(length(mju)) + 1
+Aeq  &lt;- t(rep(1, length(mju)))       <span class="keep"># NEMĚNIT: součet vah ...</span>
 beq  &lt;- 1                            # ... = 1
 
-opt  &lt;- fmincon(w_ew, objective, Aeq = Aeq, beq = beq, lb = wmin, ub = wmax)
-w_tc &lt;- opt$par
+opt  &lt;- fmincon(w_ew, objective, Aeq = Aeq, beq = beq, lb = wmin, ub = wmax)   # start w_ew; najde váhy s nejvyšším Sharpe při mezích
+w_tc &lt;- opt$par                      # long-only tangency
+round(setNames(w_tc, symbols), 3)    # váhy pod názvy ETF
 
-# kontrola: bez mezí musí vyjít stejně jako analytická tangency
-fmincon(w_ew, objective, Aeq = Aeq, beq = beq)$par ; t(w_ta)</code></pre>
+# Kontrola: bez mezí musí vyjít stejně jako analytická tangency
+round(rbind(fmincon = fmincon(w_ew, objective, Aeq = Aeq, beq = beq)$par, analyticky = w_ta), 3)
+
+# Long-only MINIMUM VARIANCE: jen jiný cíl
+w_mvc &lt;- fmincon(w_ew, function(w) as.vector(t(w) %*% covmat %*% w),
+                 Aeq = Aeq, beq = beq, lb = wmin, ub = wmax)$par
+round(setNames(w_mvc, symbols), 3)</code></pre>
                     <table class="table table-bordered summary-table">
                         <thead><tr><th>Zadání říká</th><th>Nastavení</th></tr></thead>
                         <tbody>
@@ -303,23 +519,79 @@ fmincon(w_ew, objective, Aeq = Aeq, beq = beq)$par ; t(w_ta)</code></pre>
                         </tbody>
                     </table>
                     <div class="warn-box"><strong>⚠️ Startovní bod</strong> <code>w_ew</code> musí splňovat meze. U <code>wmax = 0.1</code> a 8 aktiv ($1/8 = 0{,}125$) start mez porušuje. Pak použij start, který meze splňuje, nebo zvol jinou mez.</div>
+                                    <div class="gloss-box">
+                        <h4>Jednoduše: co se tu děje</h4>
+                        <p>Tangency z R3 často vychází extrémně (obří páka a shorty). Když zadání váhy omezuje (žádné shorty, maximálně 30 % do jednoho aktiva), vzorec už neplatí. Funkci <code>fmincon</code> proto řekneš, co má optimalizovat, jaké jsou dolní a horní meze a že součet vah musí být 1. Ona zkouší váhy, dokud nenajde nejlepší.</p>
+                        <h4>Slovník proměnných</h4>
+                        <table class="table table-bordered summary-table">
+                            <thead><tr><th>Proměnná</th><th>Co to je</th></tr></thead>
+                            <tbody>
+                            <tr><td><code>mysharpe()</code></td><td>funkce: pro dané váhy vrátí Sharpe</td></tr>
+                            <tr><td><code>objective</code></td><td>co se optimalizuje: <strong>mínus</strong> Sharpe, protože <code>fmincon</code> hledá minimum, takže minimum mínus Sharpe je maximum Sharpe</td></tr>
+                            <tr><td><code>wmin, wmax</code></td><td>dolní a horní mez váhy každého aktiva (žluté řádky)</td></tr>
+                            <tr><td><code>Aeq, beq</code></td><td>podmínka rovnosti <code>Aeq %*% w = beq</code>, tedy součet vah = 1</td></tr>
+                            <tr><td><code>fmincon(w_ew, …)</code></td><td>první argument je startovní bod hledání (musí splňovat meze)</td></tr>
+                            <tr><td><code>opt</code></td><td>výsledek optimalizace</td></tr>
+                            <tr><td><code>opt$par</code></td><td>nalezené optimální váhy</td></tr>
+                            <tr><td><code>w_tc</code></td><td>tangency constrained: omezená tangency (třeba long-only)</td></tr>
+                            <tr><td><code>w_mvc</code></td><td>minimum variance constrained: omezená min-variance (jiný cíl: jen <code>t(w) %*% covmat %*% w</code>)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- ================================================================ -->
                 <section class="topic-section" id="r-frontier">
                     <h3>R5. Efficient frontier a capital market line</h3>
-                    <p class="recipe-meta">Skript: <code>L03_S02</code> ř. 243–305</p>
-                    <pre class="r-box"><code>lambda_vec &lt;- 1*(1.1^(0:200))      # averze k riziku λ (od agresivních po opatrné)
-V1 &lt;- rep(1, length(mju))
-for (lambda in lambda_vec) {
+                    <p class="recipe-meta">Skript: <code>L03_S02</code> ř. 243–305 · navazuje na R3 (<code>mju</code>, <code>covmat</code>, <code>w_ta</code>)</p>
+                    <pre class="r-box"><code># Navazuje na R3 (mju, covmat, rf, w_ta)
+lambda_vec &lt;- 1 * (1.1^(0:200))      # averze k riziku (od agresivních po opatrné)
+V1 &lt;- rep(1, length(mju))           # vektor jedniček
+front &lt;- NULL                        # sem se sbírají body hranice
+for (lambda in lambda_vec) {         <span class="keep"># NEMĚNIT: analytické řešení max w'mju - lambda w'Sigma w</span>
+  # v = Lagrangeův multiplikátor (zajistí součet vah = 1), w = optimální váhy pro dané lambda
   v &lt;- (2*lambda - (V1 %*% ginv(covmat) %*% mju)) / (V1 %*% ginv(covmat) %*% V1)
-  w &lt;- (1/(2*lambda)) * ginv(covmat) %*% (mju + as.numeric(v)*V1)
-  ...                                # ulož w, μ_w, σ_w
+  w &lt;- (1/(2*lambda)) * ginv(covmat) %*% (mju + as.numeric(v) * V1)
+  front &lt;- rbind(front, data.frame(mju = sum(w * mju),      # přidej bod (sigma, mju) portfolia
+                                   sigma = sqrt(as.vector(t(w) %*% covmat %*% w))))
 }
-# CML: přímka z r_f přes tangency portfolio
-v_cml_vec &lt;- seq(0, 0.05, 0.001)                       # <span class="chg">rozsah σ na ose x</span>
-m_cml_vec &lt;- rf + v_cml_vec * ((m_ta[1] - rf) / v_ta[1])</code></pre>
+# CML: přímka z rf přes tangency portfolio, sklon = Sharpe tangency
+m_ta &lt;- sum(w_ta * mju); v_ta &lt;- sqrt(as.vector(t(w_ta) %*% covmat %*% w_ta))
+<span class="chg"># MĚNIT v_cml_vec = seq(od, do, krok): jak daleko (v MĚSÍČNÍ sigma) se na ose x nakreslí CML.
+#   od = 0 (bezrizikové aktivum, nech);  krok 0.001 = hladkost čáry (nech).
+#   "do" dej lehce NAD největší sigma aktiva, ať CML pokryje všechny body. Zjisti: max(sqrt(diag(covmat))).
+#   V Part2 jsou měsíční sigma ETF 0.02-0.062 (VNQ 0.062, EEM 0.060), proto 0.05 je málo -> piš 0.08.
+#   Pro akcie DJIA (R7+) bývá sigma 0.05-0.10 -> do = 0.12.  CML končí před body = zvětši "do"; moc prázdna = zmenši.</span>
+v_cml_vec &lt;- seq(0, 0.08, 0.001)
+m_cml_vec &lt;- rf + v_cml_vec * ((m_ta - rf) / v_ta)   # výnos na CML = rf + sigma * Sharpe tangency
+
+ggplot() +
+  geom_line(data = front, aes(sigma, mju)) +                  # efficient frontier
+  geom_line(data = data.frame(sigma = v_cml_vec, mju = m_cml_vec), aes(sigma, mju), linetype = 2) +   # CML (čárkovaně)
+  geom_point(data = data.frame(sigma = sqrt(diag(covmat)), mju = mju, s = symbols), aes(sigma, mju)) +   # body jednotlivých aktiv
+  geom_text(data = data.frame(sigma = sqrt(diag(covmat)), mju = mju, s = symbols),
+            aes(sigma, mju, label = s), vjust = -0.6) +   # popisky aktiv
+  labs(title = "Efficient frontier and CML (monthly)")</code></pre>
                     <div class="def-box"><strong>Efficient frontier</strong> = portfolia s nejvyšším $\mu$ pro dané $\sigma$ (řeší $\max_w\, w'\mu - \lambda\, w'\Sigma w$, $\sum w = 1$). <strong>CML</strong> = kombinace bezrizikového aktiva a tangency portfolia; sklon = Sharpe tangency portfolia. Tangency leží tam, kde se CML dotýká hranice.</div>
+                                    <div class="gloss-box">
+                        <h4>Jednoduše: co se tu děje</h4>
+                        <p>Pro 201 hodnot averze k riziku λ se analyticky spočítají optimální váhy a z nich dvojice (σ, μ). Spojením bodů vznikne efficient frontier. CML je přímka z bezrizikové sazby přes tangency portfolio, její sklon je Sharpe tangency. Nakonec se vše vykreslí i s body jednotlivých aktiv.</p>
+                        <h4>Slovník proměnných</h4>
+                        <table class="table table-bordered summary-table">
+                            <thead><tr><th>Proměnná</th><th>Co to je</th></tr></thead>
+                            <tbody>
+                            <tr><td><code>lambda_vec</code></td><td>averze k riziku λ: 201 hodnot od 1 výš (každá 1,1× větší); malé λ = agresivní, velké = opatrné</td></tr>
+                            <tr><td><code>V1</code></td><td>vektor jedniček (délky počtu aktiv)</td></tr>
+                            <tr><td><code>front</code></td><td>tabulka bodů hranice: sloupce <code>mju</code> a <code>sigma</code>, jeden řádek na λ</td></tr>
+                            <tr><td><code>lambda</code></td><td>aktuální λ ve smyčce</td></tr>
+                            <tr><td><code>v</code></td><td>Lagrangeův multiplikátor; zařídí, aby součet vah byl 1</td></tr>
+                            <tr><td><code>w</code></td><td>optimální váhy pro dané λ</td></tr>
+                            <tr><td><code>m_ta, v_ta</code></td><td>měsíční výnos a volatilita tangency portfolia</td></tr>
+                            <tr><td><code>v_cml_vec</code></td><td>σ na ose x pro CML (rozsah měníš ve žlutém řádku)</td></tr>
+                            <tr><td><code>m_cml_vec</code></td><td>výnos na CML = <code>rf</code> + σ · Sharpe tangency</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- ================================================================ -->
@@ -332,239 +604,702 @@ m_cml_vec &lt;- rf + v_cml_vec * ((m_ta[1] - rf) / v_ta[1])</code></pre>
                         <li>Matici <code>ret</code> (ř. 122–124) nech na celém období. Výnosy portfolií <code>ret %*% w</code> pak vzniknou pro všechny měsíce a filtr podle data rozhodne, jestli je to in-, nebo out-sample.</li>
                         <li>Zapni i blok na ř. 357. Před ním si ale nastav <code>gFolder &lt;- "Portfolio_Optimization_3"; dir.create(gFolder)</code>, protože ve skriptu se definuje až na ř. 392 a <code>ggsave</code> by spadl. Případně <code>ggsave</code> zakomentuj.</li>
                     </ol>
-                    <pre class="r-box"><code>sYear &lt;- 2019                                          # <span class="chg">poslední rok in-sample</span>
-retIn &lt;- as.matrix(mreturns %&gt;% filter(year(date) &lt;= sYear) %&gt;% select(symbols))
-mju &lt;- colMeans(retIn); covmat &lt;- cov(retIn); sigma &lt;- diag(covmat)^(1/2)
-# ... váhy jako v R3 a R4 ...
+                    <pre class="r-box"><code># Navazuje na R1 (mdata, symbols) a funkci mysharpe z R4
+<span class="chg"># MĚNIT inEnd: poslední den IN-SAMPLE (odhad vah). Vše po něm je out-sample (test). Formát as.Date("RRRR-MM-DD").
+#   "optimized at the end of 2019" -> as.Date("2019-12-31");  "do konce 2021" -> as.Date("2021-12-31")
+#   "do června 2018" -> as.Date("2018-06-30").  Kontrola: řádek c(in_sample, celkem) níže, obě části aspoň ~30 měsíců.
+# MĚNIT rf: roční sazba / 12 (viz R3), např. "2 % p.a." -> 0.02/12</span>
+inEnd &lt;- as.Date("2019-12-31")
+rf    &lt;- 0.03/12
 
-results_summary &lt;- mreturns_long %&gt;%
-  filter(year(date) &gt; sYear) %&gt;%                       # out-sample
-  group_by(strategy) %&gt;%
+mreturns &lt;- mdata %&gt;% select(symbol, date, returnS) %&gt;%
+  spread(symbol, returnS) %&gt;% select(date, all_of(symbols))
+ret   &lt;- as.matrix(select(mreturns, all_of(symbols)))                 <span class="keep"># NEMĚNIT: CELÉ období</span>
+retIn &lt;- as.matrix(select(filter(mreturns, date &lt;= inEnd), all_of(symbols)))   # výnosy jen do inEnd
+c(in_sample = nrow(retIn), celkem = nrow(ret))   # kontrola: in-sample musí být kratší
+
+mju &lt;- colMeans(retIn); covmat &lt;- cov(retIn)     <span class="keep"># NEMĚNIT: parametry JEN z in-sample</span>
+n &lt;- length(mju); w_ew &lt;- rep(1/n, n)
+w_mv &lt;- as.vector(ginv(covmat) %*% rep(1, n)) / sum(ginv(covmat) %*% rep(1, n))              # min-variance
+w_ta &lt;- as.vector(ginv(covmat) %*% (mju - rf)) / sum(ginv(covmat) %*% (mju - rf))            # tangency
+<span class="chg"># MĚNIT lb a ub: dolní a horní mez váhy jednoho aktiva v omezené tangency (D_TC). Tady lb = 0 (long-only), ub = 0.5 (max. 50 %).
+#   "max. 30 % v jednom aktivu" -> ub = rep(0.3, n);  "bez horní meze" -> rep(1, n);  "short do -20 %" -> lb = rep(-0.2, n)
+#   Musí platit n * ub >= 1 (7 aktiv a ub = 0.1 nejde).</span>
+w_tc &lt;- fmincon(w_ew, function(w) -mysharpe(w, mju, covmat, rf), Aeq = t(rep(1, n)), beq = 1,
+                lb = numeric(n), ub = rep(0.5, n))$par
+W &lt;- rbind(A_EW = w_ew, B_MV = w_mv, C_TA = w_ta, D_TC = w_tc); colnames(W) &lt;- symbols
+
+# Výnosy portfolií za CELÉ období, pak filtr podle data rozhodne in / out
+port &lt;- as_tibble(ret %*% t(W)); port$date &lt;- mreturns$date
+mreturns_long &lt;- port %&gt;% gather(strategy, returnS, -date)   # dlouhý formát pro ggplot
+
+summ &lt;- function(df) df %&gt;% group_by(strategy) %&gt;%
   summarize(mju = mean(returnS), sigma = sd(returnS)) %&gt;%
-  mutate(sharpe = (mju - rf)/sigma, sharpe_pa = sharpe*sqrt(12))</code></pre>
-                    <div class="warn-box"><strong>⚠️ Hranice není na konci roku</strong> (např. in-sample 2007/05–2023/12, out-sample od 2024/01 nebo od poloviny roku): místo <code>year(date) &lt;= sYear</code> filtruj datem <code>date &lt;= as.Date("2023-12-31")</code>.</div>
+  mutate(sharpe = (mju - rf) / sigma, sharpe_pa = sharpe * sqrt(12))   # měsíční a roční Sharpe (do odpovědi)
+summ(filter(mreturns_long, date &lt;= inEnd))       # in-sample
+summ(filter(mreturns_long, date &gt;  inEnd))       # out-sample = to podstatné
+
+# Jedna strategie (typicky neomezená tangency C_TA) má extrémní výnosy a roztáhne osu, takže ostatní čáry splynou u nuly.
+# Řešení: vynech ji z GRAFU (v tabulkách ji nech): filter(date &gt; inEnd, strategy != "C_TA"), víc strategií: !(strategy %in% c("C_TA","B_MV"))
+mreturns_long %&gt;% filter(date &gt; inEnd, strategy != "C_TA") %&gt;% group_by(strategy) %&gt;%
+  mutate(cumreturn = cumprod(1 + returnS)) %&gt;%
+  ggplot(aes(date, cumreturn, color = strategy)) + geom_line() +
+  scale_y_continuous(labels = scales::percent) + labs(title = "Out-of-sample cumulative returns")</code></pre>
+                    <p>Úryvek výše je samostatná verze stejného postupu (navazuje na R1, R3 a R4) a filtruje <strong>datem</strong> <code>inEnd</code>, takže funguje i pro hranici uprostřed roku. Na Part2 s in-sample 2005–2019 a out-sample 2020–2026 vychází Sharpe p.a. out-sample: EW 0,33, MV 0,30, tangency 0,71, long-only tangency s max. 50 % 0,42 (in-sample 0,53 / 0,60 / 0,82 / 0,73).</p>
+                    <div class="warn-box"><strong>⚠️ V učitelově skriptu</strong> je hranice <code>year(date) &lt;= sYear</code> (konec roku). Když zadání dá hranici uprostřed roku, filtruj datem jako v úryvku.</div>
                     <div class="warn-box"><strong>⚠️ Look-ahead bias:</strong> když $\mu$ a $\Sigma$ spočítáš z celého období a pak to vyhodnotíš na out-sample, výsledek je podvod: optimalizace „viděla budoucnost“. Kontrola: <code>nrow(retIn)</code> musí být menší než <code>nrow(ret)</code>.</div>
+                                    <div class="gloss-box">
+                        <h4>Jednoduše: co se tu děje</h4>
+                        <p>Váhy se odhadnou <strong>jen z dat do konce in-sample období</strong> (<code>inEnd</code>) a pak se použijí na všechna data. Výnosy strategií se spočítají pro celé období a filtr podle data rozhodne, co je in-sample a co out-sample. To podstatné je out-sample: ukazuje, jak váhy fungují na datech, která při optimalizaci neviděly.</p>
+                        <h4>Slovník proměnných</h4>
+                        <table class="table table-bordered summary-table">
+                            <thead><tr><th>Proměnná</th><th>Co to je</th></tr></thead>
+                            <tbody>
+                            <tr><td><code>inEnd</code></td><td>poslední den in-sample období (žlutý řádek)</td></tr>
+                            <tr><td><code>rf</code></td><td>měsíční bezriziková sazba</td></tr>
+                            <tr><td><code>mreturns, ret</code></td><td>měsíční prostý výnos za <strong>celé</strong> období (tabulka, resp. matice)</td></tr>
+                            <tr><td><code>retIn</code></td><td>matice jen z in-sample měsíců</td></tr>
+                            <tr><td><code>mju, covmat</code></td><td>průměry a kovarianční matice z <strong>retIn</strong> (z in-sample!)</td></tr>
+                            <tr><td><code>n, w_ew</code></td><td>počet aktiv; equal-weight váhy</td></tr>
+                            <tr><td><code>w_mv, w_ta, w_tc</code></td><td>min-variance, tangency a omezená tangency spočtené z in-sample</td></tr>
+                            <tr><td><code>W</code></td><td>tabulka vah: řádky A_EW, B_MV, C_TA, D_TC</td></tr>
+                            <tr><td><code>port</code></td><td><code>ret %*% t(W)</code>: měsíční výnosy všech strategií za celé období</td></tr>
+                            <tr><td><code>mreturns_long</code></td><td>totéž v dlouhém formátu: <code>date, strategy, returnS</code></td></tr>
+                            <tr><td><code>summ()</code></td><td>funkce: pro každou strategii průměr, σ a Sharpe</td></tr>
+                            <tr><td><code>sharpe, sharpe_pa</code></td><td>měsíční Sharpe a roční (× √12)</td></tr>
+                            <tr><td><code>sYear</code></td><td>v učitelově skriptu rok in-sample hranice (v úryvku ho nahrazuje <code>inEnd</code>)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- ================================================================ -->
                 <section class="topic-section" id="r-capm">
                     <h3>R7. CAPM: bety, očekávané výnosy, „funguje CAPM?“</h3>
-                    <p class="recipe-meta">Skript: <code>L03_S04</code> · data: akcie DJIA + SPY jako trh, měsíční prosté výnosy</p>
-                    <pre class="r-box"><code>iAsset &lt;- 1          # <span class="chg">1 = DJIA dnes, 3 = sektorová ETF</span> (2 potřebuje chybějící xlsx)
-tStart &lt;- "2010-01-01"
-sYear  &lt;- 2015       # <span class="chg">konec in-sample</span>
-mjuM &lt;- 0.1/12       # <span class="chg">očekávaný výnos trhu</span> (zadání: 10 % p.a.)
-rf   &lt;- 0.02/12      # <span class="chg">bezriziková sazba</span> (slidy používají 1 %, skript 2 %)
+                    <p class="recipe-meta">Skript: <code>L03_S04</code> · data: Part1 (30 akcií DJIA, 2019–2026) + SPY z Part4 jako trh, měsíční prosté výnosy · hotová šablona: <code>test/Sablona_Part1_DJIA.R</code></p>
+                    <pre class="r-box"><code>library(MASS); library(pracma)
+library(tidyverse); library(readxl); library(broom)
 
-# regrese pro KAŽDOU akcii zvlášť: nest → map(lm) → tidy → unnest
+# Akcie DJIA (Part1, 2019-2026) a trh = SPY (Part4)
+prices &lt;- read_xlsx("Final_Test_Part1_Dataset.xlsx") %&gt;%
+  mutate(date = as.Date(date)) %&gt;%
+  select(symbol, date, adjusted) %&gt;%
+  group_by(symbol) %&gt;%
+  mutate(return = log(adjusted) - lag(log(adjusted)),
+         return = ifelse(is.na(return), 0, return)) %&gt;%
+  ungroup()
+<span class="chg"># MĚNIT index: co je "trh" v CAPM. Podle zadání ("market = S&amp;P 500" -> SPY):
+#   nech Part4 (jen SPY, 1995-2026), nebo z Part2: read_xlsx("Final_Test_Part2_Dataset.xlsx") %&gt;% filter(symbol == "SPY") %&gt;% ...
+#   Trh se připojuje k akciím přes datum (left_join), musí pokrýt jejich období (2019-2026).</span>
+index &lt;- read_xlsx("Final_Test_Part4_Dataset.xlsx") %&gt;%
+  mutate(date = as.Date(date)) %&gt;% arrange(date) %&gt;%
+  mutate(mreturn = log(adjusted) - lag(log(adjusted)),
+         mreturn = ifelse(is.na(mreturn), 0, mreturn)) %&gt;%
+  select(date, mreturn)
+
+# Měsíční prosté výnosy akcií (return) i trhu (mreturn)
+ret &lt;- prices %&gt;%
+  left_join(index, by = "date") %&gt;%         # ke každé akcii přidej výnos trhu podle data
+  mutate(year = year(date), month = month(date)) %&gt;%
+  group_by(symbol, year, month) %&gt;%
+  summarize(date = max(date), return = sum(return), mreturn = sum(mreturn), .groups = "drop") %&gt;%
+  mutate(return = exp(return) - 1, mreturn = exp(mreturn) - 1) %&gt;%
+  select(date, symbol, return, mreturn)
+wret &lt;- ret %&gt;% spread(symbol, return)      # široký formát: sloupec = akcie
+wret &lt;- wret[complete.cases(wret), ]         # vyhoď měsíce s chybějícími hodnotami
+
+<span class="chg"># MĚNIT sYear: poslední ROK in-sample (odhad bet), celé číslo. Out-sample = roky po něm.
+#   "estimate on 2019-2023, test on 2024-2026" -> 2023;  "in-sample do 2022" -> 2022
+# MĚNIT mjuM: očekávaný výnos TRHU za MĚSÍC = roční / 12.  "market return 10 % p.a." -> 0.10/12;  "8 %" -> 0.08/12
+# MĚNIT rf: bezriziková sazba za MĚSÍC = roční / 12.       "risk-free 2 % p.a." -> 0.02/12
+#   Čísla ber ze zadání; historické průměry nepoužívej, pokud zadání dává hodnotu.</span>
+sYear &lt;- 2023
+mjuM  &lt;- 0.10/12
+rf    &lt;- 0.02/12
+X    &lt;- as.matrix(select(filter(wret, year(date) &lt;= sYear), -date, -mreturn))   # in-sample výnosy akcií
+XOut &lt;- as.matrix(select(filter(wret, year(date) &gt;  sYear), -date, -mreturn))   # out-sample výnosy akcií
+
+# Regrese pro KAŽDOU akcii zvlášť: nest -&gt; map(lm) -&gt; tidy -&gt; unnest
 fit &lt;- ret %&gt;%
   filter(year(date) &lt;= sYear) %&gt;%
-  mutate(return = return - rf, mreturn = mreturn - rf) %&gt;%   # nadvýnosy
+  mutate(return = return - rf, mreturn = mreturn - rf) %&gt;%   <span class="keep"># NEMĚNIT: NADvýnosy</span>
   nest(data = -symbol) %&gt;%
-  mutate(fit = map(data, ~ lm(return ~ mreturn, data = .x)),
+  mutate(fit = map(data, ~ lm(return ~ mreturn, data = .x)),   # regrese nadvýnosu akcie na nadvýnos trhu: sklon = beta
          tidied = map(fit, tidy)) %&gt;%
   select(symbol, tidied) %&gt;% unnest(tidied)
+fit                                                  # estimate, t (statistic), p.value
 
 CAPM &lt;- fit %&gt;% select(symbol, term, estimate) %&gt;% spread(term, estimate)
-names(CAPM) &lt;- c("symbol", "alpha", "beta")
-CAPM &lt;- CAPM %&gt;% mutate(mju = rf + (mjuM - rf) * beta)     # SML
+names(CAPM) &lt;- c("symbol", "alpha", "beta")          # (Intercept) = alfa, mreturn = beta
+CAPM &lt;- CAPM %&gt;% mutate(mju = rf + (mjuM - rf) * beta)   # SML: CAPM očekávaný výnos
 
-# Test: vysvětlí CAPM μ skutečné průměrné výnosy?
-CAPM$mjuH   &lt;- colMeans(X)          # in-sample průměry
-check1 &lt;- lm(mjuH ~ mju, data = CAPM); summary(check1)
-CAPM$mjuOut &lt;- colMeans(XOut)       # out-sample průměry
-check2 &lt;- lm(mjuOut ~ mju, data = CAPM); summary(check2)</code></pre>
+# Test: vysvětlí CAPM mju skutečné průměrné výnosy?
+CAPM$mjuH   &lt;- colMeans(X)[CAPM$symbol]              # in-sample průměry (MĚSÍČNÍ!)
+CAPM$mjuOut &lt;- colMeans(XOut)[CAPM$symbol]           # out-sample průměry
+summary(lm(mjuH ~ mju, data = CAPM))     # funguje-li CAPM: sklon ≈ 1, konstanta ≈ 0
+summary(lm(mjuOut ~ mju, data = CAPM))   # totéž out-sample
+arrange(CAPM, beta) %&gt;% print(n = 30)</code></pre>
                     <div class="formula-block">$$R_{i,t} - R_f = \alpha_i + \beta_i (R_{M,t} - R_f) + \varepsilon_{i,t}, \qquad E(R_i) = R_f + \beta_i\,(E(R_M) - R_f)$$</div>
-                    <div class="thm-box"><strong>Jak číst <code>summary(check)</code>:</strong> pokud CAPM platí, je sklon u <code>mju</code> kladný a blízko 1, úrovňová konstanta kolem 0 a $R^2$ vysoký. V praxi (a na slidech) je sklon často nevýznamný nebo dokonce záporný: vyšší beta se v průřezu akcií neodměňuje vyšším výnosem. To je anomálie <em>low beta</em>, na které stojí BaB (R9).</div>
+                    <div class="thm-box"><strong>Jak číst <code>summary(lm(...))</code>:</strong> pokud CAPM platí, je sklon u <code>mju</code> kladný a blízko 1, úrovňová konstanta kolem 0 a $R^2$ vysoký. V praxi (a na slidech) je sklon často nevýznamný nebo dokonce záporný: vyšší beta se v průřezu akcií neodměňuje vyšším výnosem. To je anomálie <em>low beta</em>, na které stojí BaB (R9).<br><strong>Na datech z testu:</strong> in-sample 2019–2023 sklon 1,73 (p = 0,031, $R^2$ = 0,16), out-sample 2024–2026 sklon 0,03 (p = 0,98, $R^2 \approx 0$). CAPM tedy průřez výnosů mimo vzorek nevysvětlil. Bety: nejnižší WMT 0,48 a JNJ 0,53, nejvyšší BA 1,60 a NVDA 1,64.</div>
                     <div class="warn-box"><strong>⚠️ Komentáře ve skriptu píšou „p.a.“, ale <code>colMeans(X)</code> jsou měsíční průměry.</strong> Na roční hodnotu násob 12.</div>
-                    <div class="warn-box"><strong>⚠️ <code>X &lt;- as.matrix(wret[,3:ncol(wret)])</code>:</strong> sloupce 1 a 2 jsou <code>date</code> a <code>mreturn</code>. Když přidáš nebo odebereš sloupec, index se posune. Bezpečnější je <code>select(wret, -date, -mreturn)</code>.</div>
-                    <p>Graf bet podle sektoru (slidy 03 s. 73): <code>ggplot(aes(x = reorder(symbol, beta), y = beta)) + geom_col() + coord_flip()</code>.</p>
+                    <div class="warn-box"><strong>⚠️ Ve skriptu je <code>X &lt;- as.matrix(wret[,3:ncol(wret)])</code>:</strong> sloupce 1 a 2 jsou <code>date</code> a <code>mreturn</code>. Když přidáš nebo odebereš sloupec, index se posune. Úryvek proto používá <code>select(wret, -date, -mreturn)</code>.</div>
+                    <p>Graf bet (slidy 03 s. 73): <code>ggplot(CAPM, aes(x = reorder(symbol, beta), y = beta)) + geom_col() + coord_flip()</code>. Barvu podle sektoru v testu nepoužiješ, sloupec <code>sector</code> je v Part1 všude „-“.</p>
+                                    <div class="gloss-box">
+                        <h4>Jednoduše: co se tu děje</h4>
+                        <p>Pro každou akcii zvlášť uděláš regresi jejích nadvýnosů (výnos − <code>rf</code>) na nadvýnosy trhu. Sklon je beta, konstanta je alfa. Z bet se podle CAPM spočítá očekávaný výnos akcie (<code>mju</code>) a ten se porovná se skutečným průměrným výnosem in-sample i out-sample. Pokud CAPM platí, mají akcie s vyšší betou i vyšší skutečný výnos.</p>
+                        <h4>Slovník proměnných</h4>
+                        <table class="table table-bordered summary-table">
+                            <thead><tr><th>Proměnná</th><th>Co to je</th></tr></thead>
+                            <tbody>
+                            <tr><td><code>prices</code></td><td>ceny akcií DJIA z Part1 s denním log výnosem <code>return</code></td></tr>
+                            <tr><td><code>index</code></td><td>trh (SPY): denní log výnos pod jménem <code>mreturn</code></td></tr>
+                            <tr><td><code>ret</code></td><td>dlouhá tabulka: <code>date, symbol, return, mreturn</code>, měsíční prosté výnosy akcie a trhu</td></tr>
+                            <tr><td><code>wret</code></td><td>stejná data široce: sloupec na akcii (<code>spread</code>); řádky s NA se vyhodí</td></tr>
+                            <tr><td><code>sYear</code></td><td>poslední rok in-sample (žlutý řádek)</td></tr>
+                            <tr><td><code>mjuM</code></td><td>očekávaný výnos trhu <strong>měsíčně</strong> (zadání 10 % p.a. → 0,10/12)</td></tr>
+                            <tr><td><code>rf</code></td><td>bezriziková sazba <strong>měsíčně</strong></td></tr>
+                            <tr><td><code>X, XOut</code></td><td>matice výnosů akcií in-sample a out-sample</td></tr>
+                            <tr><td><code>fit</code></td><td>tabulka výsledků regresí: <code>estimate</code>, <code>statistic</code> (t), <code>p.value</code></td></tr>
+                            <tr><td><code>nest / map(lm) / tidy</code></td><td>zřetězení: rozdělit data po akciích → regrese pro každou → výsledky do tabulky</td></tr>
+                            <tr><td><code>CAPM</code></td><td>tabulka na akcii: <code>alpha</code>, <code>beta</code>, <code>mju</code> (= <code>rf + (mjuM - rf) * beta</code>)</td></tr>
+                            <tr><td><code>CAPM$mjuH</code></td><td>skutečný průměrný měsíční výnos in-sample (H = historický)</td></tr>
+                            <tr><td><code>CAPM$mjuOut</code></td><td>skutečný průměrný měsíční výnos out-sample</td></tr>
+                            <tr><td><code>lm(mjuH ~ mju)</code></td><td>test CAPM: vysvětlí teoretický výnos skutečný? Sklon má být kladný, blízko 1.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- ================================================================ -->
                 <section class="topic-section" id="r-capmcov">
                     <h3>R8. CAPM $\mu$ a $\Sigma$ pro optimalizaci (varianta B)</h3>
-                    <p class="recipe-meta">Jen ve slidech <code>1BP453_03</code> s. 71–77, ve skriptech chybí · navazuje na R7, pak R3 a R4 s <code>mju = M_CAPM</code>, <code>covmat = S_CAPM</code></p>
-                    <pre class="r-box"><code>betas  &lt;- CAPM$beta;  names(betas)  &lt;- CAPM$symbol
-M_CAPM &lt;- CAPM$mju;   names(M_CAPM) &lt;- CAPM$symbol
+                    <p class="recipe-meta">Jen ve slidech <code>1BP453_03</code> s. 71–77, ve skriptech chybí · navazuje na R7, pak R3 a R4 s <code>mju = M_CAPM</code>, <code>covmat = S_CAPM</code> · na Part1 dá tangency kladné váhy všem 30 akciím (1–6 %)</p>
+                    <pre class="r-box"><code># Navazuje na R7 (ret, CAPM, sYear, rf)
+betas  &lt;- setNames(CAPM$beta, CAPM$symbol)
+M_CAPM &lt;- setNames(CAPM$mju,  CAPM$symbol)
 
-# reziduální výnosy (část, kterou trh nevysvětlí)
+# Reziduální výnosy = část, kterou trh nevysvětlí
 resretIn &lt;- ret %&gt;%
   filter(year(date) &lt;= sYear) %&gt;%
-  left_join(CAPM, by = "symbol") %&gt;%
-  mutate(pred = alpha + beta*(mreturn - rf) + rf,
-         res  = return - pred)
+  left_join(select(CAPM, symbol, alpha, beta), by = "symbol") %&gt;%
+  mutate(pred = alpha + beta * (mreturn - rf) + rf,   # co by akcii dal trh
+         res  = return - pred)                       # reziduum = zbytek
 wresretIn &lt;- resretIn %&gt;% select(date, symbol, res, mreturn) %&gt;% spread(symbol, res)
-XR    &lt;- as.matrix(wresretIn[, 3:ncol(wresretIn)])
-S_Res &lt;- cov(XR)
+XR    &lt;- as.matrix(select(wresretIn, all_of(CAPM$symbol)))   <span class="keep"># NEMĚNIT: stejné pořadí akcií</span>
+S_Res &lt;- cov(XR)                                       # kovariance reziduí
 
-sigmaM &lt;- sd(wresretIn$mreturn)
-S_CAPM &lt;- (sigmaM^2) * (betas %*% t(betas)) + diag(diag(S_Res))
+sigmaM &lt;- sd(wresretIn$mreturn)                       # volatilita trhu
+S_CAPM &lt;- (sigmaM^2) * (betas %*% t(betas)) + diag(diag(S_Res))   # Sigma = sigma_M^2 bb' + D
 
-mju &lt;- M_CAPM; covmat &lt;- S_CAPM      # → dál R3 / R4 / R6</code></pre>
+mju &lt;- M_CAPM; covmat &lt;- S_CAPM       # -&gt; dál R3 (vzorce) nebo R4 (fmincon) beze změny
+n &lt;- length(mju)
+w_ta &lt;- as.vector(ginv(covmat) %*% (mju - rf)) / sum(ginv(covmat) %*% (mju - rf))
+round(setNames(w_ta, CAPM$symbol), 3)   # tangency váhy při CAPM odhadech</code></pre>
                     <div class="formula-block">$$\Sigma_{CAPM} = \sigma_M^2\,\beta\beta' + D_\varepsilon$$</div>
                     <div class="insight-box"><strong>Proč to dělat:</strong> historická $\Sigma$ pro 30 akcií má 465 parametrů a je zašuměná. CAPM ji nahradí jednou společnou složkou (trh) a nezávislými rezidui, takže se optimalizace méně „přeučí“. Pozor: řádky <code>betas</code>, <code>M_CAPM</code> a sloupce <code>XR</code> musí mít stejné pořadí akcií.</div>
+                                    <div class="gloss-box">
+                        <h4>Jednoduše: co se tu děje</h4>
+                        <p>Historická Σ pro 30 akcií je zašuměná. CAPM ji nahradí jednodušší: jedna společná tržní složka (podle bet) plus nezávislá rezidua (to, co trh nevysvětlí). Podobně μ se vezme z CAPM místo historických průměrů. Tyto <code>mju</code> a <code>covmat</code> pak dosadíš do R3 nebo R4 beze změny vzorců.</p>
+                        <h4>Slovník proměnných</h4>
+                        <table class="table table-bordered summary-table">
+                            <thead><tr><th>Proměnná</th><th>Co to je</th></tr></thead>
+                            <tbody>
+                            <tr><td><code>betas</code></td><td>vektor bet z R7 (pojmenovaný tickery)</td></tr>
+                            <tr><td><code>M_CAPM</code></td><td>vektor očekávaných výnosů z CAPM (<code>CAPM$mju</code>)</td></tr>
+                            <tr><td><code>resretIn</code></td><td>tabulka: <code>pred</code> = výnos předpovězený CAPM, <code>res</code> = skutečný − předpovězený (reziduum)</td></tr>
+                            <tr><td><code>wresretIn</code></td><td>rezidua v širokém formátu (sloupec na akcii)</td></tr>
+                            <tr><td><code>XR</code></td><td>matice reziduí (sloupce ve stejném pořadí jako <code>CAPM$symbol</code>)</td></tr>
+                            <tr><td><code>S_Res</code></td><td>kovarianční matice reziduí</td></tr>
+                            <tr><td><code>sigmaM</code></td><td>směrodatná odchylka výnosu trhu</td></tr>
+                            <tr><td><code>S_CAPM</code></td><td>Σ podle CAPM = σ<sub>M</sub>² · ββ′ + diagonála reziduálních rozptylů</td></tr>
+                            <tr><td><code>mju, covmat</code></td><td>do těchto jmen se přiřadí <code>M_CAPM</code> a <code>S_CAPM</code>, aby šlo použít kód z R3 / R4</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- ================================================================ -->
                 <section class="topic-section" id="r-bab">
                     <h3>R9. Betting-against-beta (BaB)</h3>
-                    <p class="recipe-meta">Skript: <code>L03_S04</code> ř. 257–345</p>
-                    <pre class="r-box"><code>nquant &lt;- 5                                      # <span class="chg">počet kvantilů</span>
+                    <p class="recipe-meta">Skript: <code>L03_S04</code> ř. 257–345 · navazuje na R7 · na Part1 out-sample 2024–2026: trh 16,7 % p.a. (Sharpe 1,41), BaB 16,3 % p.a. (Sharpe 0,67)</p>
+                    <pre class="r-box"><code># Navazuje na R7 (ret, CAPM, sYear)
+<span class="chg"># MĚNIT nquant: na kolik stejně velkých skupin (kvantilů) se akcie rozdělí podle bety. Celé číslo.
+#   "quintiles" -> 5;  "terciles" -> 3;  "quartiles" -> 4;  "deciles" -> 10
+#   Long = skupina 1 (nejnižší bety), short = skupina nquant (nejvyšší). Při 30 akciích a 10 skupinách jsou ve skupině jen 3 akcie.</span>
+nquant &lt;- 5
 CAPM &lt;- CAPM %&gt;% ungroup() %&gt;%
-  mutate(rbeta = (rank(beta) - min(rank(beta))) / max(rank(beta)),
-         qbeta = ceiling((rbeta + 1e-6) * nquant))  # 1 = nejnižší bety
-# long: kvantil 1 (nízké bety), short: kvantil nquant (vysoké bety)
-bab &lt;- bab %&gt;%
-  mutate(weight_short = beta_long / (beta_short - beta_long),
-         weight_long  = 1 + weight_short,
-         bab_return   = weight_long*return_long - weight_short*return_short,
-         bab_beta     = weight_long*beta_long - weight_short*beta_short)   # = 0</code></pre>
+  mutate(rbeta = (rank(beta) - min(rank(beta))) / max(rank(beta)),   # pořadí bety převedené na 0-1
+         qbeta = ceiling((rbeta + 1e-6) * nquant))    # 1 = nejnižší bety
+ret2 &lt;- ret %&gt;% left_join(select(CAPM, symbol, qbeta, beta), by = "symbol")   # ke každému výnosu skupina a beta
+
+# long strana = průměr akcií s nejnižší betou, short strana = s nejvyšší
+bab_long  &lt;- ret2 %&gt;% filter(qbeta == 1) %&gt;% group_by(date) %&gt;%
+  summarize(return_long = mean(return), beta_long = mean(beta), mreturn = mean(mreturn))
+bab_short &lt;- ret2 %&gt;% filter(qbeta == nquant) %&gt;% group_by(date) %&gt;%
+  summarize(return_short = mean(return), beta_short = mean(beta))
+bab &lt;- bab_long %&gt;% left_join(bab_short, by = "date") %&gt;%
+  mutate(weight_short = beta_long / (beta_short - beta_long),   <span class="keep"># NEMĚNIT: váhy pro betu 0</span>
+         weight_long  = 1 + weight_short,     # součet vah = 1 (financování shortem)
+         bab_return   = weight_long * return_long - weight_short * return_short,   # výnos BaB
+         bab_beta     = weight_long * beta_long - weight_short * beta_short,   # = 0
+         ew_strat     = 0.5 * bab_return + 0.5 * mreturn)   # 50 % BaB + 50 % trh
+
+bab %&gt;% filter(year(date) &gt; sYear) %&gt;%              # out-sample = to podstatné
+  summarize(across(c(mreturn, bab_return, ew_strat),
+                   list(mju_pa = ~ mean(.x) * 12, sharpe_pa = ~ mean(.x) / sd(.x) * sqrt(12))))   # roční výnos a roční Sharpe (out-sample)</code></pre>
                     <div class="def-box"><strong>BaB:</strong> long akcie s nízkou betou, short akcie s vysokou betou, váhy zvolené tak, aby výsledná beta byla 0 (tržně neutrální). Pokud vydělává, trh neodměňuje betu tak, jak říká CAPM. Strategie <code>ew_strat</code> = 50 % BaB + 50 % trh.</div>
                     <div class="warn-box"><strong>⚠️</strong> Bety jsou odhadnuté z in-sample, ale portfolia se tvoří na celém období a <strong>bez rebalancingu</strong>. In-sample výsledek je proto optimistický, důležitý je graf out-sample (<code>c02</code>).</div>
+                                    <div class="gloss-box">
+                        <h4>Jednoduše: co se tu děje</h4>
+                        <p>Akcie se podle bety rozdělí do skupin (kvantilů). Strategie koupí skupinu s nejnižší betou (long) a prodá nakrátko skupinu s nejvyšší betou (short). Váhy se zvolí tak, aby výsledná beta byla 0, takže strategie je tržně neutrální. Pokud vydělává, trh neodměňuje betu tak, jak říká CAPM.</p>
+                        <h4>Slovník proměnných</h4>
+                        <table class="table table-bordered summary-table">
+                            <thead><tr><th>Proměnná</th><th>Co to je</th></tr></thead>
+                            <tbody>
+                            <tr><td><code>nquant</code></td><td>počet skupin podle bety (žlutý řádek)</td></tr>
+                            <tr><td><code>rbeta</code></td><td>pořadí bety přepočtené na 0 až 1</td></tr>
+                            <tr><td><code>qbeta</code></td><td>číslo skupiny: 1 = nejnižší bety, <code>nquant</code> = nejvyšší</td></tr>
+                            <tr><td><code>ret2</code></td><td><code>ret</code> z R7 s připojenými <code>qbeta</code> a <code>beta</code></td></tr>
+                            <tr><td><code>bab_long</code></td><td>měsíční průměry výnosu a bety skupiny 1 (<code>return_long</code>, <code>beta_long</code>) a výnos trhu <code>mreturn</code></td></tr>
+                            <tr><td><code>bab_short</code></td><td>totéž pro skupinu s nejvyšší betou (<code>return_short</code>, <code>beta_short</code>)</td></tr>
+                            <tr><td><code>weight_short</code></td><td>váha shortu = <code>beta_long / (beta_short - beta_long)</code></td></tr>
+                            <tr><td><code>weight_long</code></td><td>váha longu = <code>1 + weight_short</code> (long je „zalevněný“ shortem)</td></tr>
+                            <tr><td><code>bab_return</code></td><td>výnos BaB = <code>weight_long * return_long - weight_short * return_short</code></td></tr>
+                            <tr><td><code>bab_beta</code></td><td>beta strategie, kontrolně vychází 0</td></tr>
+                            <tr><td><code>ew_strat</code></td><td>50 % BaB + 50 % trh</td></tr>
+                            <tr><td><code>mju_pa, sharpe_pa</code></td><td>roční průměrný výnos (× 12) a roční Sharpe (× √12)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- ================================================================ -->
                 <section class="topic-section" id="r-ffdata">
-                    <h3>R10. Fama-French faktory: stažení a kumulativní výnosy</h3>
-                    <p class="recipe-meta">Skript: <code>L04_S01</code> · balíček <code>frenchdata</code></p>
-                    <pre class="r-box"><code>iFreq &lt;- 2      # <span class="chg">1 = denní (daily rebalancing), 2 = měsíční</span>
-ff_5_factors  &lt;- download_french_data("Fama/French 5 Factors (2x3)")      # + " [Daily]"
-mom_factors   &lt;- download_french_data("Momentum Factor (Mom)")
-strev_factors &lt;- download_french_data("Short-Term Reversal Factor (ST Rev)")
-ltrev_factors &lt;- download_french_data("Long-Term Reversal Factor (LT Rev)")
+                    <h3>R10. Fama-French faktory: načtení a kumulativní výnosy</h3>
+                    <p class="recipe-meta">Skript: <code>L04_S01</code> · data: Part3 B (faktory, měsíčně 1963-07 až 2026-10) a Part3 A (portfolia podle reziduálního rozptylu) · hotová šablona: <code>test/Sablona_Part3_FF.R</code></p>
+                    <pre class="r-box"><code>library(tidyverse); library(readxl)
 
-factors &lt;- ff_5_factors$subsets$data[[1]] %&gt;%        # [[1]] = hlavní tabulka
-  left_join(mom_factors$subsets$data[[1]], by = "date") %&gt;% ...
+# Faktory (Part3 B): Mkt_RF, SMB, HML, RMW, CMA, RF, Mom, měsíčně 1963-07 až 2026-10
+factors2 &lt;- read_xlsx("Final_Test_Part3_DatasetB.xlsx") %&gt;%
+  mutate(date = as.Date(date))          <span class="keep"># NEMĚNIT: data UŽ JSOU v desetinných číslech, nedělit 100</span>
+# (originál: download_french_data(...) + mutate_at(vars(-date), function(x) x/100))
 
-factors2 &lt;- factors %&gt;% mutate_at(vars(-date), function(x) x/100)   # z % na desetinná čísla
-# datum: měsíční 202410 → as.Date(paste0(date,'01'), '%Y%m%d'); denní 20241031 → '%Y%m%d'
+# Vlastní faktor z portfolií podle reziduálního rozptylu (Part3 A)
+resvar &lt;- read_xlsx("Final_Test_Part3_DatasetA.xlsx") %&gt;%
+  mutate(date = as.Date(date)) %&gt;%
+<span class="chg"># MĚNIT sloupce v resvar = `Lo 10` - `Hi 10`: vlastní faktor = nejnižší minus nejvyšší skupina portfolií. Názvy mají mezeru -> VŽDY v zpětných apostrofech `...`.
+#   Sloupce v Part3 A: Lo 20, Qnt 2, Qnt 3, Qnt 4, Hi 20, Lo 10, Dec 2 ... Dec 9, Hi 10
+#   "quintile" (20 %) -> `Lo 20` - `Hi 20`;  "decile" (10 %) -> `Lo 10` - `Hi 10`;  opačný směr (short nejnižší) -> `Hi 10` - `Lo 10`</span>
+  mutate(resvar = `Lo 10` - `Hi 10`) %&gt;%   # long nejnižší minus short nejvyšší decil
+  select(date, resvar)
+factors2 &lt;- factors2 %&gt;% left_join(resvar, by = "date")
 
-# kumulativní výnos: cumprod(1+r);  log kumulace: cumsum(log(1+r))
-# po dekádách: decade = floor(year/10)*10, sum(log(1+r)), exp()-1</code></pre>
+# Kumulativní výnosy: dlouhý formát kvůli ggplot
+lfactors &lt;- factors2 %&gt;% select(-RF) %&gt;%
+  gather(factor, return, -date) %&gt;%                    # dlouhý formát: řádek = faktor x měsíc
+  group_by(factor) %&gt;%
+  mutate(cumret = cumprod(1 + return)) %&gt;% ungroup()
+ggplot(lfactors, aes(date, cumret, color = factor)) + geom_line() +
+  scale_y_continuous(labels = scales::percent, trans = "log10")
+
+# Průměrné výnosy p.a. před a po roce yStart
+<span class="chg"># MĚNIT yStart: rok, kterým se historie rozdělí: "before" = rok &lt; yStart, "after" = rok &gt;= yStart.
+#   "compare before and after 2000" -> 2000;  "po finanční krizi" -> 2009</span>
+yStart &lt;- 2000
+lfactors %&gt;% mutate(period = ifelse(year(date) &lt; yStart, "before", "after")) %&gt;%
+  group_by(factor, period) %&gt;%
+  summarize(mju_pa = mean(return) * 12, t = mean(return) / sd(return) * sqrt(n()), .groups = "drop") %&gt;%
+  pivot_wider(names_from = period, values_from = c(mju_pa, t))
+
+# Výnosy po dekádách: log výnosy sečíst, pak exp() - 1
+lfactors %&gt;% mutate(decade = floor(year(date) / 10) * 10) %&gt;%
+  group_by(factor, decade) %&gt;%
+  summarize(return = exp(sum(log(1 + return))) - 1, .groups = "drop") %&gt;%
+  pivot_wider(names_from = factor, values_from = return)</code></pre>
                     <table class="table table-bordered summary-table">
                         <thead><tr><th>Faktor</th><th>Long − short</th><th>Prémie za…</th></tr></thead>
                         <tbody>
-                            <tr><td><code>Mkt-RF</code></td><td>trh − bezriziková sazba</td><td>tržní riziko</td></tr>
+                            <tr><td><code>Mkt_RF</code></td><td>trh − bezriziková sazba</td><td>tržní riziko</td></tr>
                             <tr><td><code>SMB</code></td><td>malé − velké firmy</td><td>velikost (size)</td></tr>
                             <tr><td><code>HML</code></td><td>vysoké B/M − nízké B/M</td><td>hodnotu (value)</td></tr>
                             <tr><td><code>RMW</code></td><td>robustní − slabá ziskovost</td><td>ziskovost (profitability)</td></tr>
                             <tr><td><code>CMA</code></td><td>konzervativní − agresivní investice</td><td>investice</td></tr>
                             <tr><td><code>Mom</code></td><td>vítězové − poražení za 12 m (bez posledního měsíce)</td><td>momentum</td></tr>
-                            <tr><td><code>ST_Rev</code> / <code>LT_Rev</code></td><td>poražení − vítězové za 1 m / 5 let</td><td>krátko- / dlouhodobý reversal</td></tr>
+                            <tr><td><code>resvar</code> (vlastní, z Part3 A)</td><td>nízký − vysoký reziduální rozptyl (<code>Lo 10</code> − <code>Hi 10</code>)</td><td>anomálii nízké idiosynkratické volatility</td></tr>
                         </tbody>
                     </table>
-                    <div class="warn-box"><strong>⚠️ Data z French library jsou v procentech</strong> (0,52 = 0,52 %). Bez dělení 100 vyjdou kumulativní výnosy nesmyslně. Sloupec <code>Mkt-RF</code> přejmenuj: <code>rename(Mkt_RF = "Mkt-RF")</code>, jinak ho R ve vzorci čte jako „Mkt minus RF“.</div>
-                    <div class="insight-box"><strong>Denní × měsíční rebalancing:</strong> denní ukazuje „teoretický“ faktor, měsíční je realističtější (nižší transakční náklady). Po roce 2000 je řada faktorů (HML, SMB) výrazně slabší než dřív. Odtud otázka, jestli prémie po zveřejnění nezmizely.</div>
+                    <div class="warn-box"><strong>⚠️ Data z testu jsou už v desetinných číslech</strong> (0,0052 = 0,52 %) a sloupec se jmenuje <code>Mkt_RF</code>. Dělení 100 z učitelova skriptu proto <strong>vynech</strong>, jinak vyjdou výnosy 100× menší. (Doma z French library přes <code>download_french_data()</code> jsou data v procentech a sloupec <code>Mkt-RF</code>, tam se dělí a přejmenovává.) <code>ST_Rev</code> a <code>LT_Rev</code> v datech z testu nejsou.</div>
+                    <div class="insight-box"><strong>Zmizely prémie po zveřejnění?</strong> Na datech z testu, průměr p.a. před / po roce 2000: HML 4,2 % → 2,7 %, Mom 10,7 % → 2,2 %, SMB 2,3 % → 2,0 %, resvar 7,2 % → 4,3 %. Po roce 2000 zůstal statisticky významný (t nad 2) jen trh a RMW, CMA těsně pod hranicí (t = 1,93). Učitelův skript ještě porovnává denní a měsíční rebalancing; v testu jsou jen měsíční data.</div>
+                                    <div class="gloss-box">
+                        <h4>Jednoduše: co se tu děje</h4>
+                        <p>Načteš měsíční výnosy faktorů (Fama-French a další) a připojíš k nim vlastní faktor <code>resvar</code> z portfolií seřazených podle reziduálního rozptylu. Z výnosů spočítáš kumulativní růst každého faktoru. Porovnáš průměrný roční výnos před a po zvoleném roce a výnosy po dekádách. Ptáš se, jestli faktorové prémie po zveřejnění zeslábly.</p>
+                        <h4>Slovník proměnných</h4>
+                        <table class="table table-bordered summary-table">
+                            <thead><tr><th>Proměnná</th><th>Co to je</th></tr></thead>
+                            <tbody>
+                            <tr><td><code>factors2</code></td><td>tabulka faktorů po měsících: <code>Mkt_RF, SMB, HML, RMW, CMA, RF, Mom</code> (významy v tabulce níže)</td></tr>
+                            <tr><td><code>RF</code></td><td>bezriziková sazba (měsíční)</td></tr>
+                            <tr><td><code>resvar</code></td><td>vlastní faktor = <code>Lo 10 - Hi 10</code>: nízký mínus vysoký reziduální rozptyl</td></tr>
+                            <tr><td><code>Lo 10, Hi 10</code></td><td>sloupce portfolií z Part3 A (nejnižší a nejvyšší decil; kvůli mezeře v názvu v backtickách)</td></tr>
+                            <tr><td><code>lfactors</code></td><td>faktory v dlouhém formátu: <code>date, factor, return, cumret</code></td></tr>
+                            <tr><td><code>cumret</code></td><td>kumulativní výnos faktoru (<code>cumprod(1 + return)</code>)</td></tr>
+                            <tr><td><code>yStart</code></td><td>rok, který dělí „before“ a „after“ (žlutý řádek)</td></tr>
+                            <tr><td><code>period</code></td><td>štítek „before“ / „after“ podle <code>yStart</code></td></tr>
+                            <tr><td><code>mju_pa, t</code></td><td>roční průměrný výnos a t-statistika průměru</td></tr>
+                            <tr><td><code>decade</code></td><td>desetiletí (<code>floor(year/10)*10</code>)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- ================================================================ -->
                 <section class="topic-section" id="r-ffmodel">
                     <h3>R11. Faktorový model akcií a optimalizace</h3>
-                    <p class="recipe-meta">Teorie: <a href="case-studies.html#topic-4">téma 4</a> · skript: <code>L04_S02</code> ř. 116–402 · data: měsíční výnosy akcií DJIA + faktory spojené přes <code>year, month</code></p>
-                    <pre class="r-box"><code>sYear &lt;- 2018                                   # <span class="chg">konec in-sample</span>
-prices4 &lt;- prices3 %&gt;% left_join(select(factors2, -date), by = c("year","month")) %&gt;%
-  fill(.direction = "down")                     # poslední měsíc může ve FF chybět
+                    <p class="recipe-meta">Teorie: <a href="case-studies.html#topic-4">téma 4</a> · skript: <code>L04_S02</code> ř. 116–402 · data: Part1 (akcie DJIA, měsíčně) + Part3 B (faktory), spojené přes <code>year, month</code> · dál R3 / R4 / R6 beze změny</p>
+                    <pre class="r-box"><code>library(MASS); library(pracma)
+library(tidyverse); library(readxl); library(broom)
 
-# které faktory: vyhoď to, co nechceš  ← <span class="chg">tady se mění model</span>
-cFactors &lt;- setdiff(variable.names(factors2),
-                    c("RF","date","month","year","ST_Rev","LT_Rev"))
-form &lt;- paste0("exc_return ~ ", paste(cFactors, collapse = " + "))   # = smyčka ve skriptu
+factors2 &lt;- read_xlsx("Final_Test_Part3_DatasetB.xlsx") %&gt;%
+  mutate(date = as.Date(date), year = year(date), month = month(date))   # už Mkt_RF, desetinná čísla
 
-fit &lt;- prices4 %&gt;% group_by(symbol) %&gt;% filter(year(date) &lt;= sYear) %&gt;%
-  mutate(exc_return = return - RF) %&gt;%
-  select(all_of(c("symbol","date","exc_return",cFactors))) %&gt;%
-  nest(data = -symbol) %&gt;%
+prices3 &lt;- read_xlsx("Final_Test_Part1_Dataset.xlsx") %&gt;%                # akcie DJIA 2019-2026
+  mutate(date = as.Date(date)) %&gt;%
+  group_by(symbol) %&gt;%
+  mutate(return = log(adjusted) - lag(log(adjusted)), return = ifelse(is.na(return), 0, return)) %&gt;%
+  mutate(year = year(date), month = month(date)) %&gt;%
+  group_by(symbol, year, month) %&gt;%
+  summarize(date = max(date), return = exp(sum(return)) - 1, .groups = "drop")
+
+<span class="chg"># MĚNIT sYear: poslední ROK in-sample (odhad faktorových beta), celé číslo. "in-sample do 2022" -> 2022</span>
+sYear &lt;- 2023
+prices4 &lt;- prices3 %&gt;%
+  left_join(select(factors2, -date), by = c("year", "month")) %&gt;%   <span class="keep"># NEMĚNIT: spojení přes rok a měsíc</span>
+  fill(everything(), .direction = "down")        # listopad 2026 ve FF chybí -&gt; doplní z října
+
+<span class="chg"># MĚNIT cFactors: které faktory jdou do modelu (přesné názvy sloupců z xlsx). Víc neměň, vzorec form a lm se přizpůsobí.
+#   CAPM -> c("Mkt_RF");  Fama-French 3 -> c("Mkt_RF","SMB","HML");  FF5 -> c("Mkt_RF","SMB","HML","RMW","CMA")
+#   Carhart (4 faktory) -> c("Mkt_RF","SMB","HML","Mom");  všech 6 = jak je</span>
+cFactors &lt;- c("Mkt_RF", "SMB", "HML", "RMW", "CMA", "Mom")
+form &lt;- paste0("exc_return ~ ", paste(cFactors, collapse = " + "))   # vzorec lm: exc_return ~ Mkt_RF + SMB + ...
+
+fit &lt;- prices4 %&gt;% filter(year(date) &lt;= sYear) %&gt;%
+  mutate(exc_return = return - RF) %&gt;%     # nadvýnos akcie
+  nest(data = -symbol) %&gt;%                 # zvlášť tabulka pro každou akcii
   mutate(fit = map(data, ~ lm(as.formula(form), data = .x)), tidied = map(fit, tidy)) %&gt;%
   select(symbol, tidied) %&gt;% unnest(tidied)
+coefs &lt;- fit %&gt;% select(symbol, term, estimate) %&gt;% spread(term, estimate) %&gt;%
+  select(all_of(c("symbol", "(Intercept)", cFactors)))
+phi &lt;- as.matrix(coefs[, -1]); rownames(phi) &lt;- coefs$symbol   # řádky = akcie, sl. = alfa, bety
 
-phi &lt;- as.matrix(coefs[,-1])           # řádky = akcie, sloupce = (Intercept), faktory
-FM  &lt;- colMeans(FXA)                   # průměrné výnosy faktorů (prémie)
+FXA &lt;- as.matrix(select(filter(factors2, year &lt;= sYear), all_of(cFactors)))  <span class="pozor"># POZOR: skript bere celou historii</span>
+FM  &lt;- colMeans(FXA)                             # průměrné výnosy faktorů (prémie)
+SF  &lt;- cov(FXA)                                  # kovarianční matice faktorů
+rf  &lt;- 0.01/12                                   <span class="chg"># MĚNIT rf: roční sazba / 12. "1 % p.a." -> 0.01/12;  "3 %" -> 0.03/12 (nech "/12")</span>
 
-M_Model &lt;- rf + as.vector(phi[,-1] %*% FM)          # čistý faktorový model (bez alf)
-M_Model &lt;- phi[,1] + as.vector(phi[,-1] %*% FM)     # s alfami ← skript nechává TENTO
+M_Model &lt;- rf + as.vector(phi[, -1] %*% FM)              # čistý faktorový model (bez alf)
+# M_Model &lt;- phi[, 1] + as.vector(phi[, -1] %*% FM)      # s alfami = varianta, kterou nechává skript
 
-S_Model &lt;- phi[,-1] %*% SF %*% t(phi[,-1]) + diag(diag(SR))   # Σ = BΣ_F B' + D_ε
-mju &lt;- M_Model; covmat &lt;- S_Model                   # → portfolia A–D, R3/R4</code></pre>
+wprices &lt;- prices4 %&gt;% select(date, symbol, return) %&gt;% spread(symbol, return)
+X     &lt;- as.matrix(select(filter(wprices, year(date) &lt;= sYear), all_of(rownames(phi))))
+FX    &lt;- as.matrix(select(filter(prices4, year(date) &lt;= sYear, symbol == rownames(phi)[1]), all_of(cFactors)))
+X_Res &lt;- X - cbind(1, FX) %*% t(phi)             # rezidua (nadvýnos vs. výnos: posun o RF, rozptyl stejný)
+S_Model &lt;- phi[, -1] %*% SF %*% t(phi[, -1]) + diag(diag(cov(X_Res)))   # Sigma = B Sigma_F B' + D
+
+mju &lt;- M_Model; covmat &lt;- S_Model                # -&gt; dál R3 / R4 / R6 beze změny
+round(cbind(alpha_pa = phi[, 1] * 12, mju_model_pa = mju * 12, mju_hist_pa = colMeans(X) * 12), 3)</code></pre>
                     <div class="formula-block">$$r_{i,t} - r_f = \alpha_i + \sum_k \beta_{i,k} F_{k,t} + \varepsilon_{i,t}, \qquad \mu = \alpha + B\bar F, \qquad \Sigma = B\,\Sigma_F\,B' + D_\varepsilon$$</div>
-                    <div class="warn-box"><strong>⚠️ Tři řádky <code>M_Model</code> za sebou</strong> (ř. 214–216): platí ten poslední, tedy s alfami. Pokud zadání chce model podle Fama-French (výnos jen za faktorové riziko), použij řádek <code>rf + phi[,-1] %*% FM</code> a smaž ten za ním. Ponechání alf je v rozporu s EMH: sázíš na to, že akcie, které překonávaly trh, ho budou překonávat dál.</div>
-                    <div class="warn-box"><strong>⚠️ <code>FM</code> a <code>SF</code> se počítají z <code>factors2</code> za celou historii</strong> (ř. 197, komentář „until sYear“ neodpovídá kódu). Pro čistý out-sample test filtruj <code>factors2 %&gt;% filter(year &lt;= sYear)</code>. Pokud to změníš, napiš to do odpovědi.</div>
+                    <div class="warn-box"><strong>⚠️ Ve skriptu jsou tři řádky <code>M_Model</code> za sebou</strong> (ř. 214–216): platí ten poslední, tedy s alfami. Úryvek má aktivní čistý model podle Fama-French (výnos jen za faktorové riziko) a variantu s alfami zakomentovanou. Ponechání alf je v rozporu s EMH: sázíš na to, že akcie, které překonávaly trh, ho budou překonávat dál.</div>
+                    <div class="warn-box"><strong>⚠️ Ve skriptu se <code>FM</code> a <code>SF</code> počítají z <code>factors2</code> za celou historii</strong> (ř. 197, komentář „until sYear“ kódu neodpovídá). Úryvek filtruje <code>year &lt;= sYear</code>, takže je to čistý out-sample test. Napiš do odpovědi, kterou variantu jsi použil. S faktory 2019–2023 vyjde čistý model u akcií nízké $\mu$ (AMZN dokonce −2 % p.a.).</div>
+                                    <div class="gloss-box">
+                        <h4>Jednoduše: co se tu děje</h4>
+                        <p>Pro každou akcii uděláš regresi jejích nadvýnosů na faktory. Získáš alfu a faktorové bety (<code>phi</code>). Očekávané výnosy akcií se pak poskládají z betů a průměrných prémií faktorů (<code>M_Model</code>) a kovarianční matice z betů, kovariance faktorů a reziduí (<code>S_Model</code>). Výsledné <code>mju</code> a <code>covmat</code> dosadíš do R3, R4 nebo R6.</p>
+                        <h4>Slovník proměnných</h4>
+                        <table class="table table-bordered summary-table">
+                            <thead><tr><th>Proměnná</th><th>Co to je</th></tr></thead>
+                            <tbody>
+                            <tr><td><code>factors2</code></td><td>faktory po měsících s přidanými <code>year</code>, <code>month</code></td></tr>
+                            <tr><td><code>prices3</code></td><td>měsíční prosté výnosy akcií DJIA</td></tr>
+                            <tr><td><code>prices4</code></td><td><code>prices3</code> spojené s faktory přes <code>year, month</code>; chybějící poslední měsíc se doplní z předchozího</td></tr>
+                            <tr><td><code>sYear</code></td><td>poslední rok in-sample (žlutý řádek)</td></tr>
+                            <tr><td><code>cFactors</code></td><td>vektor názvů faktorů v modelu (CAPM / FF3 / FF5+Mom změníš tady)</td></tr>
+                            <tr><td><code>form</code></td><td>vzorec regrese jako text: <code>exc_return ~ Mkt_RF + SMB + …</code></td></tr>
+                            <tr><td><code>exc_return</code></td><td>nadvýnos akcie = <code>return - RF</code></td></tr>
+                            <tr><td><code>fit, coefs</code></td><td>výsledky regresí; <code>coefs</code> = tabulka odhadnutých koeficientů na akcii</td></tr>
+                            <tr><td><code>phi</code></td><td>matice: řádek = akcie, 1. sloupec = alfa, ostatní = bety na faktory</td></tr>
+                            <tr><td><code>FXA</code></td><td>matice výnosů faktorů in-sample</td></tr>
+                            <tr><td><code>FM</code></td><td>průměrné výnosy faktorů (faktorové prémie)</td></tr>
+                            <tr><td><code>SF</code></td><td>kovarianční matice faktorů</td></tr>
+                            <tr><td><code>rf</code></td><td>měsíční bezriziková sazba</td></tr>
+                            <tr><td><code>M_Model</code></td><td>očekávané výnosy akcií z modelu: <code>rf + bety × FM</code> (bez alf)</td></tr>
+                            <tr><td><code>wprices</code></td><td>výnosy akcií v širokém formátu</td></tr>
+                            <tr><td><code>X</code></td><td>matice výnosů akcií in-sample</td></tr>
+                            <tr><td><code>FX</code></td><td>faktory v téže délce jako <code>X</code> (pro rezidua)</td></tr>
+                            <tr><td><code>X_Res</code></td><td>rezidua = skutečný výnos − model</td></tr>
+                            <tr><td><code>S_Model</code></td><td>Σ = bety · <code>SF</code> · bety′ + diagonála reziduálních rozptylů</td></tr>
+                            <tr><td><code>mju, covmat</code></td><td>pod těmito jmény jdou <code>M_Model</code> a <code>S_Model</code> do R3 / R4 / R6</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- ================================================================ -->
                 <section class="topic-section" id="r-fmb">
                     <h3>R12. Fama-MacBeth: jsou citlivosti na faktory oceněné?</h3>
-                    <p class="recipe-meta">Skript: <code>L04_S02</code> ř. 416–431 (vypnuté, „OLD VERSION“) · slidy <code>04</code> s. 48–49</p>
-                    <pre class="r-box"><code># průřezová regrese: průměrné výnosy akcií ~ jejich faktorové bety
-MH     &lt;- colMeans(X)                          # in-sample průměry (měsíční)
-check1 &lt;- lm(MH ~ phi[,-1]); summary(check1)
+                    <p class="recipe-meta">Skript: <code>L04_S02</code> ř. 416–431 (vypnuté, „OLD VERSION“) · slidy <code>04</code> s. 48–49 · navazuje na R11 · na datech z testu je in-sample významný jen Mkt_RF (0,019 měsíčně, p = 0,023, $R^2$ = 0,49), out-sample nic ($R^2$ = 0,10)</p>
+                    <pre class="r-box"><code># Navazuje na R11 (phi, X, wprices, sYear, rf)
+MH &lt;- colMeans(X)                                          # in-sample průměry akcií (měsíčně)
+summary(lm(MH ~ phi[, -1]))                                # koeficient = prémie za betu 1
 
-wpricesOut &lt;- wprices %&gt;% filter(year(date) &gt; sYear)          # ← skript i slide mají &lt;= (chyba)
-XOut  &lt;- as.matrix(select(wpricesOut, all_of(symbols)))       # místo [,11:ncol]
+XOut  &lt;- as.matrix(select(filter(wprices, year(date) &gt; sYear), all_of(rownames(phi))))  # &gt; , ne &lt;=
 MHOut &lt;- colMeans(XOut)
-check2 &lt;- lm(MHOut ~ phi[,-1]); summary(check2)               # slide má omylem MH</code></pre>
+summary(lm(MHOut ~ phi[, -1]))                             # out-sample: MHOut, ne MH</code></pre>
                     <div class="thm-box"><strong>Čtení výsledku:</strong> koeficient u faktoru = odhadnutá prémie za jednotku citlivosti. Na slidech: Mom 0,269 p.a. a signifikantní in-sample (akcie s $\beta_{Mom} = 1$ by měla prémii 26,9 % ročně), out-sample se znaménko otočilo a nejvýznamnější byl CMA se záporným znaménkem. Závěr: faktorové citlivosti nebyly u akcií DJIA stabilně spojené s nadprůměrnými výnosy.</div>
                     <div class="warn-box"><strong>⚠️ Skript ani slide nejsou správně:</strong> skript násobí <code>*252</code>, ale data jsou měsíční (správně je <code>*12</code>, nebo vůbec), out-sample filtr má <code>&lt;=</code> místo <code>&gt;</code> a slide v <code>check2</code> regresuje <code>MH</code> místo <code>MHOut</code>. Použij opravenou verzi výše.</div>
+                                    <div class="gloss-box">
+                        <h4>Jednoduše: co se tu děje</h4>
+                        <p>Zeptáš se, jestli akcie s vyšší citlivostí na faktor (betou) opravdu dosahují vyšších výnosů. V jedné regresi vysvětluješ skutečné průměrné výnosy akcií jejich faktorovými betami. Koeficient u faktoru je odhadnutá prémie za jednotku citlivosti. Uděláš to in-sample a pak out-sample, kde se ukáže, jestli vztah vydržel.</p>
+                        <h4>Slovník proměnných</h4>
+                        <table class="table table-bordered summary-table">
+                            <thead><tr><th>Proměnná</th><th>Co to je</th></tr></thead>
+                            <tbody>
+                            <tr><td><code>MH</code></td><td>skutečné průměrné měsíční výnosy akcií in-sample (H = historický)</td></tr>
+                            <tr><td><code>phi[, -1]</code></td><td>bety akcií na faktory (matice <code>phi</code> z R11 bez sloupce alfa)</td></tr>
+                            <tr><td><code>XOut</code></td><td>matice výnosů akcií po <code>sYear</code> (out-sample)</td></tr>
+                            <tr><td><code>MHOut</code></td><td>skutečné průměrné měsíční výnosy out-sample</td></tr>
+                            <tr><td><code>lm(MH ~ phi[, -1])</code></td><td>regrese: koeficienty = prémie za betu 1; p-value říká, jestli jsou významné</td></tr>
+                            <tr><td><code>R²</code></td><td>kolik rozptylu průměrných výnosů bety vysvětlují</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- ================================================================ -->
                 <section class="topic-section" id="r-var">
                     <h3>R13. Value at Risk a cVaR (expected shortfall)</h3>
-                    <p class="recipe-meta">Skript: <code>L04_S02</code> ř. 433–480 (měsíční data) · slidy <code>05</code> s. 3–10 (denní data, equal-weight DJIA) · teorie: <a href="case-studies.html#topic-5">téma 5</a></p>
-                    <pre class="r-box"><code>w  &lt;- w_tc                                     # <span class="chg">váhy portfolia</span> (slidy: rep(1/n, n))
-mw &lt;- as.vector(t(w) %*% mju)
-sw &lt;- as.vector((t(w) %*% covmat %*% w)^(1/2)) # volatilita portfolia
+                    <p class="recipe-meta">Skript: <code>L05_S01</code> (denní log výnosy, equal-weight DJIA, horizonty 1D–1Y), <code>L04_S02</code> ř. 433–480 (měsíční data) · teorie: <a href="case-studies.html#topic-5">téma 5</a> · šablony: <code>Sablona_Part1</code> část 5, <code>Sablona_Part4</code> část 2</p>
+                    <pre class="r-box"><code># L05_S01: široký formát denních log výnosů → kovarianční matice
+wprices &lt;- prices2 %&gt;% select(date, symbol, return) %&gt;% spread(symbol, return)
+X &lt;- as.matrix(wprices[, 2:ncol(wprices)])   # matice výnosů (řádek = den, bez data)
+S &lt;- cov(X)                                  # kovarianční matice denních výnosů
 
-p    &lt;- c(0.90, 0.95, 0.99, 0.999)             # <span class="chg">hladiny spolehlivosti</span>
-q    &lt;- qnorm(p)
-VaR  &lt;- sw * q                                 # relativní VaR (vůči průměru)
-cVaR &lt;- sw * dnorm(q) / (1 - p)                # expected shortfall
+<span class="chg"># MĚNIT w: váhy portfolia (součet 1, pořadí = pořadí sloupců X). Equal-weight pro libovolný počet aktiv: nech rep(1/nrow(S), nrow(S)).
+#   jiné váhy podle zadání: w &lt;- c(0.5, 0.3, 0.2) (3 aktiva) nebo w_ta z R3.  Jedno aktivum: sigma &lt;- sd(R), w nepotřeba</span>
+w     &lt;- rep(1/nrow(S), nrow(S))
+sigma &lt;- as.vector((t(w) %*% S %*% w)^(1/2))      # denní volatilita portfolia
+<span class="chg"># MĚNIT p: hladiny spolehlivosti jako desetinná čísla. "99% VaR" -> c(0.99);  "95 % and 99 %" -> c(0.95, 0.99)
+#   VaR = ztráta, kterou s pravděpodobností p nepřekročíš. Pořadí v p určuje sloupce výsledků (VaR[3] níže = 3. hladina!)</span>
+p     &lt;- c(0.90, 0.95, 0.99, 0.999)
+q     &lt;- qnorm(p)
+VaR   &lt;- sigma * q                                # relativní VaR (kladné číslo = ztráta)
+cVaR  &lt;- sigma * dnorm(q) / (1 - p)               # expected shortfall
 
-# jiný horizont: násob √(počet období)
-VaR1Y &lt;- VaR * sqrt(12)       # z měsíčních dat na rok
-# z denních: týden √5, měsíc √22, rok √252
-VaR_abs &lt;- VaR - mw           # absolutní VaR (kladné číslo = ztráta)</code></pre>
+VaR1W &lt;- VaR * sqrt(5); VaR1M &lt;- VaR * sqrt(22); VaR1Y &lt;- VaR * sqrt(252)   # horizonty
+<span class="chg"># MĚNIT horizont: odmocninové pravidlo VaR(T dní) = VaR(1 den) * sqrt(T). Týden 5, měsíc 22, rok 252 obchodních dnů.
+#   "10denní VaR" -> VaR * sqrt(10);  "půlroční" -> VaR * sqrt(126)</span>
+VaR_Table &lt;- as.data.frame(round(rbind(VaR, VaR1W, VaR1M, VaR1Y), 4))
+
+# Jedno aktivum (SPY, Part 4): sigma &lt;- sd(R), zbytek stejně
+
+# Historický VaR (bez předpokladu normality), doplněk, ve skriptech není
+rp &lt;- as.vector(X %*% w)                          # denní výnos portfolia
+VaR_hist  &lt;- -quantile(rp, 1 - p)
+cVaR_hist &lt;- sapply(p, function(a) -mean(rp[rp &lt;= quantile(rp, 1 - a)]))
+mean(rp &lt; -VaR[3])                                # podíl dní nad 99% VaR, čekáme 0,01</code></pre>
                     <div class="formula-block">$$VaR^{Rel}_\alpha = \sigma_w\, q^N_\alpha, \qquad CVaR_\alpha = \sigma_w \frac{\varphi(q^N_\alpha)}{1-\alpha}, \qquad VaR^{Abs}_\alpha = VaR^{Rel}_\alpha - \mu_w, \qquad VaR_h = VaR_1\sqrt h$$</div>
-                    <div class="ex-box"><strong>Příklad (slidy 05 s. 8):</strong> 1denní 99% VaR = 2,81 %, cVaR = 3,22 %. Čti: „Během jednoho dne si můžeme být na 99 % jistí, že portfolio neztratí víc než 2,81 %. Pokud ztráta tuto hranici překročí, bude v průměru 3,22 %.“ Na rok: $2{,}81\,\% \cdot \sqrt{252} \approx 44{,}6\,\%$ (slidy 44,67 %).</div>
-                    <div class="warn-box"><strong>⚠️ Odmocnina z času</strong> platí jen pro nezávislé normální výnosy. Skutečné výnosy mají tlusté chvosty a negativní šikmost, takže Gaussův VaR riziko <strong>podhodnocuje</strong>, hlavně na 99 % a 99,9 %. Tohle je typická „diskusní“ otázka.</div>
-                    <p><strong>Historický (neparametrický) VaR</strong>, pokud by zadání chtělo bez předpokladu normality: <code>r &lt;- ret %*% w; VaR_h &lt;- -quantile(r, 1 - p); cVaR_h &lt;- sapply(p, function(a) -mean(r[r &lt;= quantile(r, 1 - a)]))</code>. Tento postup je doplněk, ve skriptech není.</p>
+                    <div class="ex-box"><strong>Příklad (SPY 1995–2026, <code>Sablona_Part4</code>, ověřeno 17. 12. 2026):</strong> denní $\sigma$ = 1,19 % (18,96 % p.a.). Normální 1denní 99% VaR = 2,78 %, cVaR = 3,18 %, na rok $2{,}78\,\% \cdot \sqrt{252} = 44{,}1\,\%$. Historický 99% VaR je 3,31 % a cVaR 4,88 %, protože skutečné ztráty mají tlustší chvost. Normální 99% VaR SPY překročil v 1,78 % dní místo 1 % a 99,9% VaR v 0,76 % dní místo 0,1 %. Šikmost −0,25, špičatost 14,0 (normální rozdělení má 3).</div>
+                    <div class="ex-box"><strong>Příklad (EW portfolio 30 akcií DJIA 2019–2026, <code>Sablona_Part1</code>):</strong> 1denní 99% VaR normální 2,74 %, historický 3,17 %; 99,9% VaR normální 3,64 %, historický 7,56 % (březen 2020). Špičatost 23,5.</div>
+                    <div class="warn-box"><strong>⚠️ Odmocnina z času</strong> platí jen pro nezávislé normální výnosy. Skutečné výnosy mají tlusté chvosty a negativní šikmost, takže Gaussův VaR riziko <strong>podhodnocuje</strong>, hlavně na 99 % a 99,9 %. Tohle je typická „diskusní“ otázka. Navíc se volatilita shlukuje (R14), takže konstantní VaR v klidu přeceňuje a v krizi podceňuje.</div>
+                    <div class="warn-box"><strong>⚠️ Znaménko:</strong> <code>L05_S01</code> vrací VaR jako kladné číslo (ztráta), <code>L05_S03</code> jako záporný výnos (<code>-PortfolioVol*qnorm(0.99)</code> nebo <code>qnorm(1-0.99)</code>). V odpovědi napiš „ztráta 2,8 %“, ne „VaR −2,8 %“ bez vysvětlení.</div>
+                                    <div class="gloss-box">
+                        <h4>Jednoduše: co se tu děje</h4>
+                        <p>Spočítáš směrodatnou odchylku výnosu portfolia (σ) a z ní, při předpokladu normálního rozdělení, ztrátu, kterou s danou pravděpodobností nepřekročíš (VaR). cVaR je průměrná ztráta v nejhorších případech za VaR. Delší horizont dostaneš násobením √počtem dní. Historický VaR vezme skutečný kvantil výnosů, takže nepředpokládá normalitu.</p>
+                        <h4>Slovník proměnných</h4>
+                        <table class="table table-bordered summary-table">
+                            <thead><tr><th>Proměnná</th><th>Co to je</th></tr></thead>
+                            <tbody>
+                            <tr><td><code>wprices</code></td><td>denní log výnosy v širokém formátu (sloupec na akcii)</td></tr>
+                            <tr><td><code>X</code></td><td>matice denních výnosů</td></tr>
+                            <tr><td><code>S</code></td><td>kovarianční matice výnosů</td></tr>
+                            <tr><td><code>w</code></td><td>váhy portfolia (žlutý řádek)</td></tr>
+                            <tr><td><code>sigma</code></td><td>denní volatilita portfolia = <code>sqrt(w' S w)</code></td></tr>
+                            <tr><td><code>p</code></td><td>hladiny spolehlivosti: 0,90, 0,95, 0,99, 0,999</td></tr>
+                            <tr><td><code>q</code></td><td>kvantily normálního rozdělení pro <code>p</code> (<code>qnorm(p)</code>)</td></tr>
+                            <tr><td><code>VaR</code></td><td>1denní VaR jako kladné číslo = ztráta (<code>sigma * q</code>)</td></tr>
+                            <tr><td><code>cVaR</code></td><td>expected shortfall = <code>sigma * dnorm(q) / (1 - p)</code></td></tr>
+                            <tr><td><code>VaR1W, VaR1M, VaR1Y</code></td><td>VaR na týden, měsíc, rok (× √5, √22, √252)</td></tr>
+                            <tr><td><code>VaR_Table</code></td><td>tabulka VaR pro všechny hladiny a horizonty</td></tr>
+                            <tr><td><code>rp</code></td><td>skutečné denní výnosy portfolia (<code>X %*% w</code>)</td></tr>
+                            <tr><td><code>VaR_hist, cVaR_hist</code></td><td>historický VaR a cVaR z kvantilů <code>rp</code></td></tr>
+                            <tr><td><code>mean(rp &lt; -VaR[3])</code></td><td>podíl dní, kdy ztráta překročila 99% VaR; čekáš 0,01</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
 
                 <!-- ================================================================ -->
                 <section class="topic-section" id="r-garch">
-                    <h3>R14. DCC-GARCH a časově proměnný VaR</h3>
-                    <p class="recipe-meta">Jen ve slidech <code>1BP453_05</code> s. 20–31 · balíčky <code>rugarch</code>, <code>rmgarch</code> · příklad: AAPL, MSFT, AMZN od 2000, denní log výnosy</p>
+                    <h3>R14. GARCH(1,1) a dynamický VaR</h3>
+                    <p class="recipe-meta">Skript: <code>L05_S02</code> (vlastní odhad přes <code>optim</code>, SPY od 2000) · <code>rugarch</code> z <code>L05_S03</code> ř. 74 · šablona: <code>Sablona_Part4</code> části 3–6</p>
+                    <pre class="r-box"><code># L05_S02 (nemá library() ani setwd: načti tidyverse a data sám)
+mygarch = function(R, b) {
+  alpha &lt;- b[1]; beta &lt;- b[2]; gamma &lt;- b[3]; V0 &lt;- b[4]
+  n &lt;- length(R); V &lt;- numeric(n); V[1] &lt;- V0
+  for (j in 2:n) V[j] &lt;- alpha + beta*(R[j-1]^2) + gamma*V[j-1]     # ← <span class="pozor">značení skriptu: alpha = omega (konstanta), beta = alpha1 (reakce na R²), gamma = beta1 (paměť V)</span>
+  V
+}
+mygarchLL = function(R, b) sum(log(dnorm(R, 0, sqrt(mygarch(R, b)))))  # μ ≈ 0
+mylogit &lt;- function(x) 1/(1+exp(-x)); myinvlogit &lt;- function(x) log(x/(1-x))
+objective &lt;- function(x) { LL &lt;- mygarchLL(R, mylogit(x))
+  if (is.na(LL) | is.infinite(LL)) LL &lt;- -999999; -LL }               # optim minimalizuje
+
+<span class="chg"># MĚNIT R: vektor denních LOG výnosů jednoho aktiva, na který se GARCH odhaduje.
+#   Jiné aktivum nebo období: změň nejdřív prices (filter(symbol == "XXX"), filter(date &gt;= "2010-01-01")), R se změní samo.</span>
+R  &lt;- prices$return
+b0 &lt;- c(0.04*(1-0.45-0.5), 0.45, 0.5, 0.01^2)       # start: alpha, beta, gamma, V0
+optRes &lt;- optim(myinvlogit(b0), objective, method = "Nelder-Mead")
+bn &lt;- mylogit(optRes$par)                           # zpět na parametry v (0,1)
+V  &lt;- mygarch(R, bn)                                # podmíněné rozptyly
+
+# Totéž přes rugarch (standardní chyby, prognóza)
+library(rugarch); library(xts)
+Rx   &lt;- xts(R, order.by = prices$date)             # rugarch chce xts nebo numeric
+spec &lt;- ugarchspec(variance.model = list(model = "sGARCH", garchOrder = c(1,1)),
+                   mean.model = list(armaOrder = c(0,0), include.mean = FALSE),
+                   distribution.model = "norm")      # "std" = Studentovo t
+fit  &lt;- ugarchfit(spec, data = Rx, solver = "hybrid")   # hybrid = záložní řešitel při nekonvergenci
+fit@fit$matcoef                                     # omega, alpha1, beta1 + t-hodnoty
+vol  &lt;- as.numeric(sigma(fit))                      # vol na den t z informací do t-1
+VaR99 &lt;- -vol * qnorm(0.99)                         # dynamický 1denní VaR; MĚNIT 0.99 = hladina (95 % -> 0.95)
+mean(R &lt; VaR99)                                     # backtest: čekáme 0,01
+
+fc &lt;- ugarchforecast(fitIn, n.ahead = 252)          # fitIn = odhad jen do tOut; MĚNIT n.ahead = horizont ve dnech (252 rok, 22 měsíc)
+VaR99_cum &lt;- -sqrt(cumsum(as.numeric(sigma(fc))^2)) * qnorm(0.99)   # 1..252 dní</code></pre>
+                    <div class="formula-block">$$\underbrace{V_t = \alpha + \beta\, R^2_{t-1} + \gamma\, V_{t-1}}_{\text{skript L05 (mygarch)}} \;\equiv\; \underbrace{\sigma^2_t = \omega + \alpha_1 r^2_{t-1} + \beta_1 \sigma^2_{t-1}}_{\text{rugarch, slidy}}$$ $$\sigma^2_{LT} = \frac{\omega}{1-\alpha_1-\beta_1}, \qquad E(\sigma^2_{t+k}) = \sigma^2_{LT} + (\alpha_1+\beta_1)^k(\sigma^2_t - \sigma^2_{LT})$$</div>
+                    <div class="warn-box"><strong>⚠️ Značení ve skriptu L05_S02 je posunuté:</strong> <code>alpha</code> je konstanta ($\omega$), <code>beta</code> je reakce na včerejší šok (ARCH, v rugarch <code>alpha1</code>) a <code>gamma</code> je paměť (GARCH, v rugarch <code>beta1</code>). Perzistence je tedy <code>beta + gamma</code>, ne <code>alpha + beta</code>. Logit drží každý parametr v intervalu (0, 1), podmínku $\beta+\gamma &lt; 1$ ale nevynucuje.</div>
+                    <div class="ex-box"><strong>Příklad (SPY 1995–2026, <code>Sablona_Part4</code>):</strong> vlastní odhad: $\omega$ = 2,4·10⁻⁶, ARCH 0,116, GARCH 0,867, perzistence 0,983, dlouhodobá volatilita $\sqrt{\omega/(1-0{,}983)\cdot 252}$ = 18,9 % p.a. Poločas šoku $\ln 0{,}5 / \ln 0{,}983 \approx 40$ dní.</div>
+                    <div class="thm-box"><strong>Interpretace parametrů:</strong> ARCH ($\alpha_1$) = jak silně volatilita reaguje na včerejší šok, GARCH ($\beta_1$) = jak dlouho si volatilita „pamatuje“ minulost. Když je $\alpha_1 + \beta_1$ blízko 1, je perzistence vysoká a volatilita se shlukuje (volatility clustering). Prognóza se s horizontem vrací k dlouhodobé volatilitě $\sigma_{LT}$: po klidném období roste, po krizi klesá.</div>
+                    <div class="insight-box"><strong>Proč dynamický VaR:</strong> konstantní VaR je pořád stejný, takže jeho překročení se shlukují do krizí. GARCH VaR s volatilitou roste, a proto jsou překročení rozprostřená rovnoměrněji. Ověření: <code>binom.test(sum(exc), n, 0.01)</code>. Pokud p-value &lt; 0,05, počet překročení neodpovídá hladině VaR.</div>
+                    <div class="ex-box"><strong>Backtest (SPY 1995–2026, <code>Sablona_Part4</code>, ověřeno 17. 12. 2026):</strong> rugarch: $\omega$ = 2·10⁻⁶, $\alpha_1$ = 0,118 (t = 14,9), $\beta_1$ = 0,866 (t = 102), perzistence 0,983. 99% VaR: konstantní překročen v 1,78 % dní, GARCH s normálním rozdělením v 1,92 % (binomický test p = 2·10⁻¹³). Celkově tedy normální GARCH podíl nezlepší, protože standardizované výnosy mají pořád tlusté chvosty. Zlepší ale rozložení v čase: v roce 2008 bylo 23 překročení konstantního VaR a jen 7 GARCH VaR, v roce 2020 17 a 9. Na lepší podíl je potřeba Studentovo t (<code>distribution.model = "std"</code>).</div>
+                                    <div class="gloss-box">
+                        <h4>Jednoduše: co se tu děje</h4>
+                        <p>GARCH popisuje volatilitu, která se v čase mění: dnešní rozptyl závisí na včerejším šoku a na včerejším rozptylu. Parametry se odhadnou maximální věrohodností, buď vlastní funkcí a <code>optim</code>, nebo hotově v <code>rugarch</code>. Z odhadnuté volatility pak spočítáš VaR, který v krizi roste. Backtest ověří, jak často je VaR překročen.</p>
+                        <h4>Slovník proměnných</h4>
+                        <table class="table table-bordered summary-table">
+                            <thead><tr><th>Proměnná</th><th>Co to je</th></tr></thead>
+                            <tbody>
+                            <tr><td><code>R</code></td><td>vektor denních log výnosů (žlutý řádek)</td></tr>
+                            <tr><td><code>mygarch(R, b)</code></td><td>funkce: z výnosů a parametrů <code>b</code> spočítá posloupnost podmíněných rozptylů</td></tr>
+                            <tr><td><code>b</code></td><td>vektor parametrů: <code>alpha</code>, <code>beta</code>, <code>gamma</code>, <code>V0</code></td></tr>
+                            <tr><td><code>alpha</code></td><td>ve skriptu konstanta (v rugarch ω)</td></tr>
+                            <tr><td><code>beta</code></td><td>ve skriptu reakce na včerejší šok <code>R²</code> (v rugarch α<sub>1</sub>, ARCH)</td></tr>
+                            <tr><td><code>gamma</code></td><td>ve skriptu paměť, váha včerejšího rozptylu (v rugarch β<sub>1</sub>, GARCH)</td></tr>
+                            <tr><td><code>V0, V</code></td><td>počáteční rozptyl; <code>V</code> = vektor odhadnutých rozptylů v čase</td></tr>
+                            <tr><td><code>mygarchLL</code></td><td>log-věrohodnost pro normální rozdělení; čím vyšší, tím lepší parametry</td></tr>
+                            <tr><td><code>mylogit, myinvlogit</code></td><td>převod parametrů na interval (0, 1) a zpět</td></tr>
+                            <tr><td><code>objective</code></td><td>−log-věrohodnost (<code>optim</code> minimalizuje)</td></tr>
+                            <tr><td><code>b0</code></td><td>startovní parametry</td></tr>
+                            <tr><td><code>optRes, bn</code></td><td>výsledek optimalizace a odhadnuté parametry</td></tr>
+                            <tr><td><code>Rx</code></td><td>výnosy jako <code>xts</code> (formát pro rugarch)</td></tr>
+                            <tr><td><code>spec</code></td><td>specifikace modelu: sGARCH(1,1), nulový průměr, normální rozdělení</td></tr>
+                            <tr><td><code>fit</code></td><td>odhadnutý model; <code>fit@fit$matcoef</code> = koeficienty s t-hodnotami</td></tr>
+                            <tr><td><code>vol</code></td><td>odhadnutá denní volatilita (<code>sigma(fit)</code>)</td></tr>
+                            <tr><td><code>VaR99</code></td><td>dynamický 1denní 99% VaR (záporné číslo = výnos)</td></tr>
+                            <tr><td><code>fitIn, fc</code></td><td>model odhadnutý jen do <code>tOut</code> a jeho prognóza na <code>n.ahead</code> dní</td></tr>
+                            <tr><td><code>VaR99_cum</code></td><td>kumulativní VaR na 1 až 252 dní dopředu</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ================================================================ -->
+                <section class="topic-section" id="r-dcc">
+                    <h3>R15. DCC-GARCH portfolia a VaR na rok dopředu</h3>
+                    <p class="recipe-meta">Skript: <code>L05_S03</code> (AAPL, MSFT, AMZN od 2000, <code>tOut = 2022-01-01</code>) · balíčky <code>rugarch</code>, <code>rmgarch</code> · šablona: <code>Sablona_Part4</code> část 7 (SPY, TLT, GLD z Part 2)</p>
                     <pre class="r-box"><code>library(rugarch); library(rmgarch)
-# 1) denní log výnosy, společný start (R1); tOut = konec in-sample
-tOut &lt;- today()                        # <span class="chg">nebo as.Date("2020-03-31")</span>
+<span class="chg"># MĚNIT tOut: poslední den in-sample (GARCH se odhadne jen na datech do něj, filtr je date &lt;= tOut).
+#   "estimate until end of 2021" -> as.Date("2021-12-31");  "do 1. 1. 2022" -> as.Date("2022-01-01")</span>
+tOut &lt;- as.Date("2022-01-01")
 wpricesIn &lt;- prices2 %&gt;% filter(date &lt;= tOut) %&gt;%
   select(date, symbol, return) %&gt;% spread(symbol, return)
 X &lt;- as.matrix(wpricesIn[, 2:ncol(wpricesIn)])
 data &lt;- as.data.frame(X); rownames(data) &lt;- wpricesIn$date
-data &lt;- as.xts(data)                   # rugarch chce xts
+data &lt;- as.xts(data)                                # rmgarch chce xts
 
-# 2) GARCH(1,1) pro každé aktivum + DCC na korelace
+# GARCH(1,1) specifikace: stejná pro každé aktivum
 uspec  &lt;- multispec(replicate(ncol(data), ugarchspec(mean.model = list(armaOrder = c(0,0)))))
-multf  &lt;- multifit(uspec, data)
+multf  &lt;- multifit(uspec, data)                     # GARCH(1,1) pro každé aktivum
+t(coef(multf))                                      # mu, omega, alpha1, beta1 po aktivech
 spec   &lt;- dccspec(uspec = uspec, dccOrder = c(1,1), distribution = 'mvnorm')
 fitDCC &lt;- dccfit(spec, data = data, fit = multf)
+coef(fitDCC)                                        # ... [Joint]dcca1, [Joint]dccb1
 
-# 3) historický 1denní VaR: Σ_t pro každý den
+<span class="chg"># MĚNIT w: váhy portfolia (součet 1, pořadí = pořadí sloupců X). Equal-weight pro libovolný počet aktiv (skript měl pevně /3).
+#   Jiné váhy: w &lt;- c(0.4, 0.4, 0.2)</span>
 w &lt;- rep(1, ncol(X)) / ncol(X)
 SigmaH &lt;- sapply(1:nrow(X), function(i) t(w) %*% fitDCC@mfit$H[,,i] %*% w)
-PortfolioVol &lt;- sqrt(SigmaH)
-VaR99 &lt;- -PortfolioVol * qnorm(0.99)
+VaR99  &lt;- -sqrt(SigmaH) * qnorm(0.99)               # historický 1denní VaR; MĚNIT 0.99 = hladina
+rcor(fitDCC)[1, 2, ]                                # dynamická korelace aktiv 1 a 2
 
-# 4) prognóza na nH dní dopředu (252 = rok)
+<span class="chg"># MĚNIT nH: horizont v obchodních dnech. Rok 252, půl roku 126, měsíc 22, týden 5.</span>
 nH &lt;- 252
 predDCC &lt;- dccforecast(fitDCC, n.ahead = nH)
-SigmaP &lt;- sapply(1:nH, function(i) t(w) %*% predDCC@mforecast$H[[1]][,,i] %*% w)
-VaR99_1Y &lt;- sqrt(sum(SigmaP)) * qnorm(1 - 0.99)    # v log výnosech
-exp(VaR99_1Y) - 1                                   # v prostých výnosech</code></pre>
-                    <div class="formula-block">$$\sigma^2_{i,t} = \omega + \alpha\, r^2_{i,t-1} + \beta\, \sigma^2_{i,t-1}, \qquad \omega = (1-\alpha-\beta)\,\sigma^2_{LT}, \qquad E(\sigma^2_{t+k}) = \sigma^2_{LT} + (\alpha+\beta)^k(\sigma^2_t - \sigma^2_{LT})$$</div>
-                    <div class="thm-box"><strong>Interpretace parametrů:</strong> $\alpha$ = jak silně volatilita reaguje na včerejší šok, $\beta$ = jak dlouho si volatilita „pamatuje“ minulost, $\alpha + \beta$ blízko 1 = vysoká perzistence (volatility clustering). Prognóza se s horizontem vrací k dlouhodobé volatilitě $\sigma_{LT}$.</div>
-                    <div class="insight-box"><strong>Proč dynamický VaR:</strong> VaR z konstantní kovarianční matice je pořád stejný. V klidu riziko přeceňuje, v krizi (2000, 2008, 2020) podceňuje. DCC-GARCH VaR roste s volatilitou. Slidy: 1letý 99% VaR k 29. 11. 2021 = −72,4 % v log výnosech (−51,5 % v prostých), při odhadu k 31. 3. 2020 −120,4 % (−70 %).</div>
-                    <div class="warn-box"><strong>⚠️</strong> Ve slidech (s. 23) je u <code>VaR90</code> omylem <code>qnorm(0.95)</code>, správně je <code>qnorm(0.90)</code>. <code>dccfit</code> na 3 akciích a 25 letech denních dat běží desítky sekund.</div>
+SigmaP  &lt;- sapply(1:nH, function(i) t(w) %*% predDCC@mforecast$H[[1]][,,i] %*% w)
+VaR99_1Y &lt;- sqrt(sum(SigmaP)) * qnorm(1 - 0.99)     # log výnos (záporné číslo); MĚNIT 0.99 = hladina (95 % -> 1 - 0.95)
+exp(VaR99_1Y) - 1                                   # prostý výnos
+VaR_Forecast_99 &lt;- sqrt(cumsum(SigmaP)) * qnorm(0.01)   # kumulativní VaR den po dni</code></pre>
+                    <div class="def-box"><strong>DCC</strong> (dynamic conditional correlation): každé aktivum má vlastní GARCH(1,1) volatilitu, korelace mezi standardizovanými rezidui se mění podle $Q_t = (1-a-b)\bar Q + a\,z_{t-1}z_{t-1}' + b\,Q_{t-1}$. <code>dcca1</code> = reakce korelací na společné šoky, <code>dccb1</code> = jejich perzistence. Výsledkem je kovarianční matice $H_t$ pro každý den a portfolio má rozptyl $w'H_tw$.</div>
+                    <div class="insight-box"><strong>Proč DCC:</strong> v krizích roste volatilita a zároveň korelace akcií (diverzifikace selže, když je nejvíc potřeba). Konstantní kovarianční matice nezachytí ani jedno. Slidy: 1letý 99% VaR k 29. 11. 2021 = −72,4 % v log výnosech (−51,5 % v prostých), při odhadu k 31. 3. 2020 −120,4 % (−70 %).</div>
+                    <div class="warn-box"><strong>⚠️ Chyby ve skriptu L05_S03:</strong> (1) <code>tOut</code> se přepisuje třikrát za sebou a platí poslední řádek (<code>2022-01-01</code>). (2) Blok s grafy historického VaR je vypnutý přes <code>if (FALSE)</code> a <code>VaR90</code> v něm má <code>qnorm(0.95)</code> místo <code>0.90</code>. (3) Část „CUMULATIVE VaR FORECASTS“ má horizont <code>nrow(wprices) - nrow(wpricesIn)</code> = počet dní po <code>tOut</code>. Poznámka „set sOut &lt;- today()“ je zavádějící, jde o <code>tOut</code> v minulosti. (4) <code>setwd</code> zakomentuj, <code>ggsave</code> vytvoří složku <code>DCC_GARCH</code>.</div>
+                    <div class="warn-box"><strong>⚠️ Čas:</strong> <code>dccfit</code> na 3 aktivech a ~20 letech denních dat běží desítky sekund, na 7 aktivech jednotky minut. U testu začni s 2–3 aktivy.</div>
+                                    <div class="gloss-box">
+                        <h4>Jednoduše: co se tu děje</h4>
+                        <p>Každé aktivum má vlastní GARCH(1,1) volatilitu a navíc se v čase mění i korelace mezi aktivy (DCC). Z toho vznikne kovarianční matice na každý den a rozptyl portfolia je <code>w' H w</code>. Z toho spočítáš historický VaR a prognózu VaR na rok dopředu od konce in-sample období.</p>
+                        <h4>Slovník proměnných</h4>
+                        <table class="table table-bordered summary-table">
+                            <thead><tr><th>Proměnná</th><th>Co to je</th></tr></thead>
+                            <tbody>
+                            <tr><td><code>tOut</code></td><td>poslední den in-sample období (žlutý řádek)</td></tr>
+                            <tr><td><code>wpricesIn</code></td><td>denní výnosy aktiv do <code>tOut</code> (široký formát)</td></tr>
+                            <tr><td><code>X, data</code></td><td>matice výnosů a totéž jako <code>xts</code> (rmgarch chce <code>xts</code>)</td></tr>
+                            <tr><td><code>uspec</code></td><td>specifikace GARCH(1,1) opakovaná pro každé aktivum (<code>multispec</code>)</td></tr>
+                            <tr><td><code>multf</code></td><td>GARCH odhadnutý zvlášť pro každé aktivum</td></tr>
+                            <tr><td><code>spec</code></td><td>specifikace DCC modelu (<code>dccOrder = c(1,1)</code>)</td></tr>
+                            <tr><td><code>fitDCC</code></td><td>odhadnutý DCC-GARCH; <code>coef()</code> ukáže <code>dcca1</code> a <code>dccb1</code></td></tr>
+                            <tr><td><code>w</code></td><td>váhy portfolia</td></tr>
+                            <tr><td><code>fitDCC@mfit$H</code></td><td>kovarianční matice pro každý den</td></tr>
+                            <tr><td><code>SigmaH</code></td><td>denní rozptyl portfolia = <code>w' H w</code></td></tr>
+                            <tr><td><code>VaR99</code></td><td>historický 1denní 99% VaR</td></tr>
+                            <tr><td><code>nH</code></td><td>horizont prognózy ve dnech (252 ≈ rok)</td></tr>
+                            <tr><td><code>predDCC</code></td><td>prognóza DCC na <code>nH</code> dní</td></tr>
+                            <tr><td><code>SigmaP</code></td><td>prognózované denní rozptyly portfolia</td></tr>
+                            <tr><td><code>VaR99_1Y</code></td><td>1letý 99% VaR v log výnosu (záporné číslo); <code>exp(VaR99_1Y) - 1</code> = prostý výnos</td></tr>
+                            <tr><td><code>VaR_Forecast_99</code></td><td>kumulativní VaR den po dni</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- ================================================================ -->
+                <section class="topic-section" id="upravy">
+                    <h3>2b. Malé úpravy, které se u zkoušky hodí (hotové řádky)</h3>
+                    <p class="recipe-meta">Věci, které nejsou v žádném skriptu, ale pořád se hodí. Kopíruj a přepiš jen jméno tabulky nebo sloupce. Příklady jsou z výsledku <code>res</code> (R1).</p>
+                    <table class="table table-bordered summary-table">
+                        <thead><tr><th>Co potřebuju</th><th>Řádek (tabulka <code>res</code>, sloupec <code>total</code>)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Vidět celou tabulku, ne jen 10 řádků</td><td><code>View(res)</code> (okno, klik na záhlaví sloupce = seřadit) nebo <code>print(res, n = Inf)</code></td></tr>
+                            <tr><td>Seřadit od největšího / od nejmenšího</td><td><code>res %&gt;% arrange(desc(total))</code> / <code>res %&gt;% arrange(total)</code></td></tr>
+                            <tr><td>Jen vítěz (max) a poražený (min)</td><td><code>res %&gt;% slice_max(total, n = 1)</code> / <code>res %&gt;% slice_min(total, n = 1)</code></td></tr>
+                            <tr><td>Nejlepších 5</td><td><code>res %&gt;% slice_max(total, n = 5)</code></td></tr>
+                            <tr><td><strong>Nejmenší drawdown / nejmenší ztráta</strong></td><td>hodnoty jsou ZÁPORNÉ, nejmenší v absolutní hodnotě = nejblíž nule = <strong>největší</strong> číslo: <code>res %&gt;% slice_max(maxDD, n = 1)</code>. Nejhorší drawdown je <code>slice_min(maxDD, n = 1)</code></td></tr>
+                            <tr><td>Převést na procenta do odpovědi</td><td><code>res %&gt;% mutate(total_pct = round(total * 100, 1))</code>: 44,28 = +4 428 %</td></tr>
+                            <tr><td>Graf je k ničemu, jedna čára má extrém</td><td>vynech strategii z grafu: <code>filter(strategy != "C_TA")</code>; nebo logaritmická osa <code>scale_y_log10()</code> (jen pro kladné hodnoty)</td></tr>
+                            <tr><td>Roční výnos z měsíčního</td><td><code>mju * 12</code> (volatilita <code>sigma * sqrt(12)</code>)</td></tr>
+                            <tr><td>Jen některá aktiva z tabulky vah</td><td><code>round(W[, c("AAPL","MSFT")], 3)</code></td></tr>
+                            <tr><td>Uložit výsledek tabulky do odpovědi</td><td>zkopíruj z <code>View()</code> nebo <code>write.csv(res, "res.csv")</code> a otevři v Excelu</td></tr>
+                            <tr><td>Nevím, jaké tickery / sloupce v datech jsou</td><td><code>unique(data$symbol)</code>, <code>names(data)</code>, <code>head(data)</code></td></tr>
+                        <tr><td>Nerozumím výstupu (regrese, tabulka strategií, váhy, VaR)</td><td>spusť šablonu ve variantě <code>Sablona_PartN_*_vystup.R</code> (složka <code>test/</code>): pod čísly vypíše řádky <code>&gt;&gt; ...</code> s návrhem odpovědi anglicky. Slovní výklad: <code>test/VYSTUPY.md</code></td></tr>
+                        </tbody>
+                    </table>
                 </section>
 
                 <!-- ================================================================ -->
@@ -585,6 +1320,17 @@ exp(VaR99_1Y) - 1                                   # v prostých výnosech</cod
                             <tr><td><code>tq_get</code> vrátí <code>NA</code> nebo varování</td><td>špatný ticker, výpadek Yahoo, ukončený ticker (např. WBA)</td><td>zkontroluj <code>unique(data$symbol)</code>, ticker vyřaď</td></tr>
                             <tr><td>Sharpe ratio „0,15“ u skvělé strategie</td><td>je měsíční</td><td><code>* sqrt(12)</code></td></tr>
                             <tr><td><code>ggsave</code>: <code>object 'gFolder' not found</code></td><td>složka se definuje až na konci skriptu</td><td>nastav <code>gFolder</code> a <code>dir.create</code> dřív, nebo ukládání vynech</td></tr>
+                            <tr><td><code>path does not exist</code> u <code>read_xlsx</code></td><td>soubor není v pracovní složce (nebo je v podsložce po rozbalení zipu)</td><td><code>getwd()</code>, <code>list.files()</code>, soubory přesuň, nebo <code>setwd()</code> na jejich složku</td></tr>
+                            <tr><td>filtr podle data nic nevrátí nebo vrátí o den víc, <code>left_join</code> podle data dá samé <code>NA</code></td><td><code>read_xlsx</code> vrací <code>&lt;dttm&gt;</code> (POSIXct), ne <code>Date</code></td><td>hned po načtení <code>mutate(date = as.Date(date))</code></td></tr>
+                            <tr><td><code>Could not resolve host</code>, <code>tq_get</code> vrátí <code>NA</code> v testu</td><td>internet je vypnutý</td><td>místo <code>tq_get</code> / <code>tq_index</code> / <code>download_french_data</code> načti xlsx</td></tr>
+                            <tr><td>FF výnosy 100× menší, kumulativní výnos faktorů skoro plochý</td><td>data z testu už jsou v desetinných číslech a skript je dělí 100 ještě jednou</td><td>řádek <code>mutate_at(vars(-date), as_percent)</code> vynech</td></tr>
+                            <tr><td><code>object 'Lo' not found</code>, <code>unexpected numeric constant</code></td><td>sloupec s mezerou (<code>Lo 10</code>, <code>Dec 2</code>)</td><td><code>`Lo 10`</code> v backtickách, nebo <code>names(A) &lt;- gsub(" ", "_", names(A))</code></td></tr>
+                            <tr><td>po <code>left_join</code> FF na akcie samé <code>NA</code></td><td>FF datum = 1. den měsíce, akcie = poslední obchodní den</td><td>spojuj přes <code>by = c("year","month")</code></td></tr>
+                            <tr><td><code>ugarchfit</code>: <code>convergence problem</code>, <code>solver failed to converge</code></td><td>výchozí solver nenašel řešení</td><td><code>ugarchfit(spec, data, solver = "hybrid")</code>; výnosy nech v desetinných číslech, nebo zkus ×100 (pak je i VaR v %)</td></tr>
+                            <tr><td><code>ugarchfit</code> / <code>multifit</code> chyba u <code>data</code></td><td>data jsou tibble, ne xts / numeric</td><td><code>xts(R, order.by = date)</code>; pro více aktiv <code>as.xts(data.frame s rownames = date)</code></td></tr>
+                            <tr><td>GARCH perzistence „0,12“ nebo „1,1“ u vlastního odhadu</td><td>značení L05_S02: <code>alpha</code> = konstanta</td><td>perzistence = <code>beta + gamma</code> (R14)</td></tr>
+                            <tr><td><code>subscript out of bounds</code> u <code>H[,,i]</code></td><td>smyčka přes víc dní, než má fit (např. <code>nrow(X)</code> z celého vzorku, fit jen do <code>tOut</code>)</td><td><code>dim(fitDCC@mfit$H)</code>, smyčka do <code>dim(H)[3]</code></td></tr>
+                            <tr><td><code>there is no package called 'rugarch'</code></td><td>instalace selhala</td><td>znovu <code>Install_R_packages.R</code>; zavolej dozor; záloha: vlastní GARCH přes <code>optim</code> (L05_S02) funguje bez balíčku</td></tr>
                         </tbody>
                     </table>
                 </section>
@@ -604,10 +1350,17 @@ exp(VaR99_1Y) - 1                                   # v prostých výnosech</cod
                             <tr><td>CAPM test</td><td>“The slope of historical returns on CAPM expected returns is insignificant (p = 0.6) and R² is close to zero: CAPM does not explain the cross-section of returns, consistent with the low-beta anomaly.”</td></tr>
                             <tr><td>faktorový model</td><td>“The factor model reduces the number of estimated covariance parameters, so the covariance matrix is less noisy. Keeping the alphas assumes past outperformance persists, which contradicts market efficiency.”</td></tr>
                             <tr><td>VaR / cVaR</td><td>“We can be 99% confident that the portfolio will not lose more than 4.2% in one month. If this level is exceeded, the expected loss is 4.8% (CVaR). Gaussian VaR likely underestimates tail risk due to fat tails and negative skewness.”</td></tr>
-                            <tr><td>GARCH</td><td>“α + β = 0.98 indicates highly persistent volatility. The DCC-GARCH VaR rises in crises, unlike the constant VaR from the unconditional covariance matrix.”</td></tr>
+                            <tr><td>omezená × neomezená optimalizace</td><td>“The unconstrained tangency portfolio takes extreme long and short positions and has the best in-sample Sharpe ratio by construction (3.82 p.a.), but it collapses out-of-sample (−0.06). The constraints (long-only, max. 10% per stock) act as regularisation: they limit the impact of estimation error in expected returns, so the constrained portfolio keeps its performance out-of-sample (1.61 vs. 1.35 for equal weight).”</td></tr>
+                            <tr><td>CAPM optimalizace</td><td>“With CAPM expected returns and the single-index covariance matrix, the tangency portfolio is 100% SPY: if CAPM holds, the market portfolio is mean-variance efficient. The constrained portfolio is therefore close to the market.”</td></tr>
+                            <tr><td>alfa (faktorový model)</td><td>“The FF5+Mom alpha of the highest residual-variance decile is −0.27% per month (−3.2% p.a., t = −2.1): these stocks earn less than their factor exposures imply. The low-minus-high portfolio has an alpha of 3.1% p.a. (t = 1.7), significant only at the 10% level, so the factors explain most, but not all, of the idiosyncratic volatility anomaly.”</td></tr>
+                            <tr><td>factor betas</td><td>“High residual-variance stocks load strongly on SMB (0.88) and negatively on HML (−0.25), RMW (−1.00) and CMA (−0.40): they are small, growth, unprofitable and aggressively investing firms.”</td></tr>
+                            <tr><td>VaR × cVaR</td><td>“VaR is a quantile: it says how much we will not lose with 99% probability, but nothing about the size of the loss beyond it. CVaR (expected shortfall) is the average loss in the worst 1% of cases, so it is always larger and captures tail risk. The historical CVaR (4.9%) is much higher than the Gaussian one (3.2%) because of fat tails.”</td></tr>
+                            <tr><td>backtest VaR</td><td>“The constant Gaussian 99% VaR was exceeded on 1.8% of days instead of 1% and the exceedances cluster in crises (23 in 2008). The GARCH VaR adapts to volatility, so the exceedances are spread more evenly (7 in 2008), but with normal innovations it is still exceeded on 1.9% of days: standardised returns remain fat-tailed, so a Student-t distribution would be more appropriate.”</td></tr>
+                            <tr><td>GARCH</td><td>“The ARCH coefficient (0.12) measures the reaction of volatility to yesterday's shock; the GARCH coefficient (0.87) measures its memory. Their sum of 0.98 indicates highly persistent volatility (half-life ≈ 40 days). The long-run volatility implied by the model is 18.9% p.a.”</td></tr>
+                            <tr><td>DCC</td><td>“The DCC parameters (a = 0.036, b = 0.947, persistence 0.98) imply slowly varying but persistent correlations. The SPY–TLT correlation moved between −0.74 and +0.27, so the diversification benefit of bonds changes over time. Correlations between stocks rise in crises, which reduces diversification exactly when it is needed. The DCC-GARCH VaR rises in crises, unlike the constant VaR from the unconditional covariance matrix.”</td></tr>
                         </tbody>
                     </table>
-                    <p class="small text-muted">Čísla v šablonách jsou ilustrační (v řádcích tangency a in × out-sample pochází z Úkolu 1, data k 12. 12. 2026). Do odpovědi vždy dosaď svoje.</p>
+                    <p class="small text-muted">Čísla v šablonách jsou ilustrační. V řádcích „váhy tangency“ a „in × out-sample“ pocházejí z Úkolu 1 (data k 12. 12. 2026), v řádcích od „omezená × neomezená“ dál ze šablon <code>Sablona_Part1–4</code> na datech z testu (ověřeno 17. 12. 2026). Do odpovědi vždy dosaď svoje.</p>
                 </section>
 
                 <!-- ================================================================ -->
@@ -632,7 +1385,11 @@ exp(VaR99_1Y) - 1                                   # v prostých výnosech</cod
                             <tr><td><code>lm(y ~ x) / summary()</code></td><td>lineární regrese / koeficienty, t, p, R²</td><td>CAPM, FMB</td></tr>
                             <tr><td><code>pt / qnorm / dnorm</code></td><td>distribuční funkce t / kvantil N(0,1) / hustota N(0,1)</td><td>t-test, VaR</td></tr>
                             <tr><td><code>download_french_data(name)</code></td><td>dataset z French library, data v <code>$subsets$data[[1]]</code></td><td>FF</td></tr>
-                            <tr><td><code>ugarchspec / multispec / multifit / dccspec / dccfit / dccforecast</code></td><td>GARCH specifikace, odhad pro více řad, DCC model, prognóza</td><td>R14</td></tr>
+                            <tr><td><code>read_xlsx(file)</code> + <code>as.Date(date)</code></td><td>načte list xlsx jako tibble (balíček <code>readxl</code>); datum převeď z dttm</td><td>test</td></tr>
+                            <tr><td><code>optim(x0, fn, method = "Nelder-Mead")</code></td><td>minimalizace bez omezení (base R), <code>$par</code>, <code>$value</code>, <code>$convergence</code> (0 = OK)</td><td>R14</td></tr>
+                            <tr><td><code>ugarchspec / ugarchfit / ugarchforecast</code></td><td>GARCH jednoho aktiva: specifikace, odhad, prognóza; <code>sigma(fit)</code> = podmíněná vol., <code>coef(fit)</code></td><td>R14</td></tr>
+                            <tr><td><code>multispec / multifit / dccspec / dccfit / dccforecast</code></td><td>GARCH pro více řad, DCC model, prognóza; <code>fitDCC@mfit$H</code> = kovariance po dnech, <code>rcor(fitDCC)</code> = korelace</td><td>R15</td></tr>
+                            <tr><td><code>binom.test(x, n, p)</code></td><td>test, jestli počet překročení VaR odpovídá pravděpodobnosti $1-p$</td><td>R13–R14</td></tr>
                             <tr><td><code>ggplot(aes(x, y, color)) + geom_line()</code></td><td>čárový graf, barva podle strategie</td><td>všude</td></tr>
                         </tbody>
                     </table>

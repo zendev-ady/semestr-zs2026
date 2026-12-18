@@ -6,3 +6,8 @@ podklady/1BP404/otazkybp_404(vseborec.cz-cw28o).doc
 podklady/1BP404/prubeznetesty(vseborec.cz-s3t5l)(vseborec.cz-vh5dw).docx
 podklady/1BP404/pt2024(vseborec.cz-q7ug6).zip
 podklady/1BP404/scn_0008(vseborec.cz-6yv87).pdf
+
+# 1BP461 final test: zip archives and large datasets
+*.zip
+podklady/1BP461/*/Final_Test_*.xlsx
+podklady/1BP461/skripty_test/*/

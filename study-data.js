@@ -386,7 +386,7 @@ window.COURSES = [
     "code": "1BP461",
     "name": "Případové studie z kapitálových trhů a bankovnictví",
     "slug": "case-studies",
-    "color": "#DB2777",
+    "color": "#75AADB",
     "icon": "fa-briefcase",
     "credits": 4,
     "lang": "eng",

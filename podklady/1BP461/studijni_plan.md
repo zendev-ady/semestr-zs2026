@@ -41,7 +41,8 @@ Osnova slibovala bloky Introduction to R, Stock markets, Bond markets, FX market
 | 27. 10. | `1BP453_04_Factor_Models` | 4 |
 | 10. 11. | `Lecture_03_Script_01–02` (Portfolio Optimization ETF, + Constrained) a **zadání Homework 1** | 3 |
 | 12. 12. | `Lecture_03_Script_04_CAPM`, `Lecture_04_Script_01–02` (Fama-French factors, model) | 3, 4 |
-| 12. 12. | `1BP453_05_Portfolio_Risk_Management` (VaR, ES, GARCH; kód jen ve slidech) | 5 |
+| 12. 12. | `1BP453_05_Portfolio_Risk_Management` (VaR, ES, GARCH) | 5 |
+| 16. 12. | `Lecture_05_Script_01–03` (Value at Risk, GARCH Model, DCC GARCH), pokyny k testu, datasety a `Install_R_packages.R` (`test/`) | 5, test |
 
 Data jsou data nahrání podkladů do repozitáře, ne nutně dny přednášek. Týden tématu 5 (12) je odhad.
 
@@ -53,7 +54,7 @@ Data jsou data nahrání podkladů do repozitáře, ne nutně dny přednášek. 
 | 2 | Data, výnosy a S&P 500 | slidy 02, L02_S02–03 | `tq_get`, upravené ceny, log × prosté výnosy, kumulativní výnos, drawdown, t-test, robustnost, Monday effect |
 | 3 | Optimalizace portfolia a CAPM | slidy 03, L03_S01–02, L03_S04 | diverzifikace, MPT, efficient frontier, CML, minimum variance, tangency, Sharpe, omezení vah (`fmincon`), in/out-of-sample, CAPM, SML, beta, low-beta anomálie, BaB |
 | 4 | Faktorové modely | slidy 04, L04_S01–02 | SMB, HML, RMW, CMA, Mom, reversal, rebalancing, faktorový model $\mu$ a $\Sigma$, alfa × prémie, Fama-MacBeth |
-| 5 | Řízení rizika | slidy 05, L04_S02 ř. 433–480 | VaR, CVaR (expected shortfall), škálování $\sqrt h$, tlusté chvosty, volatility clustering, GARCH(1,1), DCC-GARCH, dynamický VaR |
+| 5 | Řízení rizika | slidy 05, L05_S01–03, L04_S02 ř. 433–480 | VaR, CVaR (expected shortfall), škálování $\sqrt h$, tlusté chvosty, volatility clustering, GARCH(1,1), DCC-GARCH, dynamický VaR |
 
 Postup v R ke každému tématu: `courses/case-studies-kucharka.html`.
 
@@ -78,12 +79,13 @@ Návod krok za krokem je v poznámkách (`courses/case-studies.html#ukol-1`).
 
 ## Na co se zaměřit
 
-- **Zkouška (18. 12. 2026, 16:15, SB 107):** podle vyučujícího na počítači v RStudiu, 3 case studies, ke každé kód a odpověď na otázku, učitelovy skripty k dispozici. V harmonogramu InSIS je zapsaná jako „písemná“, ověřit.
+- **Závěrečný test (50 %, v harmonogramu 18. 12. 2026, 16:15, SB 107):** 3 h v RStudiu na školním PC bez internetu, 4 případové studie. Data jsou v xlsx (`test/`, pokyny v `test/1BP461_-_Final_test_instructions_for_students.docx`): Part 1 = 30 akcií DJIA 2019–2026, Part 2 = 7 ETF 2005–2026, Part 3 = FF portfolia podle reziduálního rozptylu + FF5 + Mom 1963–2026, Part 4 = SPY 1995–2026. Před testem je ~15 min s internetem na stažení materiálů a `Install_R_packages.R`. Odevzdává se R kód a docx s odpověďmi na flashku dozoru (složka `PRIJMENI_JMENO`).
+- **Šablony:** `test/Sablona_Part1_DJIA.R`, `Sablona_Part2_ETF.R`, `Sablona_Part3_FF.R`, `Sablona_Part4_SPY.R` (načtou xlsx a projdou typické úlohy, ověřeno přes `Rscript`), postup v kuchařce, sekce T.
 - **Co trénovat:** upravit skript (tickery, období, `sYear`, $r_f$, meze vah), spustit ho a výsledek interpretovat (Sharpe p.a., váhy, beta, p-hodnota, VaR)
 - **Početní minimum:** Sharpe a jeho anualizace $\sqrt{12}$, CAPM očekávaný výnos, VaR $= \sigma_w q_\alpha$ a škálování $\sqrt h$
 
 ## Otevřené otázky
 
-- Formát zkoušky: „písemná“ v InSIS × „na počítači v RStudiu“ podle vyučujícího
-- Bude na zkouškovém počítači internet (Yahoo, French library) a nainstalované balíčky `frenchdata`, `rugarch`, `rmgarch`?
+- Je povoleno kopírovat do pracovní složky vlastní soubory z flashky (šablony, kuchařka)? Pokyny to nezmiňují.
+- Formát a internet jsou vyřešené pokyny ze 17. 12. (RStudio, bez internetu, data v xlsx, balíčky přes `Install_R_packages.R`).
 - Kolik bude „course projects“ a jak se dělí 50 %?

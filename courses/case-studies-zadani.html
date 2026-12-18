@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typická zadání testu | Případové studie z kapitálových trhů a bankovnictví | ZS 2026/27</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="../shared.css">
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$','$'], ['\\(','\\)']],
+                displayMath: [['$$','$$'], ['\\[','\\]']]
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        details.task { border: 1px solid #cbd5e1; border-radius: 8px; padding: .5rem .9rem; margin-bottom: .6rem; }
+        details.task > summary { cursor: pointer; font-weight: 600; }
+        details.task[open] > summary { margin-bottom: .5rem; }
+        .task-links { font-size: .85rem; color: #64748b; }
+        body.dark-mode details.task { border-color: #334155; }
+        body.dark-mode .task-links { color: #94a3b8; }
+    </style>
+</head>
+<body data-course="1BP461">
+    <script src="../study-data.js"></script>
+    <script src="../courses.js"></script>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top subject-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="case-studies-kucharka.html"><i class="fas fa-arrow-left me-2"></i>Kuchařka R</a>
+            <span class="navbar-text mx-auto"><strong>Typická zadání testu (1BP461)</strong></span>
+            <a class="btn btn-link text-white" href="../quiz.html?course=1BP461" title="Procvičit v quizu"><i class="fas fa-question-circle"></i></a>
+            <button class="btn btn-link text-white" onclick="document.body.classList.toggle('dark-mode')" title="Přepnout dark mode">
+                <i class="fas fa-adjust"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-lg-3">
+                <nav class="topic-nav">
+                    <strong class="d-block mb-2 text-muted" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:.05em">Obsah</strong>
+                    <ul class="nav flex-column">
+                        <li><a class="nav-link py-1" href="#part1">Part 1: akcie DJIA</a></li>
+                        <li><a class="nav-link py-1" href="#part2">Part 2: sedm ETF</a></li>
+                        <li><a class="nav-link py-1" href="#part3">Part 3: Fama-French</a></li>
+                        <li><a class="nav-link py-1" href="#part4">Part 4: SPY, VaR, GARCH</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-lg-9">
+                <h1 class="mb-1">Typická zadání testu</h1>
+                <p class="text-muted">1BP461 · závěrečný test, 4 případové studie · navazuje na <a href="case-studies-kucharka.html">kuchařku R</a></p>
+                <div class="warn-box"><strong>⚠️ Nejde o skutečné zadání.</strong> Vyučující poslal jen seznam témat (zpracování finančních dat, backtest strategií, mean-variance optimalizace s omezením a bez, CAPM a očekávaný výnos, Betting-against-Beta, Fama-French, VaR a cVaR, GARCH a DCC-GARCH) a pokyny k datům. Zadání níže jsem sestavil z těchto témat, z obsahu datasetů a ze skriptů z přednášek. Formulace jsou ilustrační, otázky v testu se mohou lišit. Klikni na úlohu a rozbalí se postup, co napsat do odpovědi a odkaz na recept.</div>
+                <div class="insight-box"><strong>Jak číst:</strong> každá úloha je rozbalovací. Vždy platí stejné: najdi recept, uprav blok nastavení ve šabloně <code>Sablona_PartN_*.R</code>, spusť a výsledek okomentuj anglicky jednou dvěma větami (šablony vět: <a href="case-studies-kucharka.html#interpretace">kuchařka, sekce 4</a>).</div>
+
+                <section class="topic-section" id="part1">
+                    <h3>Part 1: 30 akcií DJIA (denně 2019–2026)</h3>
+                    <p class="recipe-meta">Data: <code>Final_Test_Part1_Dataset.xlsx</code> · šablona <code>Sablona_Part1_DJIA.R</code> · témata: zpracování dat, portfolia, CAPM, BaB, VaR</p>
+                    <details class="task">
+                        <summary>Měsíční výnosy a popisná statistika akcií</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Convert daily prices of the 30 DJIA stocks to monthly returns. Report the annualised mean, volatility and Sharpe ratio of each stock and name the best and the worst one.</em></p>
+                        <p><strong>Postup:</strong> blok 1 šablony: společný start (vyhodit akcie bez dat od prvního dne), denní log výnosy, měsíční prosté výnosy (log se sčítají, pak <code>exp()-1</code>), $\mu \times 12$, $\sigma \times \sqrt{12}$, Sharpe = $(\mu - r_f)/\sigma$.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> tabulka nebo top 3 a bottom 3 s čísly a jedna věta, že Sharpe bere v úvahu riziko, ne jen výnos.</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-data">R1</a> · šablona <code>Sablona_Part1_DJIA.R</code> část 1</p>
+                    </details>
+                    <details class="task">
+                        <summary>Optimalizace portfolií A–E, in-sample × out-of-sample</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Split the sample at year X. Using the in-sample period construct the equal-weight, minimum-variance, tangency, constrained tangency (0 ≤ w ≤ 10 %) and long-only minimum-variance portfolios. Compare their Sharpe ratios in-sample and out-of-sample.</em></p>
+                        <p><strong>Postup:</strong> nastav <code>sYear</code>, $r_f$ a <code>wmaxD</code>; $\mu$ a $\Sigma$ z in-sample dat, výnosy portfolií za celé období a Sharpe zvlášť před a po <code>sYear</code>. Neomezená tangency má extrémní long/short váhy.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> in-sample vyhrává tangency z konstrukce, out-of-sample typicky omezené portfolio nebo equal-weight. Vysvětli to chybou odhadu $\mu$ a tím, že omezení fungují jako regularizace.</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-port">R3</a>, <a href="case-studies-kucharka.html#r-fmincon">R4</a>, <a href="case-studies-kucharka.html#r-inout">R6</a></p>
+                    </details>
+                    <details class="task">
+                        <summary>Váhy portfolia, vývoj hodnoty, srovnání s indexem</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Plot the cumulative return of the portfolios and compare them with the DJIA weights (the <code>weight</code> column).</em></p>
+                        <p><strong>Postup:</strong> váhy indexu jsou ve sloupci <code>weight</code> (váha v ETF DIA), z nich <code>w_idx</code>; kumulativní výnos = <code>cumprod(1 + r)</code>, graf přes <code>ggplot</code>.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> které portfolio skončilo nejvýš a které mělo největší drawdown, s čísly.</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-data">R1</a>, <a href="case-studies-kucharka.html#r-port">R3</a></p>
+                    </details>
+                    <details class="task">
+                        <summary>CAPM: bety vůči SPY a test „funguje CAPM?“</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Estimate the CAPM beta of each stock against SPY. Compute CAPM expected returns and test whether they explain the historical average returns (regression of average return on expected return).</em></p>
+                        <p><strong>Postup:</strong> <code>lm(r_akcie ~ r_SPY)</code> pro každou akcii; očekávaný výnos = $r_f + \beta \cdot (E(R_M) - r_f)$; průřezová regrese průměrných výnosů na očekávané výnosy, sklon a p-hodnota.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> beta 1,3 = akcie se hýbe o 1,3 % při pohybu trhu o 1 %. Nevýznamný sklon a nízké $R^2$ = CAPM nevysvětluje průřez výnosů (low-beta anomálie).</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-capm">R7</a></p>
+                    </details>
+                    <details class="task">
+                        <summary>Betting-against-beta</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Sort the stocks into quantiles by their beta, form long low-beta and short high-beta portfolios, rescale them to beta 1 and compare the Sharpe ratios.</em></p>
+                        <p><strong>Postup:</strong> <code>nquant</code> kvantilů podle bety z in-sample; long nízká beta (zlevněno na beta 1 dělením betou) a short vysoká beta; výnos strategie a její alfa vůči SPY.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> pokud BaB vychází lépe než trh, je to v souladu s anomálií, že vysoká beta nenese vyšší výnos. Zmiň, že váhy vychází z odhadnutých bet.</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-bab">R9</a></p>
+                    </details>
+                    <details class="task">
+                        <summary>VaR a cVaR portfolia</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Compute the 1-day and 1-month 99% VaR and cVaR of the equal-weight portfolio under normality and historically. How many times was the VaR exceeded?</em></p>
+                        <p><strong>Postup:</strong> $VaR = \sigma_w \cdot q_\alpha$ (bez střední hodnoty u denních dat), škálování $\sqrt{h}$; cVaR = průměr ztrát za VaR (normální: $\sigma \varphi(q)/(1-\alpha)$); historický přes <code>quantile()</code> a <code>mean(r[r &lt; -VaR])</code>; počet překročení vs. očekávaných 1 %.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> věta o tom, že normální VaR podhodnocuje tlusté chvosty, a že cVaR je vždy větší než VaR.</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-var">R13</a></p>
+                    </details>
+                </section>
+
+                <section class="topic-section" id="part2">
+                    <h3>Part 2: sedm ETF (denně 2005–2026)</h3>
+                    <p class="recipe-meta">Data: <code>Final_Test_Part2_Dataset.xlsx</code> · šablona <code>Sablona_Part2_ETF.R</code> · témata: backtest, optimalizace s omezením a bez, frontier, CAPM</p>
+                    <details class="task">
+                        <summary>Kumulativní výnosy, drawdown a korelace ETF</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Plot the cumulative returns and drawdowns of the 7 ETFs and report their correlation matrix. Which asset diversifies equities best?</em></p>
+                        <p><strong>Postup:</strong> ceny → denní nebo měsíční výnosy → <code>cumprod</code>, drawdown = cum / <code>cummax(cum)</code> − 1, <code>cor()</code>.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> nejnižší (záporná) korelace se SPY má typicky TLT nebo GLD. Zmiň, že korelace se v krizích mění.</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-data">R1</a></p>
+                    </details>
+                    <details class="task">
+                        <summary>Optimalizace A–E, in × out-of-sample</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Construct the equal-weight, minimum-variance, tangency, constrained tangency and long-only minimum-variance portfolios in the sample up to X, evaluate them afterwards and comment on the weights.</em></p>
+                        <p><strong>Postup:</strong> stejný postup jako v části 1 (R3, R4, R6), jen na 7 ETF. Pozor na výnosy: měsíční agregace z denních dat a $\sqrt{12}$.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> tangency bez omezení drží velké long a short pozice; minimum variance preferuje dluhopisy (TLT, LQD); out-of-sample rozhoduje stabilita váh.</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-port">R3</a>, <a href="case-studies-kucharka.html#r-fmincon">R4</a>, <a href="case-studies-kucharka.html#r-inout">R6</a></p>
+                    </details>
+                    <details class="task">
+                        <summary>Efficient frontier a capital market line</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Plot the efficient frontier of the 7 ETFs together with the individual assets and the capital market line.</em></p>
+                        <p><strong>Postup:</strong> frontier = série minimum-variance portfolií pro rostoucí cílový výnos; CML vede z $r_f$ do tangency portfolia; sklon CML = maximální Sharpe.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> tangency je jediné rizikové portfolio na CML. Aktiva uvnitř frontiery jsou neefektivní.</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-frontier">R5</a></p>
+                    </details>
+                    <details class="task">
+                        <summary>CAPM bety ETF a Security Market Line</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Estimate the CAPM betas of the ETFs against SPY. Plot the SML and discuss whether the ETFs lie on it.</em></p>
+                        <p><strong>Postup:</strong> <code>lm</code> pro každé ETF na SPY, alfa a beta, bod (beta, průměrný nadvýnos) vs. přímka SML; test alfy (t-hodnota).</p>
+                        <p><strong>Co napsat do odpovědi:</strong> ETF nad SML mají kladnou alfu. Beta TLT a GLD je blízko nuly nebo záporná, IWM a EEM nad 1.</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-capm">R7</a></p>
+                    </details>
+                    <details class="task">
+                        <summary>Optimalizace s CAPM $\mu$ a $\Sigma$ (varianta B)</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Re-do the optimisation using CAPM expected returns and the single-index covariance matrix. Compare it with the sample-based optimisation.</em></p>
+                        <p><strong>Postup:</strong> $\mu_i = r_f + \beta_i (E R_M - r_f)$, $\Sigma = \beta\beta^\top\sigma_M^2 + \mathrm{diag}(\sigma_\varepsilon^2)$; pak stejná optimalizace jako dřív. Kód je jen ve slidech 1BP453_03, s. 71–77.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> při platném CAPM je tangency portfolio = tržní portfolio (téměř 100 % SPY). Model snižuje počet odhadovaných parametrů, takže je stabilnější out-of-sample.</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-capmcov">R8</a></p>
+                    </details>
+                </section>
+
+                <section class="topic-section" id="part3">
+                    <h3>Part 3: Fama-French (měsíčně 1963–2026)</h3>
+                    <p class="recipe-meta">Data: <code>Final_Test_Part3_DatasetA/B.xlsx</code> · šablona <code>Sablona_Part3_FF.R</code> · pozor: data už jsou v desetinných číslech a portfolia jsou celkové výnosy (odečti <code>RF</code>)</p>
+                    <details class="task">
+                        <summary>Faktor z decilů, kumulace, před a po roce 2000</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Form the factor Lo 10 − Hi 10 (low minus high residual variance). Plot its cumulative return and compare the mean, volatility and Sharpe before and after the year 2000.</em></p>
+                        <p><strong>Postup:</strong> data A (celkové výnosy) a B (faktory) spojit podle data; faktor = rozdíl dvou portfolií, <code>RF</code> se u něj <strong>neodečítá</strong>; statistiky filtrem <code>year &lt; 2000</code>, výnosy po dekádách.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> jestli prémie za nízké idiosynkratické riziko přetrvává i po objevení anomálie. Čísla p.a. ($\times 12$, $\times\sqrt{12}$).</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-ffdata">R10</a></p>
+                    </details>
+                    <details class="task">
+                        <summary>Regrese CAPM a FF5+Mom pro každý decil</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>For every decile regress excess returns on the market factor (CAPM) and on the five Fama-French factors plus momentum. Report alphas, betas, t-statistics and R².</em></p>
+                        <p><strong>Postup:</strong> nejdřív nadvýnosy = portfolio − <code>RF</code>; <code>lm</code> ve smyčce nebo <code>group_by %&gt;% do</code>; sebrat alfu, bety, t a $R^2$ (<code>summary(fit)$coefficients</code>).</p>
+                        <p><strong>Co napsat do odpovědi:</strong> trend alfy napříč decily, zda alfy zmizí při přidání faktorů a na které faktory se „Hi 10“ opírá (malé, nezisková a investující firmy: SMB +, RMW −, CMA −).</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-ffdata">R10</a>, <a href="case-studies-kucharka.html#r-ffmodel">R11</a></p>
+                    </details>
+                    <details class="task">
+                        <summary>Faktorový model $\mu$, $\Sigma$ a optimalizace</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Estimate the factor model in the sample until X, construct $\mu$ and $\Sigma$ from it, find the tangency portfolio of the deciles and evaluate it out-of-sample.</em></p>
+                        <p><strong>Postup:</strong> $\mu = \alpha + B\,\mu_F$ (nebo bez alfy), $\Sigma = B\Sigma_F B^\top + \mathrm{diag}(\sigma_\varepsilon^2)$; meze vah; seznam faktorů <code>cFactors</code> se mění podle zadání.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> faktorový model snižuje šum v kovarianční matici; ponechání alf předpokládá, že minulá nadvýkonnost přetrvá, což odporuje efektivním trhům.</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-ffmodel">R11</a></p>
+                    </details>
+                    <details class="task">
+                        <summary>Fama-MacBeth</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Run the Fama-MacBeth cross-sectional regressions and test whether the factor betas are priced.</em></p>
+                        <p><strong>Postup:</strong> 1. krok: časové regrese → bety; 2. krok: v každém měsíci průřezová regrese výnosů na bety; průměr sklonů a t-test. Pozor na index sloupců ve skriptu (vypnutý blok).</p>
+                        <p><strong>Co napsat do odpovědi:</strong> významný průměr sklonu = faktor má prémii. Vždy zmiň, že bety jsou odhadnuté s chybou (errors-in-variables).</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-fmb">R12</a></p>
+                    </details>
+                </section>
+
+                <section class="topic-section" id="part4">
+                    <h3>Part 4: SPY, VaR, GARCH a DCC-GARCH (denně 1995–2026)</h3>
+                    <p class="recipe-meta">Data: <code>Final_Test_Part4_Dataset.xlsx</code> (+ ETF z Part 2 pro DCC) · šablona <code>Sablona_Part4_SPY.R</code> · výnosy jsou v desetinných číslech</p>
+                    <details class="task">
+                        <summary>Nepodmíněný VaR a cVaR, šikmost a špičatost</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Compute the 1-day, 10-day and 1-year 95% and 99% VaR and cVaR of SPY under normality and by historical simulation. Report the skewness and kurtosis.</em></p>
+                        <p><strong>Postup:</strong> blok 2 šablony: $\sigma$ z celého vzorku, $q_{0{,}99} = 2{,}326$; škálování $\sqrt{h}$; historický kvantil; <code>skewness()</code>, <code>kurtosis()</code> z <code>moments</code> nebo <code>PerformanceAnalytics</code>.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> záporná šikmost a špičatost nad 3 = tlusté chvosty, takže historický VaR a hlavně cVaR jsou větší než normální.</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-var">R13</a></p>
+                    </details>
+                    <details class="task">
+                        <summary>GARCH(1,1) „ručně“ přes <code>optim</code> a přes <code>rugarch</code></summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Estimate a GARCH(1,1) model of SPY returns by maximum likelihood. Report the parameters, persistence and long-run volatility.</em></p>
+                        <p><strong>Postup:</strong> log-likelihood z L05_S02, <code>optim(..., method = "Nelder-Mead")</code> s omezením $\omega&gt;0,\ \alpha,\beta\ge0,\ \alpha+\beta&lt;1$; kontrola přes <code>ugarchspec</code> + <code>ugarchfit</code>. Dlouhodobý rozptyl $\omega/(1-\alpha-\beta)$, anualizace $\sqrt{252}$.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> ARCH koeficient = reakce na včerejší šok, GARCH koeficient = paměť. Součet blízký 1 = vysoká perzistence, poločas $\ln 0{,}5/\ln(\alpha+\beta)$ dní.</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-garch">R14</a></p>
+                    </details>
+                    <details class="task">
+                        <summary>Dynamický VaR a backtest</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Compute the conditional 99% VaR from the GARCH model. Compare how often it and the constant VaR were exceeded.</em></p>
+                        <p><strong>Postup:</strong> VaR$_t = -q_{\alpha}\sigma_t$, kde $\sigma_t$ = <code>sigma(fit)</code>; počet dní s $r_t &lt; -$VaR; <code>binom.test(x, n, 0.01)</code>.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> konstantní VaR se překračuje ve shlucích v krizích, GARCH VaR se přizpůsobuje volatilitě, ale s normálním rozdělením je pořád překračován častěji než 1 %, takže hodí se Studentovo t.</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-var">R13</a>, <a href="case-studies-kucharka.html#r-garch">R14</a></p>
+                    </details>
+                    <details class="task">
+                        <summary>Prognóza volatility a VaR na dalších <code>nH</code> dní</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Estimate the model until date X and forecast the volatility and the VaR for the following year. Compare it with the realised returns.</em></p>
+                        <p><strong>Postup:</strong> <code>tOut</code> a <code>nH</code> v nastavení, <code>ugarchforecast(fit, n.ahead = nH)</code>, kumulace rozptylů přes horizont, srovnání se skutečností po <code>tOut</code>.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> prognóza volatility konverguje k dlouhodobé hladině; po krizi klesá, po klidu roste.</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-garch">R14</a></p>
+                    </details>
+                    <details class="task">
+                        <summary>DCC-GARCH pro portfolio ETF</summary>
+                        <p><strong>Jak může znít zadání:</strong> <em>Estimate a DCC-GARCH model for the ETFs. Plot the dynamic correlations and compute the portfolio VaR for the year ahead.</em></p>
+                        <p><strong>Postup:</strong> <code>multispec</code> + <code>dccspec</code> + <code>dccfit</code>; <code>rcor(fitDCC)</code> pro korelace, <code>fitDCC@mfit$H</code> pro kovariance; VaR portfolia $= -q\sqrt{w^\top H_t w}$; prognóza přes <code>dccforecast</code>.</p>
+                        <p><strong>Co napsat do odpovědi:</strong> parametry a, b a perzistence $a+b$; korelace akcií rostou v krizích, takže diverzifikace slábne přesně tehdy, kdy je potřeba; DCC VaR roste v krizích, na rozdíl od konstantního.</p>
+                        <p class="task-links mb-0">Recept: <a href="case-studies-kucharka.html#r-dcc">R15</a></p>
+                    </details>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="../subjects-nav.js"></script>
+</body>
+</html>

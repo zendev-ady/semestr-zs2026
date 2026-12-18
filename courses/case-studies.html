@@ -84,11 +84,11 @@
                             <tr><td>optimalizace portfolia</td><td>jak rozdělit peníze mezi aktiva</td><td>slidy 03, <code>Lecture_03_Script_01–02</code></td><td><a href="#topic-3">téma 3</a></td></tr>
                             <tr><td>CAPM</td><td>odměňuje trh riziko (betu)?</td><td>slidy 03, <code>Lecture_03_Script_04</code></td><td><a href="#topic-3">téma 3</a></td></tr>
                             <tr><td>faktorové modely</td><td>které faktory vysvětlují výnosy?</td><td>slidy 04, <code>Lecture_04_Script_01–02</code></td><td><a href="#topic-4">téma 4</a></td></tr>
-                            <tr><td>řízení rizika</td><td>kolik můžeme ztratit?</td><td>slidy 05 (kód jen ve slidech)</td><td><a href="#topic-5">téma 5</a></td></tr>
+                            <tr><td>řízení rizika</td><td>kolik můžeme ztratit?</td><td>slidy 05, <code>Lecture_05_Script_01–03</code></td><td><a href="#topic-5">téma 5</a></td></tr>
                         </tbody>
                     </table>
 
-                    <p class="mb-0"><strong>Zkouška:</strong> na počítači v RStudiu, 3 case studies. Ke každé napíšeš kód a odpovíš na otázku. Učitelovy skripty ze semestru máš k dispozici, takže se nehodnotí paměť, ale to, jestli skript umíš upravit a výsledek vysvětlit (podle informace od vyučujícího, prosinec 2026).</p>
+                    <p class="mb-0"><strong>Závěrečný test:</strong> 3 hodiny v RStudiu na školním počítači bez internetu, 4 případové studie (1: akcie DJIA, 2: sedm ETF, 3: Fama-French portfolia a faktory, 4: SPY a riziko). Data dostaneš v xlsx, učitelovy skripty a slidy máš k dispozici. Odevzdáváš R kód a docx s odpověďmi. Nehodnotí se tedy paměť, ale to, jestli skript umíš upravit a výsledek vysvětlit (pokyny vyučujícího, 17. 12. 2026). Postup a šablony: <a href="case-studies-kucharka.html#test">kuchařka, sekce T</a>.</p>
                 </section>
 
                 <section class="topic-section" id="pojmy">
@@ -585,7 +585,7 @@ ho_{ij}$</td><td>korelace dvou aktiv</td><td>−1 až +1; SPY a EFA ~0,9</td><td
 
                 <section class="topic-section" id="topic-5">
                     <h3>5. Řízení rizika: VaR, expected shortfall a GARCH</h3>
-                    <p class="text-muted small">Podklady nahrané 12. 12. · Ing. Milan Fičura, Ph.D. · zdroj: slidy <code>1BP453_05_Portfolio_Risk_Management</code> (kód k GARCH je jen ve slidech), výpočet VaR i v <code>Lecture_04_Script_02_FamaFrench_Model_New</code> ř. 433–480</p>
+                    <p class="text-muted small">Podklady nahrané 12. 12. · Ing. Milan Fičura, Ph.D. · zdroj: slidy <code>1BP453_05_Portfolio_Risk_Management</code>, skripty <code>Lecture_05_Script_01_Value_at_Risk</code>, <code>_02_GARCH_Model</code>, <code>_03_DCC_GARCH</code> (zveřejněné 16. 12.), výpočet VaR i v <code>Lecture_04_Script_02_FamaFrench_Model_New</code> ř. 433–480 · historický VaR a backtest jsou doplněk (ve skriptech nejsou)</p>
 
                     <p>Doteď se řešilo, jak portfolio sestavit. Poslední téma se ptá, <strong>kolik na něm můžeme ztratit</strong>. Volatilita je pro to málo názorná, proto se používají míry, které mluví přímo o ztrátě. A protože riziko v čase kolísá (v krizích prudce roste), končí téma modelem, který kovarianční matici odhaduje pro každý den zvlášť.</p>
 
@@ -603,6 +603,10 @@ ho_{ij}$</td><td>korelace dvou aktiv</td><td>−1 až +1; SPY a EFA ~0,9</td><td
                         <img src="img/1BP461/r5-10.jpg" loading="lazy" alt="Tabulka VaR a CVaR pro horizonty a hladiny">
                         <figcaption>VaR a CVaR pro horizonty den, týden, měsíc, rok a hladiny 90–99,9 %. S delším horizontem a vyšší hladinou VaR roste.</figcaption>
                     </figure>
+                    <h4>Historický VaR a backtest</h4>
+                    <p class="text-muted small">Doplněk ke skriptům: standardní postup, ve skriptech <code>Lecture_05</code> není.</p>
+                    <p><strong>Historický VaR</strong> nepředpokládá žádné rozdělení: 99% VaR je prostě 1% kvantil skutečných výnosů (se znaménkem minus), historický CVaR průměr výnosů pod tímto kvantilem. <strong>Backtest</strong> ověřuje, jestli VaR sedí: spočítá se, v kolika dnech byla ztráta větší než VaR. U 99% VaR by to mělo být zhruba 1 % dní. Výrazně víc znamená, že model riziko podhodnocuje. Jestli je rozdíl statisticky významný, řekne binomický test (počet překročení má při správném modelu binomické rozdělení s $p = 1\,\%$).</p>
+                    <div class="ex-box"><strong>Příklad (SPY 1995–2026, data k testu):</strong> denní volatilita 1,19 %, normální 1denní 99% VaR = 2,78 %, historický 3,31 %. Normální 99% VaR byl překročen v 1,78 % dní místo 1 %, normální 99,9% VaR v 0,76 % dní místo 0,1 %. Historický 99% CVaR (4,88 %) je o polovinu vyšší než normální (3,18 %). Špičatost denních výnosů je 14, normální rozdělení má 3.</div>
                     <div class="warn-box"><strong>⚠️ Slabina, na kterou se ptají:</strong> skutečné výnosy akcií nejsou normální. Mají tlusté chvosty (extrémní pohyby jsou častější) a zápornou šikmost (velké propady jsou častější než velké růsty). Gaussův VaR proto skutečné ztráty <strong>podhodnocuje</strong>, a to nejvíc na hladinách 99 % a 99,9 %. Škálování $\sqrt h$ navíc předpokládá nezávislé výnosy.</div>
 
                     <h4>Volatilita se mění v čase</h4>
@@ -615,6 +619,9 @@ ho_{ij}$</td><td>korelace dvou aktiv</td><td>−1 až +1; SPY a EFA ~0,9</td><td
                     <h4>GARCH a DCC-GARCH</h4>
                     <p>Model <strong>GARCH(1,1)</strong> odhaduje dnešní rozptyl jako vážený součet tří věcí: dlouhodobého rozptylu, včerejšího šoku (jak velký byl včerejší výnos) a včerejšího rozptylu. Parametr $\alpha$ říká, jak silně volatilita reaguje na nový šok, $\beta$ jak dlouho si pamatuje minulost. Součet $\alpha + \beta$ blízko 1 znamená, že volatilita je velmi perzistentní: zvýšená volatilita odeznívá pomalu. Do budoucna se prognóza postupně vrací k dlouhodobé hodnotě.</p>
                     <div class="formula-block">$$\sigma^2_t = \omega + \alpha\,\varepsilon^2_{t-1} + \beta\,\sigma^2_{t-1}, \qquad E(\sigma^2_{t+k}) = \sigma^2_{LT} + (\alpha+\beta)^k\,(\sigma^2_t - \sigma^2_{LT})$$</div>
+                    <p><strong>Jak se parametry odhadnou</strong> (<code>Lecture_05_Script_02</code>): metodou maximální věrohodnosti (<em>maximum likelihood</em>). Pro zvolené parametry se den po dni spočítá rozptyl $\sigma^2_t$. Za předpokladu, že výnos má rozdělení $N(0, \sigma^2_t)$, se sečtou logaritmy hustot všech skutečných výnosů. Optimalizátor (<code>optim</code>, metoda Nelder-Mead) hledá parametry s nejvyšší log-likelihood. Protože <code>optim</code> minimalizuje, minimalizuje se $-LL$. Parametry musí být kladné a menší než 1, proto se optimalizuje přes logit transformaci $b = 1/(1+e^{-x})$, která libovolné $x$ převede do intervalu (0, 1). Balíček <code>rugarch</code> (<code>ugarchspec</code>, <code>ugarchfit</code>) dělá totéž a vrátí i standardní chyby a prognózu.</p>
+                    <div class="warn-box"><strong>⚠️ Značení ve skriptu se liší od slidů:</strong> ve funkci <code>mygarch</code> je $V_t = \texttt{alpha} + \texttt{beta}\,R^2_{t-1} + \texttt{gamma}\,V_{t-1}$. <code>alpha</code> je tedy konstanta $\omega$, <code>beta</code> reakce na šok (ve slidech a v rugarch $\alpha$, <code>alpha1</code>) a <code>gamma</code> paměť ($\beta$, <code>beta1</code>). Perzistence je ve skriptu <code>beta + gamma</code>.</div>
+                    <div class="ex-box"><strong>Příklad (SPY 1995–2026, vlastní odhad podle skriptu):</strong> $\omega = 2{,}4\cdot 10^{-6}$, reakce na šok 0,116, paměť 0,867, perzistence 0,983. Dlouhodobý denní rozptyl $\sigma^2_{LT} = \omega / (1 - 0{,}983)$, tedy dlouhodobá volatilita $\sqrt{\sigma^2_{LT} \cdot 252} = 18{,}9\,\%$ p.a. Šok odezní na polovinu za $\ln 0{,}5 / \ln 0{,}983 \approx 40$ dní.</div>
                     <p>Pro portfolio potřebujeme celou kovarianční matici, ne jen rozptyly. <strong>DCC-GARCH</strong> (<em>dynamic conditional correlation</em>) na to jde ve dvou krocích: nejdřív odhadne GARCH pro každé aktivum zvlášť, pak dalším GARCH-podobným modelem časově proměnné korelace mezi nimi. Výsledkem je kovarianční matice pro každý den, a tedy i VaR pro každý den. V R se odhaduje balíčky <code>rugarch</code> a <code>rmgarch</code>.</p>
                     <figure class="slide-fig">
                         <img src="img/1BP461/r5-27.jpg" loading="lazy" alt="Výnosy portfolia a DCC-GARCH VaR 2000–2021">
@@ -637,7 +644,7 @@ ho_{ij}$</td><td>korelace dvou aktiv</td><td>−1 až +1; SPY a EFA ~0,9</td><td
                             <li>DCC-GARCH dá kovarianční matici pro každý den → VaR, který v krizi roste</li>
                         </ul>
                     </div>
-                    <p class="mb-0"><a href="case-studies-kucharka.html#r-var"><i class="fas fa-utensils me-1"></i>Jak na to v R: recepty R13 a R14 v kuchařce</a> · <a href="../quiz.html?course=1BP461&amp;topic=5"><i class="fas fa-question-circle me-1"></i>Procvičit téma</a></p>
+                    <p class="mb-0"><a href="case-studies-kucharka.html#r-var"><i class="fas fa-utensils me-1"></i>Jak na to v R: recepty R13–R15 v kuchařce</a> · <a href="../quiz.html?course=1BP461&amp;topic=5"><i class="fas fa-question-circle me-1"></i>Procvičit téma</a></p>
                 </section>
 
             </div>
